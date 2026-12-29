@@ -9,6 +9,7 @@ import "google/protobuf/timestamp.proto";
 import "k8s.io/api/core/v1/generated.proto";
 import "k8s.io/api/networking/v1/generated.proto";
 import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
 import "pkg/api/health.proto";
 
 message JobSubmitRequestItem {
@@ -58,32 +59,32 @@ enum ServiceType {
 
 // swagger:model
 message JobSubmitRequest {
-    string queue = 1;
-    string job_set_id = 2;
-    repeated JobSubmitRequestItem job_request_items = 3;
+    string queue = 1 [(google.api.field_behavior) = REQUIRED];
+    string job_set_id = 2 [(google.api.field_behavior) = REQUIRED];
+    repeated JobSubmitRequestItem job_request_items = 3 [(google.api.field_behavior) = REQUIRED];
 }
 
 // swagger:model
 message JobPreemptRequest {
-  string queue = 1;
-  string job_set_id = 2;
-  repeated string job_ids = 3;
+  string queue = 1 [(google.api.field_behavior) = REQUIRED];
+  string job_set_id = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated string job_ids = 3 [(google.api.field_behavior) = REQUIRED];
   string reason = 4;
 }
 
 // swagger:model
 message JobCancelRequest {
     string job_id = 1;
-    string job_set_id = 2;
-    string queue = 3;
+    string job_set_id = 2 [(google.api.field_behavior) = REQUIRED];
+    string queue = 3 [(google.api.field_behavior) = REQUIRED];
     repeated string job_ids = 4;
     string reason = 5;
 }
 
 // swagger:model
 message JobSetCancelRequest {
-    string job_set_id = 1;
-    string queue = 2;
+    string job_set_id = 1 [(google.api.field_behavior) = REQUIRED];
+    string queue = 2 [(google.api.field_behavior) = REQUIRED];
     JobSetFilter filter = 3;
     string reason = 4;
 }
@@ -159,9 +160,9 @@ message Job {
 // swagger:model
 message JobReprioritizeRequest {
     repeated string job_ids = 1;
-    string job_set_id = 2;
-    string queue = 3;
-    double new_priority = 4;
+    string job_set_id = 2 [(google.api.field_behavior) = REQUIRED];
+    string queue = 3 [(google.api.field_behavior) = REQUIRED];
+    double new_priority = 4 [(google.api.field_behavior) = REQUIRED];
 }
 
 // swagger:model
@@ -191,8 +192,8 @@ message Queue {
         repeated string verbs = 2;
     }
 
-    string name = 1;
-    double priority_factor = 2;
+    string name = 1 [(google.api.field_behavior) = REQUIRED];
+    double priority_factor = 2 [(google.api.field_behavior) = REQUIRED];
     repeated string user_owners = 3;
     repeated string group_owners = 4;
     // These are ignored and should be removed
@@ -226,7 +227,7 @@ message PriorityClassPoolResourceLimits {
 
 // swagger:model
 message QueueList {
-    repeated Queue queues = 1;
+    repeated Queue queues = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 // swagger:model
@@ -242,7 +243,7 @@ message PreemptionResult {
 // RetryPolicy defines rules that determine whether failed jobs should be retried.
 // Operators create policies and assign them to queues by name.
 message RetryPolicy {
-    string name = 1;
+    string name = 1 [(google.api.field_behavior) = REQUIRED];
     // retry_limit is the maximum number of retries after the initial failure.
     // A retry_limit of 0 means the policy never retries.
     uint32 retry_limit = 2;
@@ -308,11 +309,11 @@ message RetryResourceBump {
 }
 
 message RetryPolicyGetRequest {
-    string name = 1;
+    string name = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 message RetryPolicyDeleteRequest {
-    string name = 1;
+    string name = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 message RetryPolicyListRequest {}
@@ -323,17 +324,17 @@ message RetryPolicyList {
 
 //swagger:model
 message QueueGetRequest {
-    string name = 1;
+    string name = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 //swagger:model
 message QueueCordonRequest {
-  string name = 1;
+  string name = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 //swagger:model
 message QueueUncordonRequest {
-  string name = 1;
+  string name = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 //swagger:model
@@ -343,7 +344,7 @@ message StreamingQueueGetRequest {
 
 //swagger:model
 message QueueDeleteRequest {
-    string name = 1;
+    string name = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 message JobSetInfo {
@@ -381,14 +382,14 @@ message StreamingQueueMessage{
 }
 
 message QueuePreemptRequest {
-  string name = 1;
+  string name = 1 [(google.api.field_behavior) = REQUIRED];
   repeated string priorityClasses = 2;
   // If empty, jobs on all pools will be preempted
   repeated string pools = 3;
 }
 
 message QueueCancelRequest {
-  string name = 1;
+  string name = 1 [(google.api.field_behavior) = REQUIRED];
   repeated string priorityClasses = 2;
   // In practice jobs are only cancellable from non-terminal states
   repeated JobState jobStates = 3;

@@ -9,6 +9,7 @@ import "pkg/api/submit.proto";
 import "pkg/api/health.proto";
 import "google/protobuf/empty.proto";
 import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
 import "k8s.io/apimachinery/pkg/api/resource/generated.proto";
 
 message JobSubmittedEvent {
@@ -278,16 +279,16 @@ message EventStreamMessage {
 
 // swagger:model
 message JobSetRequest {
-    string id = 1;
+    string id = 1 [(google.api.field_behavior) = REQUIRED];
     bool watch = 2;
     string from_message_id = 3;
-    string queue = 4;
+    string queue = 4 [(google.api.field_behavior) = REQUIRED];
     bool errorIfMissing = 5;
 }
 
 message WatchRequest {
-    string queue = 1;
-    string job_set_id = 2;
+    string queue = 1 [(google.api.field_behavior) = REQUIRED];
+    string job_set_id = 2 [(google.api.field_behavior) = REQUIRED];
     string from_id = 3;
 }
 

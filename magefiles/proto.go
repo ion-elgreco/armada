@@ -83,7 +83,10 @@ func protoPrepareThirdPartyProtos() error {
 			return err
 		}
 	}
-	return nil
+	// google.api.field_behavior marks the required fields of the API. No Go module has the
+	// file, so it is checked in.
+	fieldBehavior := filepath.FromSlash("google/api/field_behavior.proto")
+	return copy(filepath.Join("third_party", "googleapis", fieldBehavior), filepath.Join("proto", fieldBehavior))
 }
 
 func trimSlashPrefix(path string) string {

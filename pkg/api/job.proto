@@ -5,6 +5,7 @@ option go_package = "github.com/armadaproject/armada/pkg/api";
 import "pkg/api/submit.proto";
 import "google/protobuf/timestamp.proto";
 import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
 
 enum JobRunState {
   RUN_STATE_UNKNOWN = 0;
@@ -52,7 +53,7 @@ message JobDetails {
 }
 
 message JobDetailsRequest {
-  repeated string job_ids = 1;
+  repeated string job_ids = 1 [(google.api.field_behavior) = REQUIRED];
   bool expand_job_spec = 2;
   bool expand_job_run = 3;
 }
@@ -66,11 +67,11 @@ message JobRunDetailsResponse {
 }
 
 message JobRunDetailsRequest {
-  repeated string run_ids = 1;
+  repeated string run_ids = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 message JobErrorsRequest {
-  repeated string job_ids = 1;
+  repeated string job_ids = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 message JobErrorsResponse{
@@ -78,7 +79,7 @@ message JobErrorsResponse{
 }
 
 message JobStatusRequest{
-  repeated string job_ids = 1;
+  repeated string job_ids = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 message ActiveQueues {
@@ -92,9 +93,9 @@ message GetActiveQueuesResponse {
 }
 
 message JobStatusUsingExternalJobUriRequest {
-  string queue = 1;
-  string jobset = 2;
-  string external_job_uri = 3;
+  string queue = 1 [(google.api.field_behavior) = REQUIRED];
+  string jobset = 2 [(google.api.field_behavior) = REQUIRED];
+  string external_job_uri = 3 [(google.api.field_behavior) = REQUIRED];
 }
 
 message JobStatusResponse{

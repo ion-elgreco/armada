@@ -10,6 +10,7 @@ sed -i 's/\([^\/]\)pkg\/api/\1armada/g' proto/armada/*.proto
 cd proto
 python3 -m grpc_tools.protoc -I. --plugin=protoc-gen-mypy=$(which protoc-gen-mypy) --python_out=../client/python/armada_client --grpc_python_out=../client/python/armada_client --mypy_out=../client/python/armada_client \
     google/api/annotations.proto \
+    google/api/field_behavior.proto \
     google/api/http.proto \
     armada/event.proto armada/submit.proto armada/health.proto armada/job.proto armada/binoculars.proto \
     github.com/gogo/protobuf/gogoproto/gogo.proto \
