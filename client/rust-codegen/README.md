@@ -5,7 +5,7 @@ Python client that only exposes the Rust one through PyO3 and `pyo3-async-runtim
 
 Tools: `buf`, the BSR plugins `anthropics/buffa` and `anthropics/connect-rust` at v0.7.0,
 `connectrpc` 0.7, `olai-http` 0.0.15, and `trestle` built from the branch
-`feat/codegen-python-packages-streams` of the trestle fork (olai-codegen 0.0.21 plus the changes
+`feat/codegen-python-module-names` of open-lakehouse/trestle (olai-codegen 0.0.21 plus the changes
 below; the released one cannot generate this).
 
 ## Layout
@@ -15,12 +15,12 @@ below; the released one cannot generate this).
 | `crates/armada-client/src/models/_gen` | buffa models of `api` and the k8s packages, and their PyO3 classes (feature `python`) | compiles |
 | `crates/armada-client/src/connect` | connect-rust service clients | compiles, tested |
 | `crates/armada-client/src/codegen` | olai-codegen adapters, builders and root client (feature `olai-adapters`) | compiles, tested |
-| `crates/armada-python` | the extension module `armada_client._core` (generated `src/codegen`, 20 hand-written lines in `src/lib.rs`) and the Python package | builds, tested on Python 3.12 |
+| `crates/armada-python` | the extension module `armada_client._core` (generated `src/codegen`, hand-written `src/auth.rs`) and the Python package | builds, tested on Python 3.12 |
 | `testserver` | grpc-go server with Armada's stubs, for the tests | |
 | `generate.sh` | regenerates all of it | |
 
-Hand-written: `armada-client/src/{lib,error}.rs`, `models/mod.rs` (2 lines), `connect/mod.rs`,
-`armada-python/src/lib.rs`, `python/armada_client/__init__.py`, the two `Cargo.toml` and the
+Hand-written: `armada-client/src/lib.rs`, `models/mod.rs` (2 lines), `connect/mod.rs`,
+`armada-python/src/{lib,auth}.rs`, `python/armada_client/__init__.py`, the two `Cargo.toml` and the
 tests. Everything else is generated.
 
 ## Tests
@@ -58,9 +58,10 @@ async for message in client.event.get_job_set_events_async("queue", "job-set", w
 armada_client.ArmadaClient(url, token_provider=auth.basic_auth("user", "password"))
 ```
 
-## Done in the trestle fork
+## Done in trestle
 
-Seven local commits on six stacked branches, not pushed.
+A stack of 16 pull requests on open-lakehouse/trestle, #636 and #620 to #635
+(https://github.com/open-lakehouse/trestle/stack/637), in review.
 
 1. An RPC needs no `google.api.http` rule for a Connect-only client.
 2. Server-streaming RPCs are streams in the Connect adapter and its builders.
@@ -80,6 +81,7 @@ Seven local commits on six stacked branches, not pushed.
    (`volumeID` → `volume_id`); `required_fields: annotated`, where a plain proto3 field is an
    optional argument; `error_module` for Connect clients (the Rust `Error` and its reading for
    the Python exceptions, with the error details).
+8. `module_names` names the Python module of a proto package: `api` is `armada_client.models`.
 
 ## Still open
 
@@ -87,9 +89,13 @@ Seven local commits on six stacked branches, not pushed.
   nothing: with `required_fields: annotated` only the fields of the HTTP path are required
   (`get_job_set_events(queue, id, *, watch=None, ...)`), and `submit_jobs` takes everything by
   keyword. Marking fields `REQUIRED` in the protos would say which are.
-- **Names.** Nested types are parent-qualified (`HealthCheckResponseServingStatus`); the Python
-  module of a package is its last segment (`core`, `meta`, `resource`), which two packages
-  could share. Rust model fields keep the proto names (`errorIfMissing`), as buffa writes them.
+- **Names.** Nested types are parent-qualified (`HealthCheckResponseServingStatus`). Rust model
+  fields keep the proto names (`errorIfMissing`), as buffa writes them.
+- **k8s wrapper types.** `Quantity(string="120m")` and `IntOrString(int_val=8080)` are classes,
+  as in the current client, not a plain `str` or `int`.
+- **Conveniences of the current client.** No event type on an event message, no reconnecting
+  event stream, no `get_queues()` as a list: those would be a hand-written layer.
+- **Renamed modules.** The generator leaves the files of a module that was renamed behind.
 - **Errors.** The exception classes are named after HTTP statuses, reached through the code's
   Connect HTTP status.
 - **buf templates.** `generate.sh` still runs its own `buf.gen.yaml` and `buf.gen.connect.yaml`
