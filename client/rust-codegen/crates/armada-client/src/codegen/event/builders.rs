@@ -94,27 +94,17 @@ pub struct WatchBuilder {
 impl WatchBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `EventConnectClient`.
-    pub(crate) fn new(client: EventConnectClient) -> Self {
+    pub(crate) fn new(
+        client: EventConnectClient,
+        queue: impl Into<String>,
+        job_set_id: impl Into<String>,
+    ) -> Self {
         let request = WatchRequest {
+            queue: queue.into(),
+            job_set_id: job_set_id.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set queue
-    pub fn with_queue(mut self, queue: impl Into<Option<String>>) -> Self {
-        if let Some(queue) = queue.into() {
-            self.request.queue = queue.into();
-        }
-        self
-    }
-
-    /// Set job_set_id
-    pub fn with_job_set_id(mut self, job_set_id: impl Into<Option<String>>) -> Self {
-        if let Some(job_set_id) = job_set_id.into() {
-            self.request.job_set_id = job_set_id.into();
-        }
-        self
     }
 
     /// Set from_id

@@ -6,11 +6,9 @@ The extension module `armada_client._core`.
 from . import (
     auth as auth,
     core as core,
-    intstr as intstr,
     meta as meta,
     models as models,
     networking as networking,
-    resource as resource,
 )
 from .models import (
     EventService,
@@ -37,11 +35,9 @@ __all__ = [
     "UnauthenticatedError",
     "auth",
     "core",
-    "intstr",
     "meta",
     "models",
     "networking",
-    "resource",
 ]
 
 __version__: Final[str]

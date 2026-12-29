@@ -4088,9 +4088,9 @@ impl PyQueue {
     #[new]
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -4103,8 +4103,8 @@ impl PyQueue {
         )
     )]
     fn new(
-        name: ::core::option::Option<::std::string::String>,
-        priority_factor: ::core::option::Option<f64>,
+        name: ::std::string::String,
+        priority_factor: f64,
         user_owners: ::core::option::Option<::std::vec::Vec<::std::string::String>>,
         group_owners: ::core::option::Option<::std::vec::Vec<::std::string::String>>,
         resource_limits: ::core::option::Option<
@@ -4127,10 +4127,12 @@ impl PyQueue {
         retry_policies: ::core::option::Option<::std::vec::Vec<::std::string::String>>,
     ) -> Self {
         let mut inner = <super::api::Queue as ::core::default::Default>::default();
-        if let ::core::option::Option::Some(value) = name {
+        {
+            let value = name;
             inner.name = value;
         }
-        if let ::core::option::Option::Some(value) = priority_factor {
+        {
+            let value = priority_factor;
             inner.priority_factor = value;
         }
         if let ::core::option::Option::Some(value) = user_owners {
@@ -20314,125 +20316,6 @@ for super::k8s::io::api::networking::v1::ServiceBackendPort {
     }
 }
 
-/// Quantity is a fixed-point representation of a number.
-/// It provides convenient marshaling/unmarshaling in JSON and YAML,
-/// in addition to String() and AsInt64() accessors.
-///
-/// The serialization format is:
-///
-/// ```
-/// <quantity>        ::= <signedNumber><suffix>
-///
-/// (Note that <suffix> may be empty, from the "" case in <decimalSI>.)
-///
-/// <digit>           ::= 0 | 1 | ... | 9
-/// <digits>          ::= <digit> | <digit><digits>
-/// <number>          ::= <digits> | <digits>.<digits> | <digits>. | .<digits>
-/// <sign>            ::= "+" | "-"
-/// <signedNumber>    ::= <number> | <sign><number>
-/// <suffix>          ::= <binarySI> | <decimalExponent> | <decimalSI>
-/// <binarySI>        ::= Ki | Mi | Gi | Ti | Pi | Ei
-///
-/// (International System of units; See: http://physics.nist.gov/cuu/Units/binary.html)
-///
-/// <decimalSI>       ::= m | "" | k | M | G | T | P | E
-///
-/// (Note that 1024 = 1Ki but 1000 = 1k; I didn't choose the capitalization.)
-///
-/// <decimalExponent> ::= "e" <signedNumber> | "E" <signedNumber>
-/// ```
-///
-/// No matter which of the three exponent forms is used, no quantity may represent
-/// a number greater than 2^63-1 in magnitude, nor may it have more than 3 decimal
-/// places. Numbers larger or more precise will be capped or rounded up.
-/// (E.g.: 0.1m will rounded up to 1m.)
-/// This may be extended in the future if we require larger or smaller quantities.
-///
-/// When a Quantity is parsed from a string, it will remember the type of suffix
-/// it had, and will use the same type again when it is serialized.
-///
-/// Before serializing, Quantity will be put in "canonical form".
-/// This means that Exponent/suffix will be adjusted up or down (with a
-/// corresponding increase or decrease in Mantissa) such that:
-///
-/// - No precision is lost
-/// - No fractional digits will be emitted
-/// - The exponent (or suffix) is as large as possible.
-///
-/// The sign will be omitted unless the number is negative.
-///
-/// Examples:
-///
-/// - 1.5 will be serialized as "1500m"
-/// - 1.5Gi will be serialized as "1536Mi"
-///
-/// Note that the quantity will NEVER be internally represented by a
-/// floating point number. That is the whole point of this exercise.
-///
-/// Non-canonical values will still parse as long as they are well formed,
-/// but will be re-emitted in their canonical form. (So always use canonical
-/// form, or don't diff.)
-///
-/// This format is intended to make it difficult to use these numbers without
-/// writing some sort of special handling code in the hopes that that will
-/// cause implementors to also use a fixed point implementation.
-///
-/// +protobuf=true
-/// +protobuf.embed=string
-/// +protobuf.options.marshal=false
-/// +protobuf.options.(gogoproto.goproto_stringer)=false
-/// +k8s:deepcopy-gen=true
-/// +k8s:openapi-gen=true
-/// +k8s:openapi-model-package=io.k8s.apimachinery.pkg.api.resource
-#[::pyo3::pyclass(
-    name = "Quantity",
-    eq,
-    frozen,
-    module = "armada_client._core.resource",
-    from_py_object
-)]
-#[derive(Clone, Debug, PartialEq)]
-pub struct PyQuantity(pub super::k8s::io::apimachinery::pkg::api::resource::Quantity);
-#[allow(clippy::too_many_arguments, clippy::useless_conversion)]
-#[::pyo3::pymethods]
-impl PyQuantity {
-    #[new]
-    #[pyo3(signature = (*, string = None))]
-    fn new(string: ::core::option::Option<::std::string::String>) -> Self {
-        let mut inner = <super::k8s::io::apimachinery::pkg::api::resource::Quantity as ::core::default::Default>::default();
-        {
-            let value = string;
-            inner.string = value;
-        }
-        Self(inner)
-    }
-
-    #[getter]
-    fn string(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.string.clone()
-    }
-
-    fn __repr__(
-        slf: &::pyo3::Bound<'_, Self>,
-    ) -> ::pyo3::PyResult<::std::string::String> {
-        __python_repr(slf.as_any(), &[("string", false)])
-    }
-}
-
-impl ::core::convert::From<super::k8s::io::apimachinery::pkg::api::resource::Quantity>
-for PyQuantity {
-    fn from(value: super::k8s::io::apimachinery::pkg::api::resource::Quantity) -> Self {
-        Self(value)
-    }
-}
-
-impl ::core::convert::From<PyQuantity>
-for super::k8s::io::apimachinery::pkg::api::resource::Quantity {
-    fn from(value: PyQuantity) -> Self {
-        value.0
-    }
-}
-
 /// Condition contains details for one aspect of the current state of this API Resource.
 /// ---
 /// This struct is intended for direct use as an array at the field path .status.conditions.  For example,
@@ -21579,78 +21462,65 @@ for super::k8s::io::apimachinery::pkg::apis::meta::v1::Time {
     }
 }
 
-/// IntOrString is a type that can hold an int32 or a string.  When used in
-/// JSON or YAML marshalling and unmarshalling, it produces or consumes the
-/// inner type.  This allows you to have, for example, a JSON field that can
-/// accept a name or number.
-/// TODO: Rename to Int32OrString
-///
-/// +protobuf=true
-/// +protobuf.options.(gogoproto.goproto_stringer)=false
-/// +k8s:openapi-gen=true
-/// +k8s:openapi-model-package=io.k8s.apimachinery.pkg.util.intstr
-#[::pyo3::pyclass(
-    name = "IntOrString",
-    eq,
-    frozen,
-    module = "armada_client._core.intstr",
-    from_py_object
-)]
-#[derive(Clone, Debug, PartialEq)]
-pub struct PyIntOrString(
-    pub super::k8s::io::apimachinery::pkg::util::intstr::IntOrString,
-);
-#[allow(clippy::too_many_arguments, clippy::useless_conversion)]
-#[::pyo3::pymethods]
-impl PyIntOrString {
-    #[new]
-    #[pyo3(signature = (*, r#type = None, int_val = None, str_val = None))]
-    fn new(
-        r#type: ::core::option::Option<i64>,
-        int_val: ::core::option::Option<i32>,
-        str_val: ::core::option::Option<::std::string::String>,
-    ) -> Self {
-        let mut inner = <super::k8s::io::apimachinery::pkg::util::intstr::IntOrString as ::core::default::Default>::default();
-        {
-            let value = r#type;
-            inner.r#type = value;
+/// `k8s.io.apimachinery.pkg.api.resource.Quantity`: str in Python.
+#[derive(Clone, Debug)]
+pub struct PyQuantity(pub super::k8s::io::apimachinery::pkg::api::resource::Quantity);
+impl ::core::convert::From<super::k8s::io::apimachinery::pkg::api::resource::Quantity>
+for PyQuantity {
+    fn from(value: super::k8s::io::apimachinery::pkg::api::resource::Quantity) -> Self {
+        Self(value)
+    }
+}
+
+impl ::core::convert::From<PyQuantity>
+for super::k8s::io::apimachinery::pkg::api::resource::Quantity {
+    fn from(value: PyQuantity) -> Self {
+        value.0
+    }
+}
+
+impl<'a, 'py> ::pyo3::FromPyObject<'a, 'py> for PyQuantity {
+    type Error = ::pyo3::PyErr;
+    const INPUT_TYPE: ::pyo3::inspect::PyStaticExpr = ::pyo3::type_hint_identifier!(
+        "builtins", "str"
+    );
+    fn extract(obj: ::pyo3::Borrowed<'a, 'py, ::pyo3::PyAny>) -> ::pyo3::PyResult<Self> {
+        let mut value = <super::k8s::io::apimachinery::pkg::api::resource::Quantity as ::core::default::Default>::default();
+        if let ::core::result::Result::Ok(field) = ::pyo3::types::PyAnyMethods::extract::<
+            ::std::string::String,
+        >(&*obj) {
+            value.string = ::core::option::Option::Some(field);
+            return ::core::result::Result::Ok(Self(value));
         }
-        {
-            let value = int_val;
-            inner.intVal = value;
-        }
-        {
-            let value = str_val;
-            inner.strVal = value;
-        }
-        Self(inner)
-    }
-
-    #[getter]
-    fn r#type(&self) -> ::core::option::Option<i64> {
-        self.0.r#type
-    }
-
-    #[getter]
-    fn int_val(&self) -> ::core::option::Option<i32> {
-        self.0.intVal
-    }
-
-    #[getter]
-    fn str_val(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.strVal.clone()
-    }
-
-    fn __repr__(
-        slf: &::pyo3::Bound<'_, Self>,
-    ) -> ::pyo3::PyResult<::std::string::String> {
-        __python_repr(
-            slf.as_any(),
-            &[("type", false), ("int_val", false), ("str_val", false)],
+        ::core::result::Result::Err(
+            ::pyo3::exceptions::PyTypeError::new_err("expected str"),
         )
     }
 }
 
+impl<'py> ::pyo3::IntoPyObject<'py> for PyQuantity {
+    type Target = ::pyo3::PyAny;
+    type Output = ::pyo3::Bound<'py, ::pyo3::PyAny>;
+    type Error = ::pyo3::PyErr;
+    const OUTPUT_TYPE: ::pyo3::inspect::PyStaticExpr = ::pyo3::type_hint_identifier!(
+        "builtins", "str"
+    );
+    fn into_pyobject(self, py: ::pyo3::Python<'py>) -> ::pyo3::PyResult<Self::Output> {
+        if let ::core::option::Option::Some(field) = self.0.string {
+            return ::pyo3::IntoPyObjectExt::into_bound_py_any(field, py);
+        }
+        ::pyo3::IntoPyObjectExt::into_bound_py_any(
+            <::std::string::String as ::core::default::Default>::default(),
+            py,
+        )
+    }
+}
+
+/// `k8s.io.apimachinery.pkg.util.intstr.IntOrString`: int | str in Python.
+#[derive(Clone, Debug)]
+pub struct PyIntOrString(
+    pub super::k8s::io::apimachinery::pkg::util::intstr::IntOrString,
+);
 impl ::core::convert::From<super::k8s::io::apimachinery::pkg::util::intstr::IntOrString>
 for PyIntOrString {
     fn from(
@@ -21664,6 +21534,64 @@ impl ::core::convert::From<PyIntOrString>
 for super::k8s::io::apimachinery::pkg::util::intstr::IntOrString {
     fn from(value: PyIntOrString) -> Self {
         value.0
+    }
+}
+
+impl<'a, 'py> ::pyo3::FromPyObject<'a, 'py> for PyIntOrString {
+    type Error = ::pyo3::PyErr;
+    const INPUT_TYPE: ::pyo3::inspect::PyStaticExpr = ::pyo3::inspect::PyStaticExpr::BinOp {
+        left: &::pyo3::type_hint_identifier!("builtins", "int"),
+        op: ::pyo3::inspect::PyStaticOperator::BitOr,
+        right: &::pyo3::type_hint_identifier!("builtins", "str"),
+    };
+
+    fn extract(obj: ::pyo3::Borrowed<'a, 'py, ::pyo3::PyAny>) -> ::pyo3::PyResult<Self> {
+        let mut value = <super::k8s::io::apimachinery::pkg::util::intstr::IntOrString as ::core::default::Default>::default();
+        if let ::core::result::Result::Ok(field) = ::pyo3::types::PyAnyMethods::extract::<
+            i32,
+        >(&*obj) {
+            value.intVal = ::core::option::Option::Some(field);
+            value.r#type = ::core::option::Option::Some(0);
+            return ::core::result::Result::Ok(Self(value));
+        }
+        if let ::core::result::Result::Ok(field) = ::pyo3::types::PyAnyMethods::extract::<
+            ::std::string::String,
+        >(&*obj) {
+            value.strVal = ::core::option::Option::Some(field);
+            value.r#type = ::core::option::Option::Some(1);
+            return ::core::result::Result::Ok(Self(value));
+        }
+        ::core::result::Result::Err(
+            ::pyo3::exceptions::PyTypeError::new_err("expected int | str"),
+        )
+    }
+}
+
+impl<'py> ::pyo3::IntoPyObject<'py> for PyIntOrString {
+    type Target = ::pyo3::PyAny;
+    type Output = ::pyo3::Bound<'py, ::pyo3::PyAny>;
+    type Error = ::pyo3::PyErr;
+    const OUTPUT_TYPE: ::pyo3::inspect::PyStaticExpr = ::pyo3::inspect::PyStaticExpr::BinOp {
+        left: &::pyo3::type_hint_identifier!("builtins", "int"),
+        op: ::pyo3::inspect::PyStaticOperator::BitOr,
+        right: &::pyo3::type_hint_identifier!("builtins", "str"),
+    };
+
+    fn into_pyobject(self, py: ::pyo3::Python<'py>) -> ::pyo3::PyResult<Self::Output> {
+        match self.0.r#type.unwrap_or_default() {
+            1 => {
+                ::pyo3::IntoPyObjectExt::into_bound_py_any(
+                    self.0.strVal.unwrap_or_default(),
+                    py,
+                )
+            }
+            _ => {
+                ::pyo3::IntoPyObjectExt::into_bound_py_any(
+                    self.0.intVal.unwrap_or_default(),
+                    py,
+                )
+            }
+        }
     }
 }
 

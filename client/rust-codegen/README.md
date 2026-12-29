@@ -5,7 +5,7 @@ Python client that only exposes the Rust one through PyO3 and `pyo3-async-runtim
 
 Tools: `buf`, the BSR plugins `anthropics/buffa` and `anthropics/connect-rust` at v0.7.0,
 `connectrpc` 0.7, `olai-http` 0.0.15, and `trestle` built from the branch
-`feat/codegen-python-module-names` of open-lakehouse/trestle (olai-codegen 0.0.21 plus the changes
+`fix/codegen-python-stale-modules` of open-lakehouse/trestle (olai-codegen 0.0.21 plus the changes
 below; the released one cannot generate this).
 
 ## Layout
@@ -18,6 +18,7 @@ below; the released one cannot generate this).
 | `crates/armada-python` | the extension module `armada_client._core` (generated `src/codegen`, hand-written `src/auth.rs`) and the Python package | builds, tested on Python 3.12 |
 | `testserver` | grpc-go server with Armada's stubs, for the tests | |
 | `generate.sh` | regenerates all of it | |
+| `justfile` | the recipes: `just` lists them | |
 
 Hand-written: `armada-client/src/lib.rs`, `models/mod.rs` (2 lines), `connect/mod.rs`,
 `armada-python/src/{lib,auth}.rs`, `python/armada_client/__init__.py`, the two `Cargo.toml` and the
@@ -25,21 +26,19 @@ tests. Everything else is generated.
 
 ## Tests
 
-Both need `go`, or `ARMADA_TESTSERVER` set to a built `testserver`.
+The recipes need `just`, `uv`, `go` and Python 3.12+.
 
-- Rust: `cargo test --features olai-adapters` in `crates/armada-client` (`tests/grpc_interop.rs`):
-  the connect-rust clients, the olai-codegen adapters and the generated root client
-  `ArmadaClient`, in gRPC mode against grpc-go.
-- Python (3.12+): `tests/test_grpc.py` in `crates/armada-python`, against the same server. The
-  extension is built with maturin, and the stubs of `armada_client._core` come from PyO3's
-  introspection, as in unitycatalog-rs:
+```sh
+just develop          # the venv, then maturin develop
+just generate-stubs   # the stubs of armada_client._core, from PyO3's introspection, as in unitycatalog-rs
+just test-rust        # crates/armada-client/tests/grpc_interop.rs
+just test-python      # crates/armada-python/tests/test_grpc.py
+just wheel            # the wheel in target/wheels, and the Python test from it (PROFILE=release for a release build)
+```
 
-  ```sh
-  cd crates/armada-python
-  python3.12 -m venv .venv && .venv/bin/pip install maturin ruff pytest
-  ../../stubs.sh    # maturin develop, maturin generate-stubs, ruff format
-  ARMADA_TESTSERVER=... .venv/bin/python tests/test_grpc.py
-  ```
+Both tests call `testserver`, which the recipes build. The Rust one covers the connect-rust
+clients, the olai-codegen adapters and the generated root client `ArmadaClient`, in gRPC mode
+against grpc-go.
 
 Covered by both: unary calls, a `google.protobuf.Empty` request, a proto2 k8s `PodSpec` in a
 proto3 request, a bearer token, a gRPC status from the trailers (in Python: `ApiError` with
@@ -49,9 +48,10 @@ methods return an `asyncio.Future` made by `pyo3-async-runtimes`.
 
 ```python
 client = armada_client.ArmadaClient("http://localhost:50051", token="...")
-pod = core.PodSpec(containers=[core.Container(image="alpine:3")])
+resources = core.ResourceRequirements(requests={"cpu": "120m"})
+pod = core.PodSpec(containers=[core.Container(image="alpine:3", resources=resources)])
 item = models.JobSubmitRequestItem(pod_specs=[pod])
-client.submit.submit_jobs(queue="queue", job_set_id="job-set", job_request_items=[item])
+client.submit.submit_jobs("queue", "job-set", [item])
 async for message in client.event.get_job_set_events_async("queue", "job-set", watch=True):
     ...
 # Basic authentication: the hand-written provider of crates/armada-python/src/auth.rs.
@@ -60,7 +60,7 @@ armada_client.ArmadaClient(url, token_provider=auth.basic_auth("user", "password
 
 ## Done in trestle
 
-A stack of 16 pull requests on open-lakehouse/trestle, #636 and #620 to #635
+A stack of 18 pull requests on open-lakehouse/trestle, #636, #620 to #635, #638 and #639
 (https://github.com/open-lakehouse/trestle/stack/637), in review.
 
 1. An RPC needs no `google.api.http` rule for a Connect-only client.
@@ -82,28 +82,34 @@ A stack of 16 pull requests on open-lakehouse/trestle, #636 and #620 to #635
    optional argument; `error_module` for Connect clients (the Rust `Error` and its reading for
    the Python exceptions, with the error details).
 8. `module_names` names the Python module of a proto package: `api` is `armada_client.models`.
+   The module file of the old name is removed.
+9. `value_types`: a message that only wraps a scalar is that value in Python. The Kubernetes
+   `Quantity` is a `str` and `IntOrString` an `int | str`.
+
+## Done in Armada's protos
+
+The request fields that a call cannot do without are marked
+`(google.api.field_behavior) = REQUIRED` in `pkg/api/{submit,event,job}.proto`: they are the
+positional arguments, and the rest are keyword arguments and `with_*` setters. Armada's own
+generated code is not regenerated from them yet.
 
 ## Still open
 
-- **Required parameters.** Armada's protos have no `google.api.field_behavior`, so it is all or
-  nothing: with `required_fields: annotated` only the fields of the HTTP path are required
-  (`get_job_set_events(queue, id, *, watch=None, ...)`), and `submit_jobs` takes everything by
-  keyword. Marking fields `REQUIRED` in the protos would say which are.
 - **Names.** Nested types are parent-qualified (`HealthCheckResponseServingStatus`). Rust model
-  fields keep the proto names (`errorIfMissing`), as buffa writes them.
-- **k8s wrapper types.** `Quantity(string="120m")` and `IntOrString(int_val=8080)` are classes,
-  as in the current client, not a plain `str` or `int`.
+  fields keep the proto names (`errorIfMissing`): buffa has `idiomatic_field_names=true` for
+  snake case since 0.9, and this is on 0.7: the Connect transport of olai-http 0.0.15 needs
+  connectrpc 0.7, which needs buffa 0.7.
 - **Conveniences of the current client.** No event type on an event message, no reconnecting
   event stream, no `get_queues()` as a list: those would be a hand-written layer.
-- **Renamed modules.** The generator leaves the files of a module that was renamed behind.
 - **Errors.** The exception classes are named after HTTP statuses, reached through the code's
   Connect HTTP status.
 - **buf templates.** `generate.sh` still runs its own `buf.gen.yaml` and `buf.gen.connect.yaml`
   and hands trestle a descriptor: the template that trestle writes also has the local
   `protoc-gen-buffa-packaging` plugin, which was not installed here.
 - **Auth.** Bearer tokens are generated; basic auth is hand-written (`auth.rs`, 45 lines).
-  Kerberos would be another hand-written olai-http `RequestSigner`.
-- **Packaging.** No wheel was built or published; `stubs.sh` stands in for a task runner.
+  The current clients have no Kerberos either; only the server reads it.
+- **Packaging.** `just wheel` builds a wheel for this machine. Nothing builds the wheels of the
+  other platforms or publishes them.
 
 Costs to weigh:
 

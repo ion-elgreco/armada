@@ -13,7 +13,7 @@ dev = ["maturin>=1.16,<2", "pytest>=8", "ruff>=0.15"]
 
 [tool.maturin]
 module-name = "armada_client._core"
-# The Python package `armada_client/` is under python/. `../../stubs.sh` writes the stubs of
+# The Python package `armada_client/` is under python/. `just generate-stubs` writes the stubs of
 # `armada_client._core` in it.
 python-source = "python"
 

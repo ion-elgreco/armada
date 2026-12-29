@@ -169,8 +169,12 @@ impl EventService {
         )
     }
 
-    pub fn watch(&self) -> crate::codegen::event::WatchBuilder {
-        crate::codegen::event::WatchBuilder::new(self.client.clone())
+    pub fn watch(
+        &self,
+        queue: impl Into<String>,
+        job_set_id: impl Into<String>,
+    ) -> crate::codegen::event::WatchBuilder {
+        crate::codegen::event::WatchBuilder::new(self.client.clone(), queue, job_set_id)
     }
 
     pub fn health(&self) -> crate::codegen::event::HealthBuilder {
@@ -197,28 +201,46 @@ pub struct JobsService {
 }
 
 impl JobsService {
-    pub fn get_job_status(&self) -> crate::codegen::jobs::GetJobStatusBuilder {
-        crate::codegen::jobs::GetJobStatusBuilder::new(self.client.clone())
+    pub fn get_job_status(
+        &self,
+        job_ids: Vec<String>,
+    ) -> crate::codegen::jobs::GetJobStatusBuilder {
+        crate::codegen::jobs::GetJobStatusBuilder::new(self.client.clone(), job_ids)
     }
 
     pub fn get_job_status_using_external_job_uri(
         &self,
+        queue: impl Into<String>,
+        jobset: impl Into<String>,
+        external_job_uri: impl Into<String>,
     ) -> crate::codegen::jobs::GetJobStatusUsingExternalJobUriBuilder {
         crate::codegen::jobs::GetJobStatusUsingExternalJobUriBuilder::new(
             self.client.clone(),
+            queue,
+            jobset,
+            external_job_uri,
         )
     }
 
-    pub fn get_job_details(&self) -> crate::codegen::jobs::GetJobDetailsBuilder {
-        crate::codegen::jobs::GetJobDetailsBuilder::new(self.client.clone())
+    pub fn get_job_details(
+        &self,
+        job_ids: Vec<String>,
+    ) -> crate::codegen::jobs::GetJobDetailsBuilder {
+        crate::codegen::jobs::GetJobDetailsBuilder::new(self.client.clone(), job_ids)
     }
 
-    pub fn get_job_errors(&self) -> crate::codegen::jobs::GetJobErrorsBuilder {
-        crate::codegen::jobs::GetJobErrorsBuilder::new(self.client.clone())
+    pub fn get_job_errors(
+        &self,
+        job_ids: Vec<String>,
+    ) -> crate::codegen::jobs::GetJobErrorsBuilder {
+        crate::codegen::jobs::GetJobErrorsBuilder::new(self.client.clone(), job_ids)
     }
 
-    pub fn get_job_run_details(&self) -> crate::codegen::jobs::GetJobRunDetailsBuilder {
-        crate::codegen::jobs::GetJobRunDetailsBuilder::new(self.client.clone())
+    pub fn get_job_run_details(
+        &self,
+        run_ids: Vec<String>,
+    ) -> crate::codegen::jobs::GetJobRunDetailsBuilder {
+        crate::codegen::jobs::GetJobRunDetailsBuilder::new(self.client.clone(), run_ids)
     }
 
     pub fn get_active_queues(&self) -> crate::codegen::jobs::GetActiveQueuesBuilder {
@@ -245,48 +267,88 @@ pub struct QueueService {
 }
 
 impl QueueService {
-    pub fn create_queue(&self) -> crate::codegen::queue::CreateQueueBuilder {
-        crate::codegen::queue::CreateQueueBuilder::new(self.client.clone())
+    pub fn create_queue(
+        &self,
+        name: impl Into<String>,
+        priority_factor: f64,
+    ) -> crate::codegen::queue::CreateQueueBuilder {
+        crate::codegen::queue::CreateQueueBuilder::new(
+            self.client.clone(),
+            name,
+            priority_factor,
+        )
     }
 
-    pub fn create_queues(&self) -> crate::codegen::queue::CreateQueuesBuilder {
-        crate::codegen::queue::CreateQueuesBuilder::new(self.client.clone())
+    pub fn create_queues(
+        &self,
+        queues: Vec<Queue>,
+    ) -> crate::codegen::queue::CreateQueuesBuilder {
+        crate::codegen::queue::CreateQueuesBuilder::new(self.client.clone(), queues)
     }
 
-    pub fn update_queue(&self) -> crate::codegen::queue::UpdateQueueBuilder {
-        crate::codegen::queue::UpdateQueueBuilder::new(self.client.clone())
+    pub fn update_queue(
+        &self,
+        name: impl Into<String>,
+        priority_factor: f64,
+    ) -> crate::codegen::queue::UpdateQueueBuilder {
+        crate::codegen::queue::UpdateQueueBuilder::new(
+            self.client.clone(),
+            name,
+            priority_factor,
+        )
     }
 
-    pub fn update_queues(&self) -> crate::codegen::queue::UpdateQueuesBuilder {
-        crate::codegen::queue::UpdateQueuesBuilder::new(self.client.clone())
+    pub fn update_queues(
+        &self,
+        queues: Vec<Queue>,
+    ) -> crate::codegen::queue::UpdateQueuesBuilder {
+        crate::codegen::queue::UpdateQueuesBuilder::new(self.client.clone(), queues)
     }
 
-    pub fn delete_queue(&self) -> crate::codegen::queue::DeleteQueueBuilder {
-        crate::codegen::queue::DeleteQueueBuilder::new(self.client.clone())
+    pub fn delete_queue(
+        &self,
+        name: impl Into<String>,
+    ) -> crate::codegen::queue::DeleteQueueBuilder {
+        crate::codegen::queue::DeleteQueueBuilder::new(self.client.clone(), name)
     }
 
-    pub fn get_queue(&self) -> crate::codegen::queue::GetQueueBuilder {
-        crate::codegen::queue::GetQueueBuilder::new(self.client.clone())
+    pub fn get_queue(
+        &self,
+        name: impl Into<String>,
+    ) -> crate::codegen::queue::GetQueueBuilder {
+        crate::codegen::queue::GetQueueBuilder::new(self.client.clone(), name)
     }
 
     pub fn get_queues(&self) -> crate::codegen::queue::GetQueuesBuilder {
         crate::codegen::queue::GetQueuesBuilder::new(self.client.clone())
     }
 
-    pub fn cordon_queue(&self) -> crate::codegen::queue::CordonQueueBuilder {
-        crate::codegen::queue::CordonQueueBuilder::new(self.client.clone())
+    pub fn cordon_queue(
+        &self,
+        name: impl Into<String>,
+    ) -> crate::codegen::queue::CordonQueueBuilder {
+        crate::codegen::queue::CordonQueueBuilder::new(self.client.clone(), name)
     }
 
-    pub fn uncordon_queue(&self) -> crate::codegen::queue::UncordonQueueBuilder {
-        crate::codegen::queue::UncordonQueueBuilder::new(self.client.clone())
+    pub fn uncordon_queue(
+        &self,
+        name: impl Into<String>,
+    ) -> crate::codegen::queue::UncordonQueueBuilder {
+        crate::codegen::queue::UncordonQueueBuilder::new(self.client.clone(), name)
     }
 
-    pub fn preempt_on_queue(&self) -> crate::codegen::queue::PreemptOnQueueBuilder {
-        crate::codegen::queue::PreemptOnQueueBuilder::new(self.client.clone())
+    pub fn preempt_on_queue(
+        &self,
+        name: impl Into<String>,
+    ) -> crate::codegen::queue::PreemptOnQueueBuilder {
+        crate::codegen::queue::PreemptOnQueueBuilder::new(self.client.clone(), name)
     }
 
-    pub fn cancel_on_queue(&self) -> crate::codegen::queue::CancelOnQueueBuilder {
-        crate::codegen::queue::CancelOnQueueBuilder::new(self.client.clone())
+    pub fn cancel_on_queue(
+        &self,
+        name: impl Into<String>,
+    ) -> crate::codegen::queue::CancelOnQueueBuilder {
+        crate::codegen::queue::CancelOnQueueBuilder::new(self.client.clone(), name)
     }
 }
 
@@ -311,8 +373,12 @@ pub struct RetryPolicyService {
 impl RetryPolicyService {
     pub fn create_retry_policy(
         &self,
+        name: impl Into<String>,
     ) -> crate::codegen::retry_policy::CreateRetryPolicyBuilder {
-        crate::codegen::retry_policy::CreateRetryPolicyBuilder::new(self.client.clone())
+        crate::codegen::retry_policy::CreateRetryPolicyBuilder::new(
+            self.client.clone(),
+            name,
+        )
     }
 
     pub fn update_retry_policy(
@@ -371,43 +437,108 @@ pub struct SubmitService {
 }
 
 impl SubmitService {
-    pub fn submit_jobs(&self) -> crate::codegen::submit::SubmitJobsBuilder {
-        crate::codegen::submit::SubmitJobsBuilder::new(self.client.clone())
+    pub fn submit_jobs(
+        &self,
+        queue: impl Into<String>,
+        job_set_id: impl Into<String>,
+        job_request_items: Vec<JobSubmitRequestItem>,
+    ) -> crate::codegen::submit::SubmitJobsBuilder {
+        crate::codegen::submit::SubmitJobsBuilder::new(
+            self.client.clone(),
+            queue,
+            job_set_id,
+            job_request_items,
+        )
     }
 
-    pub fn cancel_jobs(&self) -> crate::codegen::submit::CancelJobsBuilder {
-        crate::codegen::submit::CancelJobsBuilder::new(self.client.clone())
+    pub fn cancel_jobs(
+        &self,
+        job_set_id: impl Into<String>,
+        queue: impl Into<String>,
+    ) -> crate::codegen::submit::CancelJobsBuilder {
+        crate::codegen::submit::CancelJobsBuilder::new(
+            self.client.clone(),
+            job_set_id,
+            queue,
+        )
     }
 
-    pub fn cancel_job_set(&self) -> crate::codegen::submit::CancelJobSetBuilder {
-        crate::codegen::submit::CancelJobSetBuilder::new(self.client.clone())
+    pub fn cancel_job_set(
+        &self,
+        job_set_id: impl Into<String>,
+        queue: impl Into<String>,
+    ) -> crate::codegen::submit::CancelJobSetBuilder {
+        crate::codegen::submit::CancelJobSetBuilder::new(
+            self.client.clone(),
+            job_set_id,
+            queue,
+        )
     }
 
-    pub fn reprioritize_jobs(&self) -> crate::codegen::submit::ReprioritizeJobsBuilder {
-        crate::codegen::submit::ReprioritizeJobsBuilder::new(self.client.clone())
+    pub fn reprioritize_jobs(
+        &self,
+        job_set_id: impl Into<String>,
+        queue: impl Into<String>,
+        new_priority: f64,
+    ) -> crate::codegen::submit::ReprioritizeJobsBuilder {
+        crate::codegen::submit::ReprioritizeJobsBuilder::new(
+            self.client.clone(),
+            job_set_id,
+            queue,
+            new_priority,
+        )
     }
 
-    pub fn preempt_jobs(&self) -> crate::codegen::submit::PreemptJobsBuilder {
-        crate::codegen::submit::PreemptJobsBuilder::new(self.client.clone())
+    pub fn preempt_jobs(
+        &self,
+        queue: impl Into<String>,
+        job_set_id: impl Into<String>,
+        job_ids: Vec<String>,
+    ) -> crate::codegen::submit::PreemptJobsBuilder {
+        crate::codegen::submit::PreemptJobsBuilder::new(
+            self.client.clone(),
+            queue,
+            job_set_id,
+            job_ids,
+        )
     }
 
-    pub fn create_queue(&self) -> crate::codegen::submit::CreateQueueBuilder {
-        crate::codegen::submit::CreateQueueBuilder::new(self.client.clone())
+    pub fn create_queue(
+        &self,
+        name: impl Into<String>,
+        priority_factor: f64,
+    ) -> crate::codegen::submit::CreateQueueBuilder {
+        crate::codegen::submit::CreateQueueBuilder::new(
+            self.client.clone(),
+            name,
+            priority_factor,
+        )
     }
 
-    pub fn create_queues(&self) -> crate::codegen::submit::CreateQueuesBuilder {
-        crate::codegen::submit::CreateQueuesBuilder::new(self.client.clone())
+    pub fn create_queues(
+        &self,
+        queues: Vec<Queue>,
+    ) -> crate::codegen::submit::CreateQueuesBuilder {
+        crate::codegen::submit::CreateQueuesBuilder::new(self.client.clone(), queues)
     }
 
     pub fn update_queue(
         &self,
         name: impl Into<String>,
+        priority_factor: f64,
     ) -> crate::codegen::submit::UpdateQueueBuilder {
-        crate::codegen::submit::UpdateQueueBuilder::new(self.client.clone(), name)
+        crate::codegen::submit::UpdateQueueBuilder::new(
+            self.client.clone(),
+            name,
+            priority_factor,
+        )
     }
 
-    pub fn update_queues(&self) -> crate::codegen::submit::UpdateQueuesBuilder {
-        crate::codegen::submit::UpdateQueuesBuilder::new(self.client.clone())
+    pub fn update_queues(
+        &self,
+        queues: Vec<Queue>,
+    ) -> crate::codegen::submit::UpdateQueuesBuilder {
+        crate::codegen::submit::UpdateQueuesBuilder::new(self.client.clone(), queues)
     }
 
     pub fn delete_queue(

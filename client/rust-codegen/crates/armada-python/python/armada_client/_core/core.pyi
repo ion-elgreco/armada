@@ -3,9 +3,7 @@
 The classes of the `core` API.
 """
 
-from .intstr import IntOrString
 from .meta import Condition, LabelSelector, ObjectMeta
-from .resource import Quantity
 from _typeshed import SupportsGetItem
 from typing import SupportsIndex, final
 
@@ -1362,7 +1360,7 @@ class EmptyDirVolumeSource:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls, /, *, medium: str | None = None, size_limit: Quantity | None = None
+        cls, /, *, medium: str | None = None, size_limit: str | None = None
     ) -> EmptyDirVolumeSource: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -1375,7 +1373,7 @@ class EmptyDirVolumeSource:
         +optional
         """
     @property
-    def size_limit(self, /) -> Quantity | None:
+    def size_limit(self, /) -> str | None:
         """
         sizeLimit is the total amount of local storage required for this EmptyDir volume.
         The size limit is also applicable for memory medium.
@@ -2262,7 +2260,7 @@ class HTTPGetAction:
         /,
         *,
         path: str | None = None,
-        port: IntOrString | None = None,
+        port: int | str | None = None,
         host: str | None = None,
         scheme: str | None = None,
         http_headers: SupportsGetItem[int, HTTPHeader] | None = None,
@@ -2289,7 +2287,7 @@ class HTTPGetAction:
         +optional
         """
     @property
-    def port(self, /) -> IntOrString | None:
+    def port(self, /) -> int | str | None:
         """
         Name or number of the port to access on the container.
         Number must be in the range 1 to 65535.
@@ -3934,7 +3932,7 @@ class PodSpec:
         runtime_class_name: str | None = None,
         enable_service_links: bool | None = None,
         preemption_policy: str | None = None,
-        overhead: dict[str, Quantity] | None = None,
+        overhead: dict[str, str] | None = None,
         topology_spread_constraints: SupportsGetItem[int, TopologySpreadConstraint]
         | None = None,
         set_hostname_as_fqdn: bool | None = None,
@@ -4185,7 +4183,7 @@ class PodSpec:
         +optional
         """
     @property
-    def overhead(self, /) -> dict[str, Quantity]:
+    def overhead(self, /) -> dict[str, str]:
         """
         Overhead represents the resource overhead associated with running a pod for a given RuntimeClass.
         This field will be autopopulated at admission time by the RuntimeClass admission controller. If
@@ -4875,7 +4873,7 @@ class ResourceFieldSelector:
         *,
         container_name: str | None = None,
         resource: str | None = None,
-        divisor: Quantity | None = None,
+        divisor: str | None = None,
     ) -> ResourceFieldSelector: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -4885,7 +4883,7 @@ class ResourceFieldSelector:
         +optional
         """
     @property
-    def divisor(self, /) -> Quantity | None:
+    def divisor(self, /) -> str | None:
         """
         Specifies the output format of the exposed resources, defaults to "1"
         +optional
@@ -4907,8 +4905,8 @@ class ResourceRequirements:
         cls,
         /,
         *,
-        limits: dict[str, Quantity] | None = None,
-        requests: dict[str, Quantity] | None = None,
+        limits: dict[str, str] | None = None,
+        requests: dict[str, str] | None = None,
         claims: SupportsGetItem[int, ResourceClaim] | None = None,
     ) -> ResourceRequirements: ...
     def __repr__(self, /) -> str: ...
@@ -4929,14 +4927,14 @@ class ResourceRequirements:
         +optional
         """
     @property
-    def limits(self, /) -> dict[str, Quantity]:
+    def limits(self, /) -> dict[str, str]:
         """
         Limits describes the maximum amount of compute resources allowed.
         More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
         +optional
         """
     @property
-    def requests(self, /) -> dict[str, Quantity]:
+    def requests(self, /) -> dict[str, str]:
         """
         Requests describes the minimum amount of compute resources required.
         If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
@@ -5565,7 +5563,7 @@ class ServicePort:
         +optional
         """
     @property
-    def target_port(self, /) -> IntOrString | None:
+    def target_port(self, /) -> int | str | None:
         """
         Number or name of the port to access on the pods targeted by the service.
         Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
@@ -6012,7 +6010,7 @@ class TCPSocketAction:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls, /, *, port: IntOrString | None = None, host: str | None = None
+        cls, /, *, port: int | str | None = None, host: str | None = None
     ) -> TCPSocketAction: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -6022,7 +6020,7 @@ class TCPSocketAction:
         +optional
         """
     @property
-    def port(self, /) -> IntOrString | None:
+    def port(self, /) -> int | str | None:
         """
         Number or name of the port to access on the container.
         Number must be in the range 1 to 65535.
@@ -6596,19 +6594,19 @@ class VolumeResourceRequirements:
         cls,
         /,
         *,
-        limits: dict[str, Quantity] | None = None,
-        requests: dict[str, Quantity] | None = None,
+        limits: dict[str, str] | None = None,
+        requests: dict[str, str] | None = None,
     ) -> VolumeResourceRequirements: ...
     def __repr__(self, /) -> str: ...
     @property
-    def limits(self, /) -> dict[str, Quantity]:
+    def limits(self, /) -> dict[str, str]:
         """
         Limits describes the maximum amount of compute resources allowed.
         More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
         +optional
         """
     @property
-    def requests(self, /) -> dict[str, Quantity]:
+    def requests(self, /) -> dict[str, str]:
         """
         Requests describes the minimum amount of compute resources required.
         If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,

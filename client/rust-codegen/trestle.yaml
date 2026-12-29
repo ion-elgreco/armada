@@ -40,3 +40,10 @@ generate:
         # Every API proto is in the package `api`.
         module_names:
           api: models
+        # Kubernetes wrappers of a scalar: a str, and an int or a str, in Python.
+        value_types:
+          k8s.io.apimachinery.pkg.api.resource.Quantity:
+            fields: [string]
+          k8s.io.apimachinery.pkg.util.intstr.IntOrString:
+            fields: [intVal, strVal]
+            tag: type

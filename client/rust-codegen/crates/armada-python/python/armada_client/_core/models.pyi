@@ -5,7 +5,6 @@ The classes of the `models` API.
 
 from .core import PodSpec, ResourceRequirements, Service
 from .networking import Ingress
-from .resource import Quantity
 from _typeshed import SupportsGetItem
 from armada_client._enums import (
     Cause,
@@ -228,24 +227,14 @@ class EventService:
         Like `health`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def watch(
-        self,
-        /,
-        *,
-        queue: str | None = None,
-        job_set_id: str | None = None,
-        from_id: str | None = None,
+        self, /, queue: str, job_set_id: str, *, from_id: str | None = None
     ) -> Iterator[EventStreamMessage]:
         """
         Returns:
             swagger:model
         """
     def watch_async(
-        self,
-        /,
-        *,
-        queue: str | None = None,
-        job_set_id: str | None = None,
-        from_id: str | None = None,
+        self, /, queue: str, job_set_id: str, *, from_id: str | None = None
     ) -> AsyncIterator[EventStreamMessage]:
         """
         Like `watch`, but returns an async iterator. Read it in a running event loop.
@@ -980,7 +969,7 @@ class JobUtilisationEvent:
     def __ne__(self, value: object, /) -> bool: ...
     def __repr__(self, /) -> str: ...
     @property
-    def avg_resources_for_period(self, /) -> dict[str, Quantity]: ...
+    def avg_resources_for_period(self, /) -> dict[str, str]: ...
     @property
     def cluster_id(self, /) -> str: ...
     @property
@@ -992,7 +981,7 @@ class JobUtilisationEvent:
     @property
     def kubernetes_id(self, /) -> str: ...
     @property
-    def max_resources_for_period(self, /) -> dict[str, Quantity]: ...
+    def max_resources_for_period(self, /) -> dict[str, str]: ...
     @property
     def node_name(self, /) -> str: ...
     @property
@@ -1007,7 +996,7 @@ class JobUtilisationEvent:
     @property
     def queue(self, /) -> str: ...
     @property
-    def total_cumulative_usage(self, /) -> dict[str, Quantity]: ...
+    def total_cumulative_usage(self, /) -> dict[str, str]: ...
 
 @final
 class JobsService:
@@ -1026,8 +1015,8 @@ class JobsService:
     def get_job_details(
         self,
         /,
+        job_ids: SupportsGetItem[int, str],
         *,
-        job_ids: SupportsGetItem[int, str] | None = None,
         expand_job_spec: bool | None = None,
         expand_job_run: bool | None = None,
     ) -> JobDetailsResponse:
@@ -1038,8 +1027,8 @@ class JobsService:
     def get_job_details_async(
         self,
         /,
+        job_ids: SupportsGetItem[int, str],
         *,
-        job_ids: SupportsGetItem[int, str] | None = None,
         expand_job_spec: bool | None = None,
         expand_job_run: bool | None = None,
     ) -> Future[JobDetailsResponse]:
@@ -1047,63 +1036,53 @@ class JobsService:
         Like `get_job_details`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def get_job_errors(
-        self, /, *, job_ids: SupportsGetItem[int, str] | None = None
+        self, /, job_ids: SupportsGetItem[int, str]
     ) -> JobErrorsResponse:
         """
         Returns:
             The requested resource
         """
     def get_job_errors_async(
-        self, /, *, job_ids: SupportsGetItem[int, str] | None = None
+        self, /, job_ids: SupportsGetItem[int, str]
     ) -> Future[JobErrorsResponse]:
         """
         Like `get_job_errors`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def get_job_run_details(
-        self, /, *, run_ids: SupportsGetItem[int, str] | None = None
+        self, /, run_ids: SupportsGetItem[int, str]
     ) -> JobRunDetailsResponse:
         """
         Returns:
             The requested resource
         """
     def get_job_run_details_async(
-        self, /, *, run_ids: SupportsGetItem[int, str] | None = None
+        self, /, run_ids: SupportsGetItem[int, str]
     ) -> Future[JobRunDetailsResponse]:
         """
         Like `get_job_run_details`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def get_job_status(
-        self, /, *, job_ids: SupportsGetItem[int, str] | None = None
+        self, /, job_ids: SupportsGetItem[int, str]
     ) -> JobStatusResponse:
         """
         Returns:
             The requested resource
         """
     def get_job_status_async(
-        self, /, *, job_ids: SupportsGetItem[int, str] | None = None
+        self, /, job_ids: SupportsGetItem[int, str]
     ) -> Future[JobStatusResponse]:
         """
         Like `get_job_status`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def get_job_status_using_external_job_uri(
-        self,
-        /,
-        *,
-        queue: str | None = None,
-        jobset: str | None = None,
-        external_job_uri: str | None = None,
+        self, /, queue: str, jobset: str, external_job_uri: str
     ) -> JobStatusResponse:
         """
         Returns:
             The requested resource
         """
     def get_job_status_using_external_job_uri_async(
-        self,
-        /,
-        *,
-        queue: str | None = None,
-        jobset: str | None = None,
-        external_job_uri: str | None = None,
+        self, /, queue: str, jobset: str, external_job_uri: str
     ) -> Future[JobStatusResponse]:
         """
         Like `get_job_status_using_external_job_uri`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
@@ -1174,9 +1153,9 @@ class Queue:
     def __new__(
         cls,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1279,8 +1258,8 @@ class QueueService:
     def cancel_on_queue(
         self,
         /,
+        name: str,
         *,
-        name: str | None = None,
         priority_classes: SupportsGetItem[int, str] | None = None,
         job_states: SupportsGetItem[int, JobState | str] | None = None,
         pools: SupportsGetItem[int, str] | None = None,
@@ -1293,8 +1272,8 @@ class QueueService:
     def cancel_on_queue_async(
         self,
         /,
+        name: str,
         *,
-        name: str | None = None,
         priority_classes: SupportsGetItem[int, str] | None = None,
         job_states: SupportsGetItem[int, JobState | str] | None = None,
         pools: SupportsGetItem[int, str] | None = None,
@@ -1302,17 +1281,17 @@ class QueueService:
         """
         Like `cancel_on_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def cordon_queue(self, /, *, name: str | None = None) -> None: ...
-    def cordon_queue_async(self, /, *, name: str | None = None) -> Future[None]:
+    def cordon_queue(self, /, name: str) -> None: ...
+    def cordon_queue_async(self, /, name: str) -> Future[None]:
         """
         Like `cordon_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def create_queue(
         self,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1340,9 +1319,9 @@ class QueueService:
     def create_queue_async(
         self,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1358,29 +1337,29 @@ class QueueService:
         Like `create_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def create_queues(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> BatchQueueCreateResponse:
         """
         Returns:
             The requested resource
         """
     def create_queues_async(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> Future[BatchQueueCreateResponse]:
         """
         Like `create_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def delete_queue(self, /, *, name: str | None = None) -> None: ...
-    def delete_queue_async(self, /, *, name: str | None = None) -> Future[None]:
+    def delete_queue(self, /, name: str) -> None: ...
+    def delete_queue_async(self, /, name: str) -> Future[None]:
         """
         Like `delete_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def get_queue(self, /, *, name: str | None = None) -> Queue:
+    def get_queue(self, /, name: str) -> Queue:
         """
         Returns:
             swagger:model
         """
-    def get_queue_async(self, /, *, name: str | None = None) -> Future[Queue]:
+    def get_queue_async(self, /, name: str) -> Future[Queue]:
         """
         Like `get_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
@@ -1400,8 +1379,8 @@ class QueueService:
     def preempt_on_queue(
         self,
         /,
+        name: str,
         *,
-        name: str | None = None,
         priority_classes: SupportsGetItem[int, str] | None = None,
         pools: SupportsGetItem[int, str] | None = None,
     ) -> None:
@@ -1412,25 +1391,25 @@ class QueueService:
     def preempt_on_queue_async(
         self,
         /,
+        name: str,
         *,
-        name: str | None = None,
         priority_classes: SupportsGetItem[int, str] | None = None,
         pools: SupportsGetItem[int, str] | None = None,
     ) -> Future[None]:
         """
         Like `preempt_on_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def uncordon_queue(self, /, *, name: str | None = None) -> None: ...
-    def uncordon_queue_async(self, /, *, name: str | None = None) -> Future[None]:
+    def uncordon_queue(self, /, name: str) -> None: ...
+    def uncordon_queue_async(self, /, name: str) -> Future[None]:
         """
         Like `uncordon_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def update_queue(
         self,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1458,9 +1437,9 @@ class QueueService:
     def update_queue_async(
         self,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1476,14 +1455,14 @@ class QueueService:
         Like `update_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def update_queues(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> BatchQueueUpdateResponse:
         """
         Returns:
             The requested resource
         """
     def update_queues_async(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> Future[BatchQueueUpdateResponse]:
         """
         Like `update_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
@@ -1585,8 +1564,8 @@ class RetryPolicyService:
     def create_retry_policy(
         self,
         /,
+        name: str,
         *,
-        name: str | None = None,
         retry_limit: SupportsIndex | None = None,
         default_action: RetryAction | str | None = None,
         rules: SupportsGetItem[int, RetryRule] | None = None,
@@ -1599,8 +1578,8 @@ class RetryPolicyService:
     def create_retry_policy_async(
         self,
         /,
+        name: str,
         *,
-        name: str | None = None,
         retry_limit: SupportsIndex | None = None,
         default_action: RetryAction | str | None = None,
         rules: SupportsGetItem[int, RetryRule] | None = None,
@@ -1776,18 +1755,18 @@ class SubmitService:
     def cancel_job_set(
         self,
         /,
+        job_set_id: str,
+        queue: str,
         *,
-        job_set_id: str | None = None,
-        queue: str | None = None,
         filter: JobSetFilter | None = None,
         reason: str | None = None,
     ) -> None: ...
     def cancel_job_set_async(
         self,
         /,
+        job_set_id: str,
+        queue: str,
         *,
-        job_set_id: str | None = None,
-        queue: str | None = None,
         filter: JobSetFilter | None = None,
         reason: str | None = None,
     ) -> Future[None]:
@@ -1797,10 +1776,10 @@ class SubmitService:
     def cancel_jobs(
         self,
         /,
+        job_set_id: str,
+        queue: str,
         *,
         job_id: str | None = None,
-        job_set_id: str | None = None,
-        queue: str | None = None,
         job_ids: SupportsGetItem[int, str] | None = None,
         reason: str | None = None,
     ) -> CancellationResult:
@@ -1811,10 +1790,10 @@ class SubmitService:
     def cancel_jobs_async(
         self,
         /,
+        job_set_id: str,
+        queue: str,
         *,
         job_id: str | None = None,
-        job_set_id: str | None = None,
-        queue: str | None = None,
         job_ids: SupportsGetItem[int, str] | None = None,
         reason: str | None = None,
     ) -> Future[CancellationResult]:
@@ -1824,9 +1803,9 @@ class SubmitService:
     def create_queue(
         self,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1854,9 +1833,9 @@ class SubmitService:
     def create_queue_async(
         self,
         /,
+        name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        name: str | None = None,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -1872,14 +1851,14 @@ class SubmitService:
         Like `create_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def create_queues(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> BatchQueueCreateResponse:
         """
         Returns:
             The requested resource
         """
     def create_queues_async(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> Future[BatchQueueCreateResponse]:
         """
         Like `create_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
@@ -1921,10 +1900,10 @@ class SubmitService:
     def preempt_jobs(
         self,
         /,
+        queue: str,
+        job_set_id: str,
+        job_ids: SupportsGetItem[int, str],
         *,
-        queue: str | None = None,
-        job_set_id: str | None = None,
-        job_ids: SupportsGetItem[int, str] | None = None,
         reason: str | None = None,
     ) -> PreemptionResult:
         """
@@ -1934,10 +1913,10 @@ class SubmitService:
     def preempt_jobs_async(
         self,
         /,
+        queue: str,
+        job_set_id: str,
+        job_ids: SupportsGetItem[int, str],
         *,
-        queue: str | None = None,
-        job_set_id: str | None = None,
-        job_ids: SupportsGetItem[int, str] | None = None,
         reason: str | None = None,
     ) -> Future[PreemptionResult]:
         """
@@ -1946,11 +1925,11 @@ class SubmitService:
     def reprioritize_jobs(
         self,
         /,
+        job_set_id: str,
+        queue: str,
+        new_priority: SupportsFloat | SupportsIndex,
         *,
         job_ids: SupportsGetItem[int, str] | None = None,
-        job_set_id: str | None = None,
-        queue: str | None = None,
-        new_priority: SupportsFloat | SupportsIndex | None = None,
     ) -> JobReprioritizeResponse:
         """
         Returns:
@@ -1959,11 +1938,11 @@ class SubmitService:
     def reprioritize_jobs_async(
         self,
         /,
+        job_set_id: str,
+        queue: str,
+        new_priority: SupportsFloat | SupportsIndex,
         *,
         job_ids: SupportsGetItem[int, str] | None = None,
-        job_set_id: str | None = None,
-        queue: str | None = None,
-        new_priority: SupportsFloat | SupportsIndex | None = None,
     ) -> Future[JobReprioritizeResponse]:
         """
         Like `reprioritize_jobs`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
@@ -1971,10 +1950,9 @@ class SubmitService:
     def submit_jobs(
         self,
         /,
-        *,
-        queue: str | None = None,
-        job_set_id: str | None = None,
-        job_request_items: SupportsGetItem[int, JobSubmitRequestItem] | None = None,
+        queue: str,
+        job_set_id: str,
+        job_request_items: SupportsGetItem[int, JobSubmitRequestItem],
     ) -> JobSubmitResponse:
         """
         Returns:
@@ -1983,10 +1961,9 @@ class SubmitService:
     def submit_jobs_async(
         self,
         /,
-        *,
-        queue: str | None = None,
-        job_set_id: str | None = None,
-        job_request_items: SupportsGetItem[int, JobSubmitRequestItem] | None = None,
+        queue: str,
+        job_set_id: str,
+        job_request_items: SupportsGetItem[int, JobSubmitRequestItem],
     ) -> Future[JobSubmitResponse]:
         """
         Like `submit_jobs`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
@@ -1995,8 +1972,8 @@ class SubmitService:
         self,
         /,
         name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -2025,8 +2002,8 @@ class SubmitService:
         self,
         /,
         name: str,
+        priority_factor: SupportsFloat | SupportsIndex,
         *,
-        priority_factor: SupportsFloat | SupportsIndex | None = None,
         user_owners: SupportsGetItem[int, str] | None = None,
         group_owners: SupportsGetItem[int, str] | None = None,
         resource_limits: dict[str, SupportsFloat | SupportsIndex] | None = None,
@@ -2042,14 +2019,14 @@ class SubmitService:
         Like `update_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
     def update_queues(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> BatchQueueUpdateResponse:
         """
         Returns:
             The requested resource
         """
     def update_queues_async(
-        self, /, *, queues: SupportsGetItem[int, Queue] | None = None
+        self, /, queues: SupportsGetItem[int, Queue]
     ) -> Future[BatchQueueUpdateResponse]:
         """
         Like `update_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.

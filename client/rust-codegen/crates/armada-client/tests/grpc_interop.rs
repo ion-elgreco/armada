@@ -218,10 +218,7 @@ async fn root_client() {
     };
     let response = client
         .submit()
-        .submit_jobs()
-        .with_queue("q".to_string())
-        .with_job_set_id("js".to_string())
-        .with_job_request_items([item])
+        .submit_jobs("q", "js", vec![item])
         .await
         .unwrap();
     assert_eq!(
@@ -232,8 +229,7 @@ async fn root_client() {
     // The same RPC name on another service is a different call.
     let armada_client::Error::Rpc(error) = client
         .queue()
-        .get_queue()
-        .with_name("x".to_string())
+        .get_queue("x")
         .await
         .unwrap_err()
     else {

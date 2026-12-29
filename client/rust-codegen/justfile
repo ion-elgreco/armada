@@ -1,0 +1,71 @@
+set shell := ["bash", "-uc"]
+
+# The Python package: the crate of the extension module, with its venv (`just venv`).
+package := justfile_directory() / "crates/armada-python"
+python := package / ".venv/bin/python"
+
+# The cargo profile of the builds: dev, or PROFILE.
+profile := env("PROFILE", "dev")
+
+# The grpc-go server that the tests call. Built by `just testserver`.
+testserver := justfile_directory() / "target/testserver"
+
+_default:
+    just --list
+
+# Make the venv of the Python package (crates/armada-python/.venv) with the dev tools, as uv.lock pins them; it does not build the package
+venv:
+    cd crates/armada-python && uv sync --no-install-project
+
+# Build the Python client and install it into the venv (dev profile, or PROFILE)
+develop: venv
+    cd crates/armada-python && uv run --no-sync maturin develop --profile {{ profile }}
+
+# Generate the models, the Rust client and the Python bindings from the protos; needs buf, trestle and the third-party protos of `mage BootstrapProto`
+generate:
+    ./generate.sh
+
+# Write the stubs of the Python client (armada_client/_core) from the built extension module, with PyO3's introspection, and format them with ruff
+generate-stubs:
+    #!/usr/bin/env bash
+    # maturin builds the module and reads the stub types that PyO3's
+    # `experimental-inspect` puts in it.
+    set -euo pipefail
+    if [ ! -x "{{ python }}" ]; then
+        echo "No Python at {{ python }}. Make the venv: just venv" >&2
+        exit 1
+    fi
+    out="{{ justfile_directory() }}/target/stubs"
+    rm -rf "$out"
+    (cd crates/armada-python && "$(dirname "{{ python }}")/maturin" generate-stubs --quiet --out "$out")
+    rm -rf crates/armada-python/python/armada_client/_core
+    cp -R "$out/armada_client/_core" crates/armada-python/python/armada_client/_core
+    "{{ python }}" -m ruff format --quiet crates/armada-python/python/armada_client/_core
+
+# Build the grpc-go server of the tests (testserver/) into target/testserver; needs go
+testserver:
+    cd {{ justfile_directory() }}/../.. && go build -o '{{ testserver }}' ./client/rust-codegen/testserver
+
+# Run the Rust client's tests against the test server
+test-rust: testserver
+    cd crates/armada-client && ARMADA_TESTSERVER='{{ testserver }}' cargo test --features olai-adapters
+
+# Run the Python client's tests against the test server; needs the client in the venv (just develop)
+test-python: testserver
+    cd crates/armada-python && ARMADA_TESTSERVER='{{ testserver }}' uv run --no-sync python tests/test_grpc.py
+
+# Build the wheel of the Python client into target/wheels (dev profile, or PROFILE=release), and run its tests from the wheel in a new environment
+wheel: testserver
+    #!/usr/bin/env bash
+    set -euo pipefail
+    out="{{ justfile_directory() }}/target/wheels"
+    rm -rf "$out"
+    (cd crates/armada-python && MATURIN_PEP517_ARGS="--profile {{ profile }}" uv build --wheel -o "$out")
+    # No cache: it keeps the files of an earlier wheel of the same name and version.
+    ARMADA_TESTSERVER='{{ testserver }}' uv run -q --isolated --no-project --no-cache --no-index --find-links "$out" --with armada-client python crates/armada-python/tests/test_grpc.py
+    ls "$out"
+
+# Run the Python client's linter and formatter, and fix what they can
+lint:
+    cd crates/armada-python && uv run --no-sync ruff check --fix .
+    cd crates/armada-python && uv run --no-sync ruff format .

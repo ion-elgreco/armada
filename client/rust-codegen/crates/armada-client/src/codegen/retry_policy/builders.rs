@@ -17,19 +17,15 @@ pub struct CreateRetryPolicyBuilder {
 impl CreateRetryPolicyBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `RetryPolicyServiceConnectClient`.
-    pub(crate) fn new(client: RetryPolicyServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: RetryPolicyServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = RetryPolicy {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 
     /// retry_limit is the maximum number of retries after the initial failure.

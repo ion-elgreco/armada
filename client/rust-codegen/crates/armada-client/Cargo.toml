@@ -6,6 +6,8 @@ publish = false
 
 [lib]
 name = "armada_client"
+# The generated models carry the comments of the protos, which rustdoc reads as Rust examples.
+doctest = false
 
 [dependencies]
 buffa = { version = "0.7", features = ["json"] }

@@ -17,20 +17,12 @@ pub struct GetJobStatusBuilder {
 impl GetJobStatusBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `JobsConnectClient`.
-    pub(crate) fn new(client: JobsConnectClient) -> Self {
+    pub(crate) fn new(client: JobsConnectClient, job_ids: Vec<String>) -> Self {
         let request = JobStatusRequest {
+            job_ids,
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set job_ids
-    pub fn with_job_ids<I>(mut self, job_ids: I) -> Self
-    where
-        I: IntoIterator<Item = String>,
-    {
-        self.request.job_ids = job_ids.into_iter().collect();
-        self
     }
 }
 
@@ -53,38 +45,19 @@ pub struct GetJobStatusUsingExternalJobUriBuilder {
 impl GetJobStatusUsingExternalJobUriBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `JobsConnectClient`.
-    pub(crate) fn new(client: JobsConnectClient) -> Self {
+    pub(crate) fn new(
+        client: JobsConnectClient,
+        queue: impl Into<String>,
+        jobset: impl Into<String>,
+        external_job_uri: impl Into<String>,
+    ) -> Self {
         let request = JobStatusUsingExternalJobUriRequest {
+            queue: queue.into(),
+            jobset: jobset.into(),
+            external_job_uri: external_job_uri.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set queue
-    pub fn with_queue(mut self, queue: impl Into<Option<String>>) -> Self {
-        if let Some(queue) = queue.into() {
-            self.request.queue = queue.into();
-        }
-        self
-    }
-
-    /// Set jobset
-    pub fn with_jobset(mut self, jobset: impl Into<Option<String>>) -> Self {
-        if let Some(jobset) = jobset.into() {
-            self.request.jobset = jobset.into();
-        }
-        self
-    }
-
-    /// Set external_job_uri
-    pub fn with_external_job_uri(
-        mut self,
-        external_job_uri: impl Into<Option<String>>,
-    ) -> Self {
-        if let Some(external_job_uri) = external_job_uri.into() {
-            self.request.external_job_uri = external_job_uri.into();
-        }
-        self
     }
 }
 
@@ -109,20 +82,12 @@ pub struct GetJobDetailsBuilder {
 impl GetJobDetailsBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `JobsConnectClient`.
-    pub(crate) fn new(client: JobsConnectClient) -> Self {
+    pub(crate) fn new(client: JobsConnectClient, job_ids: Vec<String>) -> Self {
         let request = JobDetailsRequest {
+            job_ids,
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set job_ids
-    pub fn with_job_ids<I>(mut self, job_ids: I) -> Self
-    where
-        I: IntoIterator<Item = String>,
-    {
-        self.request.job_ids = job_ids.into_iter().collect();
-        self
     }
 
     /// Set expand_job_spec
@@ -167,20 +132,12 @@ pub struct GetJobErrorsBuilder {
 impl GetJobErrorsBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `JobsConnectClient`.
-    pub(crate) fn new(client: JobsConnectClient) -> Self {
+    pub(crate) fn new(client: JobsConnectClient, job_ids: Vec<String>) -> Self {
         let request = JobErrorsRequest {
+            job_ids,
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set job_ids
-    pub fn with_job_ids<I>(mut self, job_ids: I) -> Self
-    where
-        I: IntoIterator<Item = String>,
-    {
-        self.request.job_ids = job_ids.into_iter().collect();
-        self
     }
 }
 
@@ -203,20 +160,12 @@ pub struct GetJobRunDetailsBuilder {
 impl GetJobRunDetailsBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `JobsConnectClient`.
-    pub(crate) fn new(client: JobsConnectClient) -> Self {
+    pub(crate) fn new(client: JobsConnectClient, run_ids: Vec<String>) -> Self {
         let request = JobRunDetailsRequest {
+            run_ids,
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set run_ids
-    pub fn with_run_ids<I>(mut self, run_ids: I) -> Self
-    where
-        I: IntoIterator<Item = String>,
-    {
-        self.request.run_ids = run_ids.into_iter().collect();
-        self
     }
 }
 

@@ -222,19 +222,14 @@ impl PyEventService {
 
     /// Returns:
     ///     swagger:model
-    #[pyo3(signature = (*, queue = None, job_set_id = None, from_id = None))]
+    #[pyo3(signature = (queue, job_set_id, *, from_id = None))]
     pub fn watch(
         &self,
-        queue: Option<String>,
-        job_set_id: Option<String>,
+        queue: String,
+        job_set_id: String,
         from_id: Option<String>,
     ) -> ::pyo3::PyResult<crate::codegen::py_stream::PyStream<PyEventStreamMessage>> {
-        let request = self
-            .client
-            .watch()
-            .with_queue(queue)
-            .with_job_set_id(job_set_id)
-            .with_from_id(from_id);
+        let request = self.client.watch(queue, job_set_id).with_from_id(from_id);
         let messages = ::futures::StreamExt::map(
             request.into_stream(),
             |message| {
@@ -247,21 +242,16 @@ impl PyEventService {
     }
 
     /// Like `watch`, but returns an async iterator. Read it in a running event loop.
-    #[pyo3(signature = (*, queue = None, job_set_id = None, from_id = None))]
+    #[pyo3(signature = (queue, job_set_id, *, from_id = None))]
     pub fn watch_async(
         &self,
-        queue: Option<String>,
-        job_set_id: Option<String>,
+        queue: String,
+        job_set_id: String,
         from_id: Option<String>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_stream::PyAsyncStream<PyEventStreamMessage>,
     > {
-        let request = self
-            .client
-            .watch()
-            .with_queue(queue)
-            .with_job_set_id(job_set_id)
-            .with_from_id(from_id);
+        let request = self.client.watch(queue, job_set_id).with_from_id(from_id);
         let messages = ::futures::StreamExt::map(
             request.into_stream(),
             |message| {
@@ -318,34 +308,28 @@ pub struct PyJobsService {
 impl PyJobsService {
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, job_ids = None))]
+    #[pyo3(signature = (job_ids))]
     pub fn get_job_status(
         &self,
         py: Python,
-        job_ids: Option<Vec<String>>,
+        job_ids: Vec<String>,
     ) -> PyArmadaResult<PyJobStatusResponse> {
-        let request = self
-            .client
-            .get_job_status()
-            .with_job_ids(job_ids.unwrap_or_default());
+        let request = self.client.get_job_status(job_ids);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(PyJobStatusResponse::from(result))
     }
 
     /// Like `get_job_status`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, job_ids = None))]
+    #[pyo3(signature = (job_ids))]
     pub fn get_job_status_async<'py>(
         &self,
         py: Python<'py>,
-        job_ids: Option<Vec<String>>,
+        job_ids: Vec<String>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyJobStatusResponse>,
     > {
-        let request = self
-            .client
-            .get_job_status()
-            .with_job_ids(job_ids.unwrap_or_default());
+        let request = self.client.get_job_status(job_ids);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -361,42 +345,36 @@ impl PyJobsService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, queue = None, jobset = None, external_job_uri = None))]
+    #[pyo3(signature = (queue, jobset, external_job_uri))]
     pub fn get_job_status_using_external_job_uri(
         &self,
         py: Python,
-        queue: Option<String>,
-        jobset: Option<String>,
-        external_job_uri: Option<String>,
+        queue: String,
+        jobset: String,
+        external_job_uri: String,
     ) -> PyArmadaResult<PyJobStatusResponse> {
         let request = self
             .client
-            .get_job_status_using_external_job_uri()
-            .with_queue(queue)
-            .with_jobset(jobset)
-            .with_external_job_uri(external_job_uri);
+            .get_job_status_using_external_job_uri(queue, jobset, external_job_uri);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(PyJobStatusResponse::from(result))
     }
 
     /// Like `get_job_status_using_external_job_uri`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, queue = None, jobset = None, external_job_uri = None))]
+    #[pyo3(signature = (queue, jobset, external_job_uri))]
     pub fn get_job_status_using_external_job_uri_async<'py>(
         &self,
         py: Python<'py>,
-        queue: Option<String>,
-        jobset: Option<String>,
-        external_job_uri: Option<String>,
+        queue: String,
+        jobset: String,
+        external_job_uri: String,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyJobStatusResponse>,
     > {
         let request = self
             .client
-            .get_job_status_using_external_job_uri()
-            .with_queue(queue)
-            .with_jobset(jobset)
-            .with_external_job_uri(external_job_uri);
+            .get_job_status_using_external_job_uri(queue, jobset, external_job_uri);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -412,20 +390,17 @@ impl PyJobsService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(
-        signature = (*, job_ids = None, expand_job_spec = None, expand_job_run = None)
-    )]
+    #[pyo3(signature = (job_ids, *, expand_job_spec = None, expand_job_run = None))]
     pub fn get_job_details(
         &self,
         py: Python,
-        job_ids: Option<Vec<String>>,
+        job_ids: Vec<String>,
         expand_job_spec: Option<bool>,
         expand_job_run: Option<bool>,
     ) -> PyArmadaResult<PyJobDetailsResponse> {
         let request = self
             .client
-            .get_job_details()
-            .with_job_ids(job_ids.unwrap_or_default())
+            .get_job_details(job_ids)
             .with_expand_job_spec(expand_job_spec)
             .with_expand_job_run(expand_job_run);
         #[allow(clippy::let_unit_value)]
@@ -434,13 +409,11 @@ impl PyJobsService {
     }
 
     /// Like `get_job_details`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(
-        signature = (*, job_ids = None, expand_job_spec = None, expand_job_run = None)
-    )]
+    #[pyo3(signature = (job_ids, *, expand_job_spec = None, expand_job_run = None))]
     pub fn get_job_details_async<'py>(
         &self,
         py: Python<'py>,
-        job_ids: Option<Vec<String>>,
+        job_ids: Vec<String>,
         expand_job_spec: Option<bool>,
         expand_job_run: Option<bool>,
     ) -> ::pyo3::PyResult<
@@ -448,8 +421,7 @@ impl PyJobsService {
     > {
         let request = self
             .client
-            .get_job_details()
-            .with_job_ids(job_ids.unwrap_or_default())
+            .get_job_details(job_ids)
             .with_expand_job_spec(expand_job_spec)
             .with_expand_job_run(expand_job_run);
         crate::codegen::py_future::PyFuture::new(
@@ -467,34 +439,28 @@ impl PyJobsService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, job_ids = None))]
+    #[pyo3(signature = (job_ids))]
     pub fn get_job_errors(
         &self,
         py: Python,
-        job_ids: Option<Vec<String>>,
+        job_ids: Vec<String>,
     ) -> PyArmadaResult<PyJobErrorsResponse> {
-        let request = self
-            .client
-            .get_job_errors()
-            .with_job_ids(job_ids.unwrap_or_default());
+        let request = self.client.get_job_errors(job_ids);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(PyJobErrorsResponse::from(result))
     }
 
     /// Like `get_job_errors`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, job_ids = None))]
+    #[pyo3(signature = (job_ids))]
     pub fn get_job_errors_async<'py>(
         &self,
         py: Python<'py>,
-        job_ids: Option<Vec<String>>,
+        job_ids: Vec<String>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyJobErrorsResponse>,
     > {
-        let request = self
-            .client
-            .get_job_errors()
-            .with_job_ids(job_ids.unwrap_or_default());
+        let request = self.client.get_job_errors(job_ids);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -510,34 +476,28 @@ impl PyJobsService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, run_ids = None))]
+    #[pyo3(signature = (run_ids))]
     pub fn get_job_run_details(
         &self,
         py: Python,
-        run_ids: Option<Vec<String>>,
+        run_ids: Vec<String>,
     ) -> PyArmadaResult<PyJobRunDetailsResponse> {
-        let request = self
-            .client
-            .get_job_run_details()
-            .with_run_ids(run_ids.unwrap_or_default());
+        let request = self.client.get_job_run_details(run_ids);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(PyJobRunDetailsResponse::from(result))
     }
 
     /// Like `get_job_run_details`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, run_ids = None))]
+    #[pyo3(signature = (run_ids))]
     pub fn get_job_run_details_async<'py>(
         &self,
         py: Python<'py>,
-        run_ids: Option<Vec<String>>,
+        run_ids: Vec<String>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyJobRunDetailsResponse>,
     > {
-        let request = self
-            .client
-            .get_job_run_details()
-            .with_run_ids(run_ids.unwrap_or_default());
+        let request = self.client.get_job_run_details(run_ids);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -606,9 +566,9 @@ impl PyQueueService {
     ///                     precedence order. The scheduler evaluates the first policy in the list.
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -623,8 +583,8 @@ impl PyQueueService {
     pub fn create_queue(
         &self,
         py: Python,
-        name: Option<String>,
-        priority_factor: Option<f64>,
+        name: String,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -642,9 +602,7 @@ impl PyQueueService {
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .create_queue()
-            .with_name(name)
-            .with_priority_factor(priority_factor)
+            .create_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -674,9 +632,9 @@ impl PyQueueService {
     /// Like `create_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -691,8 +649,8 @@ impl PyQueueService {
     pub fn create_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
-        priority_factor: Option<f64>,
+        name: String,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -712,9 +670,7 @@ impl PyQueueService {
     > {
         let request = self
             .client
-            .create_queue()
-            .with_name(name)
-            .with_priority_factor(priority_factor)
+            .create_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -751,21 +707,16 @@ impl PyQueueService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn create_queues(
         &self,
         py: Python,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> PyArmadaResult<PyBatchQueueCreateResponse> {
         let request = self
             .client
-            .create_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .create_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
@@ -773,23 +724,18 @@ impl PyQueueService {
     }
 
     /// Like `create_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn create_queues_async<'py>(
         &self,
         py: Python<'py>,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyBatchQueueCreateResponse>,
     > {
         let request = self
             .client
-            .create_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .create_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         crate::codegen::py_future::PyFuture::new(
             py,
@@ -817,9 +763,9 @@ impl PyQueueService {
     ///                     precedence order. The scheduler evaluates the first policy in the list.
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -834,8 +780,8 @@ impl PyQueueService {
     pub fn update_queue(
         &self,
         py: Python,
-        name: Option<String>,
-        priority_factor: Option<f64>,
+        name: String,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -853,9 +799,7 @@ impl PyQueueService {
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .update_queue()
-            .with_name(name)
-            .with_priority_factor(priority_factor)
+            .update_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -885,9 +829,9 @@ impl PyQueueService {
     /// Like `update_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -902,8 +846,8 @@ impl PyQueueService {
     pub fn update_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
-        priority_factor: Option<f64>,
+        name: String,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -923,9 +867,7 @@ impl PyQueueService {
     > {
         let request = self
             .client
-            .update_queue()
-            .with_name(name)
-            .with_priority_factor(priority_factor)
+            .update_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -962,21 +904,16 @@ impl PyQueueService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn update_queues(
         &self,
         py: Python,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> PyArmadaResult<PyBatchQueueUpdateResponse> {
         let request = self
             .client
-            .update_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .update_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
@@ -984,23 +921,18 @@ impl PyQueueService {
     }
 
     /// Like `update_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn update_queues_async<'py>(
         &self,
         py: Python<'py>,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyBatchQueueUpdateResponse>,
     > {
         let request = self
             .client
-            .update_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .update_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         crate::codegen::py_future::PyFuture::new(
             py,
@@ -1015,24 +947,24 @@ impl PyQueueService {
         )
     }
 
-    #[pyo3(signature = (*, name = None))]
-    pub fn delete_queue(&self, py: Python, name: Option<String>) -> PyArmadaResult<()> {
-        let request = self.client.delete_queue().with_name(name);
+    #[pyo3(signature = (name))]
+    pub fn delete_queue(&self, py: Python, name: String) -> PyArmadaResult<()> {
+        let request = self.client.delete_queue(name);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(result)
     }
 
     /// Like `delete_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, name = None))]
+    #[pyo3(signature = (name))]
     pub fn delete_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, crate::codegen::py_future::NoResult>,
     > {
-        let request = self.client.delete_queue().with_name(name);
+        let request = self.client.delete_queue(name);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -1048,26 +980,22 @@ impl PyQueueService {
 
     /// Returns:
     ///     swagger:model
-    #[pyo3(signature = (*, name = None))]
-    pub fn get_queue(
-        &self,
-        py: Python,
-        name: Option<String>,
-    ) -> PyArmadaResult<PyQueue> {
-        let request = self.client.get_queue().with_name(name);
+    #[pyo3(signature = (name))]
+    pub fn get_queue(&self, py: Python, name: String) -> PyArmadaResult<PyQueue> {
+        let request = self.client.get_queue(name);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(PyQueue::from(result))
     }
 
     /// Like `get_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, name = None))]
+    #[pyo3(signature = (name))]
     pub fn get_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
     ) -> ::pyo3::PyResult<crate::codegen::py_future::PyFuture<'py, PyQueue>> {
-        let request = self.client.get_queue().with_name(name);
+        let request = self.client.get_queue(name);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -1124,24 +1052,24 @@ impl PyQueueService {
         )
     }
 
-    #[pyo3(signature = (*, name = None))]
-    pub fn cordon_queue(&self, py: Python, name: Option<String>) -> PyArmadaResult<()> {
-        let request = self.client.cordon_queue().with_name(name);
+    #[pyo3(signature = (name))]
+    pub fn cordon_queue(&self, py: Python, name: String) -> PyArmadaResult<()> {
+        let request = self.client.cordon_queue(name);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(result)
     }
 
     /// Like `cordon_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, name = None))]
+    #[pyo3(signature = (name))]
     pub fn cordon_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, crate::codegen::py_future::NoResult>,
     > {
-        let request = self.client.cordon_queue().with_name(name);
+        let request = self.client.cordon_queue(name);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -1155,28 +1083,24 @@ impl PyQueueService {
         )
     }
 
-    #[pyo3(signature = (*, name = None))]
-    pub fn uncordon_queue(
-        &self,
-        py: Python,
-        name: Option<String>,
-    ) -> PyArmadaResult<()> {
-        let request = self.client.uncordon_queue().with_name(name);
+    #[pyo3(signature = (name))]
+    pub fn uncordon_queue(&self, py: Python, name: String) -> PyArmadaResult<()> {
+        let request = self.client.uncordon_queue(name);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(result)
     }
 
     /// Like `uncordon_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, name = None))]
+    #[pyo3(signature = (name))]
     pub fn uncordon_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, crate::codegen::py_future::NoResult>,
     > {
-        let request = self.client.uncordon_queue().with_name(name);
+        let request = self.client.uncordon_queue(name);
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -1192,18 +1116,17 @@ impl PyQueueService {
 
     /// Args:
     ///     pools: If empty, jobs on all pools will be preempted
-    #[pyo3(signature = (*, name = None, priority_classes = None, pools = None))]
+    #[pyo3(signature = (name, *, priority_classes = None, pools = None))]
     pub fn preempt_on_queue(
         &self,
         py: Python,
-        name: Option<String>,
+        name: String,
         priority_classes: Option<Vec<String>>,
         pools: Option<Vec<String>>,
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .preempt_on_queue()
-            .with_name(name)
+            .preempt_on_queue(name)
             .with_priority_classes(priority_classes.unwrap_or_default())
             .with_pools(pools.unwrap_or_default());
         #[allow(clippy::let_unit_value)]
@@ -1212,11 +1135,11 @@ impl PyQueueService {
     }
 
     /// Like `preempt_on_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, name = None, priority_classes = None, pools = None))]
+    #[pyo3(signature = (name, *, priority_classes = None, pools = None))]
     pub fn preempt_on_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
         priority_classes: Option<Vec<String>>,
         pools: Option<Vec<String>>,
     ) -> ::pyo3::PyResult<
@@ -1224,8 +1147,7 @@ impl PyQueueService {
     > {
         let request = self
             .client
-            .preempt_on_queue()
-            .with_name(name)
+            .preempt_on_queue(name)
             .with_priority_classes(priority_classes.unwrap_or_default())
             .with_pools(pools.unwrap_or_default());
         crate::codegen::py_future::PyFuture::new(
@@ -1245,26 +1167,19 @@ impl PyQueueService {
     ///     jobStates: In practice jobs are only cancellable from non-terminal states
     ///     pools: If empty, jobs on all pools will be cancelled
     #[pyo3(
-        signature = (
-            *,
-            name = None,
-            priority_classes = None,
-            job_states = None,
-            pools = None
-        )
+        signature = (name, *, priority_classes = None, job_states = None, pools = None)
     )]
     pub fn cancel_on_queue(
         &self,
         py: Python,
-        name: Option<String>,
+        name: String,
         priority_classes: Option<Vec<String>>,
         job_states: ::core::option::Option<::std::vec::Vec<PyJobState>>,
         pools: Option<Vec<String>>,
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .cancel_on_queue()
-            .with_name(name)
+            .cancel_on_queue(name)
             .with_priority_classes(priority_classes.unwrap_or_default())
             .with_job_states(
                 job_states
@@ -1281,18 +1196,12 @@ impl PyQueueService {
 
     /// Like `cancel_on_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
     #[pyo3(
-        signature = (
-            *,
-            name = None,
-            priority_classes = None,
-            job_states = None,
-            pools = None
-        )
+        signature = (name, *, priority_classes = None, job_states = None, pools = None)
     )]
     pub fn cancel_on_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
         priority_classes: Option<Vec<String>>,
         job_states: ::core::option::Option<::std::vec::Vec<PyJobState>>,
         pools: Option<Vec<String>>,
@@ -1301,8 +1210,7 @@ impl PyQueueService {
     > {
         let request = self
             .client
-            .cancel_on_queue()
-            .with_name(name)
+            .cancel_on_queue(name)
             .with_priority_classes(priority_classes.unwrap_or_default())
             .with_job_states(
                 job_states
@@ -1338,26 +1246,19 @@ impl PyRetryPolicyService {
     ///     retry_limit: retry_limit is the maximum number of retries after the initial failure. A
     ///                  retry_limit of 0 means the policy never retries.
     #[pyo3(
-        signature = (
-            *,
-            name = None,
-            retry_limit = None,
-            default_action = None,
-            rules = None
-        )
+        signature = (name, *, retry_limit = None, default_action = None, rules = None)
     )]
     pub fn create_retry_policy(
         &self,
         py: Python,
-        name: Option<String>,
+        name: String,
         retry_limit: Option<u32>,
         default_action: ::core::option::Option<PyRetryAction>,
         rules: ::core::option::Option<::std::vec::Vec<PyRetryRule>>,
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .create_retry_policy()
-            .with_name(name)
+            .create_retry_policy(name)
             .with_retry_limit(retry_limit)
             .with_default_action(default_action.map(::core::convert::Into::into))
             .with_rules(
@@ -1374,18 +1275,12 @@ impl PyRetryPolicyService {
 
     /// Like `create_retry_policy`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
     #[pyo3(
-        signature = (
-            *,
-            name = None,
-            retry_limit = None,
-            default_action = None,
-            rules = None
-        )
+        signature = (name, *, retry_limit = None, default_action = None, rules = None)
     )]
     pub fn create_retry_policy_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
+        name: String,
         retry_limit: Option<u32>,
         default_action: ::core::option::Option<PyRetryAction>,
         rules: ::core::option::Option<::std::vec::Vec<PyRetryRule>>,
@@ -1394,8 +1289,7 @@ impl PyRetryPolicyService {
     > {
         let request = self
             .client
-            .create_retry_policy()
-            .with_name(name)
+            .create_retry_policy(name)
             .with_retry_limit(retry_limit)
             .with_default_action(default_action.map(::core::convert::Into::into))
             .with_rules(
@@ -1595,27 +1489,20 @@ pub struct PySubmitService {
 impl PySubmitService {
     /// Returns:
     ///     swagger:model
-    #[pyo3(signature = (*, queue = None, job_set_id = None, job_request_items = None))]
+    #[pyo3(signature = (queue, job_set_id, job_request_items))]
     pub fn submit_jobs(
         &self,
         py: Python,
-        queue: Option<String>,
-        job_set_id: Option<String>,
-        job_request_items: ::core::option::Option<
-            ::std::vec::Vec<PyJobSubmitRequestItem>,
-        >,
+        queue: String,
+        job_set_id: String,
+        job_request_items: ::std::vec::Vec<PyJobSubmitRequestItem>,
     ) -> PyArmadaResult<PyJobSubmitResponse> {
         let request = self
             .client
-            .submit_jobs()
-            .with_queue(queue)
-            .with_job_set_id(job_set_id)
-            .with_job_request_items(
-                job_request_items
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .submit_jobs(
+                queue,
+                job_set_id,
+                job_request_items.into_iter().map(::core::convert::Into::into).collect(),
             );
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
@@ -1623,29 +1510,22 @@ impl PySubmitService {
     }
 
     /// Like `submit_jobs`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, queue = None, job_set_id = None, job_request_items = None))]
+    #[pyo3(signature = (queue, job_set_id, job_request_items))]
     pub fn submit_jobs_async<'py>(
         &self,
         py: Python<'py>,
-        queue: Option<String>,
-        job_set_id: Option<String>,
-        job_request_items: ::core::option::Option<
-            ::std::vec::Vec<PyJobSubmitRequestItem>,
-        >,
+        queue: String,
+        job_set_id: String,
+        job_request_items: ::std::vec::Vec<PyJobSubmitRequestItem>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyJobSubmitResponse>,
     > {
         let request = self
             .client
-            .submit_jobs()
-            .with_queue(queue)
-            .with_job_set_id(job_set_id)
-            .with_job_request_items(
-                job_request_items
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .submit_jobs(
+                queue,
+                job_set_id,
+                job_request_items.into_iter().map(::core::convert::Into::into).collect(),
             );
         crate::codegen::py_future::PyFuture::new(
             py,
@@ -1663,30 +1543,21 @@ impl PySubmitService {
     /// Returns:
     ///     swagger:model
     #[pyo3(
-        signature = (
-            *,
-            job_id = None,
-            job_set_id = None,
-            queue = None,
-            job_ids = None,
-            reason = None
-        )
+        signature = (job_set_id, queue, *, job_id = None, job_ids = None, reason = None)
     )]
     pub fn cancel_jobs(
         &self,
         py: Python,
+        job_set_id: String,
+        queue: String,
         job_id: Option<String>,
-        job_set_id: Option<String>,
-        queue: Option<String>,
         job_ids: Option<Vec<String>>,
         reason: Option<String>,
     ) -> PyArmadaResult<PyCancellationResult> {
         let request = self
             .client
-            .cancel_jobs()
+            .cancel_jobs(job_set_id, queue)
             .with_job_id(job_id)
-            .with_job_set_id(job_set_id)
-            .with_queue(queue)
             .with_job_ids(job_ids.unwrap_or_default())
             .with_reason(reason);
         #[allow(clippy::let_unit_value)]
@@ -1696,21 +1567,14 @@ impl PySubmitService {
 
     /// Like `cancel_jobs`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
     #[pyo3(
-        signature = (
-            *,
-            job_id = None,
-            job_set_id = None,
-            queue = None,
-            job_ids = None,
-            reason = None
-        )
+        signature = (job_set_id, queue, *, job_id = None, job_ids = None, reason = None)
     )]
     pub fn cancel_jobs_async<'py>(
         &self,
         py: Python<'py>,
+        job_set_id: String,
+        queue: String,
         job_id: Option<String>,
-        job_set_id: Option<String>,
-        queue: Option<String>,
         job_ids: Option<Vec<String>>,
         reason: Option<String>,
     ) -> ::pyo3::PyResult<
@@ -1718,10 +1582,8 @@ impl PySubmitService {
     > {
         let request = self
             .client
-            .cancel_jobs()
+            .cancel_jobs(job_set_id, queue)
             .with_job_id(job_id)
-            .with_job_set_id(job_set_id)
-            .with_queue(queue)
             .with_job_ids(job_ids.unwrap_or_default())
             .with_reason(reason);
         crate::codegen::py_future::PyFuture::new(
@@ -1737,22 +1599,18 @@ impl PySubmitService {
         )
     }
 
-    #[pyo3(
-        signature = (*, job_set_id = None, queue = None, filter = None, reason = None)
-    )]
+    #[pyo3(signature = (job_set_id, queue, *, filter = None, reason = None))]
     pub fn cancel_job_set(
         &self,
         py: Python,
-        job_set_id: Option<String>,
-        queue: Option<String>,
+        job_set_id: String,
+        queue: String,
         filter: ::core::option::Option<PyJobSetFilter>,
         reason: Option<String>,
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .cancel_job_set()
-            .with_job_set_id(job_set_id)
-            .with_queue(queue)
+            .cancel_job_set(job_set_id, queue)
             .with_filter(filter.map(::core::convert::Into::into))
             .with_reason(reason);
         #[allow(clippy::let_unit_value)]
@@ -1761,14 +1619,12 @@ impl PySubmitService {
     }
 
     /// Like `cancel_job_set`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(
-        signature = (*, job_set_id = None, queue = None, filter = None, reason = None)
-    )]
+    #[pyo3(signature = (job_set_id, queue, *, filter = None, reason = None))]
     pub fn cancel_job_set_async<'py>(
         &self,
         py: Python<'py>,
-        job_set_id: Option<String>,
-        queue: Option<String>,
+        job_set_id: String,
+        queue: String,
         filter: ::core::option::Option<PyJobSetFilter>,
         reason: Option<String>,
     ) -> ::pyo3::PyResult<
@@ -1776,9 +1632,7 @@ impl PySubmitService {
     > {
         let request = self
             .client
-            .cancel_job_set()
-            .with_job_set_id(job_set_id)
-            .with_queue(queue)
+            .cancel_job_set(job_set_id, queue)
             .with_filter(filter.map(::core::convert::Into::into))
             .with_reason(reason);
         crate::codegen::py_future::PyFuture::new(
@@ -1796,62 +1650,40 @@ impl PySubmitService {
 
     /// Returns:
     ///     swagger:model
-    #[pyo3(
-        signature = (
-            *,
-            job_ids = None,
-            job_set_id = None,
-            queue = None,
-            new_priority = None
-        )
-    )]
+    #[pyo3(signature = (job_set_id, queue, new_priority, *, job_ids = None))]
     pub fn reprioritize_jobs(
         &self,
         py: Python,
+        job_set_id: String,
+        queue: String,
+        new_priority: f64,
         job_ids: Option<Vec<String>>,
-        job_set_id: Option<String>,
-        queue: Option<String>,
-        new_priority: Option<f64>,
     ) -> PyArmadaResult<PyJobReprioritizeResponse> {
         let request = self
             .client
-            .reprioritize_jobs()
-            .with_job_ids(job_ids.unwrap_or_default())
-            .with_job_set_id(job_set_id)
-            .with_queue(queue)
-            .with_new_priority(new_priority);
+            .reprioritize_jobs(job_set_id, queue, new_priority)
+            .with_job_ids(job_ids.unwrap_or_default());
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
         Ok(PyJobReprioritizeResponse::from(result))
     }
 
     /// Like `reprioritize_jobs`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(
-        signature = (
-            *,
-            job_ids = None,
-            job_set_id = None,
-            queue = None,
-            new_priority = None
-        )
-    )]
+    #[pyo3(signature = (job_set_id, queue, new_priority, *, job_ids = None))]
     pub fn reprioritize_jobs_async<'py>(
         &self,
         py: Python<'py>,
+        job_set_id: String,
+        queue: String,
+        new_priority: f64,
         job_ids: Option<Vec<String>>,
-        job_set_id: Option<String>,
-        queue: Option<String>,
-        new_priority: Option<f64>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyJobReprioritizeResponse>,
     > {
         let request = self
             .client
-            .reprioritize_jobs()
-            .with_job_ids(job_ids.unwrap_or_default())
-            .with_job_set_id(job_set_id)
-            .with_queue(queue)
-            .with_new_priority(new_priority);
+            .reprioritize_jobs(job_set_id, queue, new_priority)
+            .with_job_ids(job_ids.unwrap_or_default());
         crate::codegen::py_future::PyFuture::new(
             py,
             async move {
@@ -1867,23 +1699,18 @@ impl PySubmitService {
 
     /// Returns:
     ///     swagger:model
-    #[pyo3(
-        signature = (*, queue = None, job_set_id = None, job_ids = None, reason = None)
-    )]
+    #[pyo3(signature = (queue, job_set_id, job_ids, *, reason = None))]
     pub fn preempt_jobs(
         &self,
         py: Python,
-        queue: Option<String>,
-        job_set_id: Option<String>,
-        job_ids: Option<Vec<String>>,
+        queue: String,
+        job_set_id: String,
+        job_ids: Vec<String>,
         reason: Option<String>,
     ) -> PyArmadaResult<PyPreemptionResult> {
         let request = self
             .client
-            .preempt_jobs()
-            .with_queue(queue)
-            .with_job_set_id(job_set_id)
-            .with_job_ids(job_ids.unwrap_or_default())
+            .preempt_jobs(queue, job_set_id, job_ids)
             .with_reason(reason);
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
@@ -1891,23 +1718,18 @@ impl PySubmitService {
     }
 
     /// Like `preempt_jobs`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(
-        signature = (*, queue = None, job_set_id = None, job_ids = None, reason = None)
-    )]
+    #[pyo3(signature = (queue, job_set_id, job_ids, *, reason = None))]
     pub fn preempt_jobs_async<'py>(
         &self,
         py: Python<'py>,
-        queue: Option<String>,
-        job_set_id: Option<String>,
-        job_ids: Option<Vec<String>>,
+        queue: String,
+        job_set_id: String,
+        job_ids: Vec<String>,
         reason: Option<String>,
     ) -> ::pyo3::PyResult<crate::codegen::py_future::PyFuture<'py, PyPreemptionResult>> {
         let request = self
             .client
-            .preempt_jobs()
-            .with_queue(queue)
-            .with_job_set_id(job_set_id)
-            .with_job_ids(job_ids.unwrap_or_default())
+            .preempt_jobs(queue, job_set_id, job_ids)
             .with_reason(reason);
         crate::codegen::py_future::PyFuture::new(
             py,
@@ -1935,9 +1757,9 @@ impl PySubmitService {
     ///                     precedence order. The scheduler evaluates the first policy in the list.
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -1952,8 +1774,8 @@ impl PySubmitService {
     pub fn create_queue(
         &self,
         py: Python,
-        name: Option<String>,
-        priority_factor: Option<f64>,
+        name: String,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -1971,9 +1793,7 @@ impl PySubmitService {
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .create_queue()
-            .with_name(name)
-            .with_priority_factor(priority_factor)
+            .create_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -2003,9 +1823,9 @@ impl PySubmitService {
     /// Like `create_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
     #[pyo3(
         signature = (
+            name,
+            priority_factor,
             *,
-            name = None,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -2020,8 +1840,8 @@ impl PySubmitService {
     pub fn create_queue_async<'py>(
         &self,
         py: Python<'py>,
-        name: Option<String>,
-        priority_factor: Option<f64>,
+        name: String,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -2041,9 +1861,7 @@ impl PySubmitService {
     > {
         let request = self
             .client
-            .create_queue()
-            .with_name(name)
-            .with_priority_factor(priority_factor)
+            .create_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -2080,21 +1898,16 @@ impl PySubmitService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn create_queues(
         &self,
         py: Python,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> PyArmadaResult<PyBatchQueueCreateResponse> {
         let request = self
             .client
-            .create_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .create_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
@@ -2102,23 +1915,18 @@ impl PySubmitService {
     }
 
     /// Like `create_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn create_queues_async<'py>(
         &self,
         py: Python<'py>,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyBatchQueueCreateResponse>,
     > {
         let request = self
             .client
-            .create_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .create_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         crate::codegen::py_future::PyFuture::new(
             py,
@@ -2147,8 +1955,8 @@ impl PySubmitService {
     #[pyo3(
         signature = (
             name,
+            priority_factor,
             *,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -2164,7 +1972,7 @@ impl PySubmitService {
         &self,
         py: Python,
         name: String,
-        priority_factor: Option<f64>,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -2182,8 +1990,7 @@ impl PySubmitService {
     ) -> PyArmadaResult<()> {
         let request = self
             .client
-            .update_queue(name)
-            .with_priority_factor(priority_factor)
+            .update_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -2214,8 +2021,8 @@ impl PySubmitService {
     #[pyo3(
         signature = (
             name,
+            priority_factor,
             *,
-            priority_factor = None,
             user_owners = None,
             group_owners = None,
             resource_limits = None,
@@ -2231,7 +2038,7 @@ impl PySubmitService {
         &self,
         py: Python<'py>,
         name: String,
-        priority_factor: Option<f64>,
+        priority_factor: f64,
         user_owners: Option<Vec<String>>,
         group_owners: Option<Vec<String>>,
         resource_limits: Option<HashMap<String, f64>>,
@@ -2251,8 +2058,7 @@ impl PySubmitService {
     > {
         let request = self
             .client
-            .update_queue(name)
-            .with_priority_factor(priority_factor)
+            .update_queue(name, priority_factor)
             .with_user_owners(user_owners.unwrap_or_default())
             .with_group_owners(group_owners.unwrap_or_default())
             .with_resource_limits(resource_limits.unwrap_or_default())
@@ -2289,21 +2095,16 @@ impl PySubmitService {
 
     /// Returns:
     ///     The requested resource
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn update_queues(
         &self,
         py: Python,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> PyArmadaResult<PyBatchQueueUpdateResponse> {
         let request = self
             .client
-            .update_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .update_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         #[allow(clippy::let_unit_value)]
         let result = crate::codegen::runtime::block_on(py, request.into_future())??;
@@ -2311,23 +2112,18 @@ impl PySubmitService {
     }
 
     /// Like `update_queues`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
-    #[pyo3(signature = (*, queues = None))]
+    #[pyo3(signature = (queues))]
     pub fn update_queues_async<'py>(
         &self,
         py: Python<'py>,
-        queues: ::core::option::Option<::std::vec::Vec<PyQueue>>,
+        queues: ::std::vec::Vec<PyQueue>,
     ) -> ::pyo3::PyResult<
         crate::codegen::py_future::PyFuture<'py, PyBatchQueueUpdateResponse>,
     > {
         let request = self
             .client
-            .update_queues()
-            .with_queues(
-                queues
-                    .unwrap_or_default()
-                    .into_iter()
-                    .map(::core::convert::Into::into)
-                    .collect::<::std::vec::Vec<_>>(),
+            .update_queues(
+                queues.into_iter().map(::core::convert::Into::into).collect(),
             );
         crate::codegen::py_future::PyFuture::new(
             py,
@@ -2583,15 +2379,7 @@ impl ::olai_http::RequestSigner for PyTokenProvider {
 /// The extension module, as Python imports it.
 pub const CORE_MODULE: &str = "armada_client._core";
 /// The submodules of the extension module.
-const SUBMODULES: &[&str] = &[
-    "core",
-    "intstr",
-    "meta",
-    "models",
-    "networking",
-    "resource",
-    "auth",
-];
+const SUBMODULES: &[&str] = &["core", "meta", "models", "networking", "auth"];
 /// The extension module `armada_client._core`.
 #[::pyo3::pymodule]
 #[pyo3(name = "_core", module = "armada_client")]
@@ -2662,13 +2450,6 @@ pub mod extension_module {
         };
     }
 
-    /// The classes of the `intstr` API.
-    #[pymodule]
-    pub mod intstr {
-        #[pymodule_export]
-        use super::super::PyIntOrString;
-    }
-
     /// The classes of the `meta` API.
     #[pymodule]
     pub mod meta {
@@ -2717,13 +2498,6 @@ pub mod extension_module {
             PyIngressServiceBackend, PyIngressSpec, PyIngressStatus, PyIngressTLS,
             PyServiceBackendPort,
         };
-    }
-
-    /// The classes of the `resource` API.
-    #[pymodule]
-    pub mod resource {
-        #[pymodule_export]
-        use super::super::PyQuantity;
     }
 
     #[pymodule_export]

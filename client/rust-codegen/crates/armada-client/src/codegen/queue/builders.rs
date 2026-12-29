@@ -19,28 +19,17 @@ pub struct CreateQueueBuilder {
 impl CreateQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
-        let request = Queue { ..Default::default() };
-        Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
-    }
-
-    /// Set priority_factor
-    pub fn with_priority_factor(
-        mut self,
-        priority_factor: impl Into<Option<f64>>,
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+        priority_factor: f64,
     ) -> Self {
-        if let Some(priority_factor) = priority_factor.into() {
-            self.request.priority_factor = priority_factor;
-        }
-        self
+        let request = Queue {
+            name: name.into(),
+            priority_factor,
+            ..Default::default()
+        };
+        Self { client, request }
     }
 
     /// Set user_owners
@@ -163,18 +152,12 @@ pub struct CreateQueuesBuilder {
 impl CreateQueuesBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
-        let request = QueueList { ..Default::default() };
+    pub(crate) fn new(client: QueueServiceConnectClient, queues: Vec<Queue>) -> Self {
+        let request = QueueList {
+            queues,
+            ..Default::default()
+        };
         Self { client, request }
-    }
-
-    /// Set queues
-    pub fn with_queues<I>(mut self, queues: I) -> Self
-    where
-        I: IntoIterator<Item = Queue>,
-    {
-        self.request.queues = queues.into_iter().collect();
-        self
     }
 }
 
@@ -197,28 +180,17 @@ pub struct UpdateQueueBuilder {
 impl UpdateQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
-        let request = Queue { ..Default::default() };
-        Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
-    }
-
-    /// Set priority_factor
-    pub fn with_priority_factor(
-        mut self,
-        priority_factor: impl Into<Option<f64>>,
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+        priority_factor: f64,
     ) -> Self {
-        if let Some(priority_factor) = priority_factor.into() {
-            self.request.priority_factor = priority_factor;
-        }
-        self
+        let request = Queue {
+            name: name.into(),
+            priority_factor,
+            ..Default::default()
+        };
+        Self { client, request }
     }
 
     /// Set user_owners
@@ -341,18 +313,12 @@ pub struct UpdateQueuesBuilder {
 impl UpdateQueuesBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
-        let request = QueueList { ..Default::default() };
+    pub(crate) fn new(client: QueueServiceConnectClient, queues: Vec<Queue>) -> Self {
+        let request = QueueList {
+            queues,
+            ..Default::default()
+        };
         Self { client, request }
-    }
-
-    /// Set queues
-    pub fn with_queues<I>(mut self, queues: I) -> Self
-    where
-        I: IntoIterator<Item = Queue>,
-    {
-        self.request.queues = queues.into_iter().collect();
-        self
     }
 }
 
@@ -375,19 +341,15 @@ pub struct DeleteQueueBuilder {
 impl DeleteQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = QueueDeleteRequest {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 }
 
@@ -410,19 +372,15 @@ pub struct GetQueueBuilder {
 impl GetQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = QueueGetRequest {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 }
 
@@ -489,19 +447,15 @@ pub struct CordonQueueBuilder {
 impl CordonQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = QueueCordonRequest {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 }
 
@@ -524,19 +478,15 @@ pub struct UncordonQueueBuilder {
 impl UncordonQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = QueueUncordonRequest {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 }
 
@@ -559,19 +509,15 @@ pub struct PreemptOnQueueBuilder {
 impl PreemptOnQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = QueuePreemptRequest {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 
     /// Set priorityClasses
@@ -612,19 +558,15 @@ pub struct CancelOnQueueBuilder {
 impl CancelOnQueueBuilder {
     /// Create a new builder instance.
     /// Obtain via the corresponding method on `QueueServiceConnectClient`.
-    pub(crate) fn new(client: QueueServiceConnectClient) -> Self {
+    pub(crate) fn new(
+        client: QueueServiceConnectClient,
+        name: impl Into<String>,
+    ) -> Self {
         let request = QueueCancelRequest {
+            name: name.into(),
             ..Default::default()
         };
         Self { client, request }
-    }
-
-    /// Set name
-    pub fn with_name(mut self, name: impl Into<Option<String>>) -> Self {
-        if let Some(name) = name.into() {
-            self.request.name = name.into();
-        }
-        self
     }
 
     /// Set priorityClasses
