@@ -1,0 +1,34 @@
+[package]
+name = "armada-python"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+# No Rust tests: a test binary of an extension module cannot link, as it does not link Python.
+test = false
+doctest = false
+
+[features]
+# An extension module leaves Python's symbols to the Python that loads it.
+default = ["extension-module"]
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+armada-client = { path = "../armada-client", features = ["python"] }
+connectrpc = { version = "0.7", features = ["client"] }
+futures = "0.3"
+olai-http = { version = "0.0.15", features = ["connectrpc"] }
+# `experimental-inspect`: the types of the stubs, which `maturin generate-stubs` reads.
+pyo3 = { version = "0.30", features = ["experimental-inspect", "abi3-py312"] }
+pyo3-async-runtimes = { version = "0.30", features = ["tokio-runtime"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+url = "2"
+
+[build-dependencies]
+pyo3-build-config = "0.30"
+
+[workspace]

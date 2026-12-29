@@ -1,0 +1,18 @@
+version: v2
+inputs:
+  - directory: proto
+    # Only the services and the messages they use: half of k8s core/v1 is left out.
+    types:
+      - api.Submit
+      - api.QueueService
+      - api.RetryPolicyService
+      - api.Event
+      - api.Jobs
+plugins:
+  - remote: buf.build/anthropics/buffa:v0.7.0
+    out: crates/armada-client/src/models/_gen
+    # The k8s packages that the API protos import.
+    include_imports: true
+    opt:
+      - json=true
+      - file_per_package=true

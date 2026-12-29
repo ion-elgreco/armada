@@ -1,0 +1,58 @@
+"""The generated bindings against the grpc-go test server (`ARMADA_TESTSERVER`)."""
+
+import asyncio
+import os
+import subprocess
+
+import armada_client
+from armada_client import api, core
+from armada_client._core import auth
+
+server = subprocess.Popen([os.environ["ARMADA_TESTSERVER"]], stdout=subprocess.PIPE, text=True)
+try:
+    address = server.stdout.readline().strip()
+    client = armada_client.ArmadaClient(f"http://{address}", token="secret")
+
+    assert client.submit.health().status == api.HealthCheckResponseServingStatus.SERVING
+
+    # A proto2 k8s message in a proto3 request.
+    pod = core.PodSpec(containers=[core.Container(image="alpine:3")])
+    item = api.JobSubmitRequestItem(pod_specs=[pod])
+    response = client.submit.submit_jobs(queue="q", job_set_id="js", job_request_items=[item])
+    assert response.job_response_items[0].job_id == "q/js/0/alpine:3/Bearer secret"
+
+    # A gRPC status is the exception of its code.
+    try:
+        client.submit.get_queue(name="missing")
+        raise AssertionError("no error")
+    except armada_client.ApiError as error:
+        assert (error.code, error.status) == ("not_found", 404), (error.code, error.status)
+
+    # Server streaming, blocking.
+    events = client.event.get_job_set_events("q", "js")
+    assert [message.id for message in events] == ["0", "1", "2"]
+
+    async def main():
+        assert (await client.submit.health_async()).status == api.HealthCheckResponseServingStatus.SERVING
+        ids = []
+        async for message in client.event.get_job_set_events_async("q", "js"):
+            ids.append(message.id)
+        assert ids == ["0", "1", "2"]
+        # The stream ends in the server's error.
+        stream = client.event.get_job_set_events_async("q", "js", error_if_missing=True)
+        try:
+            async for message in stream:
+                pass
+            raise AssertionError("no error")
+        except armada_client.ApiError as error:
+            assert error.code == "not_found"
+
+    # Basic authentication, from the hand-written provider.
+    basic = armada_client.ArmadaClient(f"http://{address}", token_provider=auth.basic_auth("u", "p"))
+    response = basic.submit.submit_jobs(queue="q", job_set_id="js", job_request_items=[item])
+    assert response.job_response_items[0].job_id.endswith("/Basic dTpw")
+
+    asyncio.run(main())
+    print("ok")
+finally:
+    server.kill()

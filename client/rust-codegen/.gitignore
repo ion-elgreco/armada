@@ -1,0 +1,13 @@
+target/
+crates/_unused-node-ts/
+
+# The extension module, copied next to the package for the test.
+crates/armada-python/python/armada_client/*.so
+target/
+
+# Local tools and caches.
+.venv/
+.ruff_cache/
+__pycache__/
+# Links to the protos, which generate.sh makes.
+/proto/

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "armada-client"
+version = "0.0.0.dev0"
+description = "Python client for Armada, over the generated Rust client."
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["maturin>=1.16,<2", "pytest>=8", "ruff>=0.15"]
+
+[tool.maturin]
+module-name = "armada_client._core"
+# The Python package `armada_client/` is under python/. `../../stubs.sh` writes the stubs of
+# `armada_client._core` in it.
+python-source = "python"
+
+[tool.ruff.lint]
+# The stubs are generated: ruff formats them, but does not lint them.
+exclude = ["python/armada_client/_core/**"]
