@@ -134,7 +134,7 @@ impl PyArmadaClient {
 }
 
 /// The requests of the `Event` service.
-#[pyclass(name = "EventService", module = "armada_client._core.api")]
+#[pyclass(name = "EventService", module = "armada_client._core.models")]
 pub struct PyEventService {
     pub(crate) client: armada_client::EventService,
 }
@@ -309,7 +309,7 @@ impl PyEventService {
 }
 
 /// The requests of the `Jobs` service.
-#[pyclass(name = "JobsService", module = "armada_client._core.api")]
+#[pyclass(name = "JobsService", module = "armada_client._core.models")]
 pub struct PyJobsService {
     pub(crate) client: armada_client::JobsService,
 }
@@ -586,7 +586,7 @@ impl PyJobsService {
 }
 
 /// The requests of the `QueueService` service.
-#[pyclass(name = "QueueService", module = "armada_client._core.api")]
+#[pyclass(name = "QueueService", module = "armada_client._core.models")]
 pub struct PyQueueService {
     pub(crate) client: armada_client::QueueService,
 }
@@ -1327,7 +1327,7 @@ impl PyQueueService {
 }
 
 /// The requests of the `RetryPolicyService` service.
-#[pyclass(name = "RetryPolicyService", module = "armada_client._core.api")]
+#[pyclass(name = "RetryPolicyService", module = "armada_client._core.models")]
 pub struct PyRetryPolicyService {
     pub(crate) client: armada_client::RetryPolicyService,
 }
@@ -1586,7 +1586,7 @@ impl PyRetryPolicyService {
 }
 
 /// The requests of the `Submit` service.
-#[pyclass(name = "SubmitService", module = "armada_client._core.api")]
+#[pyclass(name = "SubmitService", module = "armada_client._core.models")]
 pub struct PySubmitService {
     pub(crate) client: armada_client::SubmitService,
 }
@@ -2584,10 +2584,10 @@ impl ::olai_http::RequestSigner for PyTokenProvider {
 pub const CORE_MODULE: &str = "armada_client._core";
 /// The submodules of the extension module.
 const SUBMODULES: &[&str] = &[
-    "api",
     "core",
     "intstr",
     "meta",
+    "models",
     "networking",
     "resource",
     "auth",
@@ -2616,33 +2616,6 @@ pub mod extension_module {
         ApiError, BadRequestError, UnauthenticatedError, PermissionDeniedError,
         NotFoundError, ConflictError, RateLimitError, ServerError,
     };
-
-    /// The classes of the `api` API.
-    #[pymodule]
-    pub mod api {
-        #[pymodule_export]
-        use super::super::{
-            PyActiveQueues, PyBatchQueueCreateResponse, PyBatchQueueUpdateResponse,
-            PyCancellationResult, PyContainerStatus, PyEndMarker, PyEventMessage,
-            PyEventStreamMessage, PyGetActiveQueuesResponse, PyHealthCheckResponse,
-            PyIngressConfig, PyJob, PyJobCancelledEvent, PyJobCancellingEvent,
-            PyJobDetails, PyJobDetailsResponse, PyJobErrorsResponse, PyJobFailedEvent,
-            PyJobIngressInfoEvent, PyJobLeaseExpiredEvent, PyJobLeaseReturnedEvent,
-            PyJobLeasedEvent, PyJobPendingEvent, PyJobPreemptedEvent,
-            PyJobPreemptingEvent, PyJobQueuedEvent, PyJobReprioritizeResponse,
-            PyJobReprioritizedEvent, PyJobReprioritizingEvent, PyJobRunDetails,
-            PyJobRunDetailsResponse, PyJobRunningEvent, PyJobSetFilter,
-            PyJobStatusResponse, PyJobSubmitRequestItem, PyJobSubmitResponse,
-            PyJobSubmitResponseItem, PyJobSubmittedEvent, PyJobSucceededEvent,
-            PyJobUtilisationEvent, PyPreemptionResult, PyPriorityClassPoolResourceLimits,
-            PyPriorityClassResourceLimits, PyQueue, PyQueuePermissions,
-            PyQueuePermissionsSubject, PyQueueCreateResponse, PyQueueUpdateResponse,
-            PyRetryAffinityMutation, PyRetryMutation, PyRetryPolicy, PyRetryPolicyList,
-            PyRetryResourceBump, PyRetryResourceMutation, PyRetryRule, PyServiceConfig,
-            PyStreamingQueueMessage, PyEventService, PyJobsService, PyQueueService,
-            PyRetryPolicyService, PySubmitService,
-        };
-    }
 
     /// The classes of the `core` API.
     #[pymodule]
@@ -2703,6 +2676,33 @@ pub mod extension_module {
         use super::super::{
             PyCondition, PyFieldsV1, PyLabelSelector, PyLabelSelectorRequirement,
             PyManagedFieldsEntry, PyObjectMeta, PyOwnerReference, PyTime,
+        };
+    }
+
+    /// The classes of the `models` API.
+    #[pymodule]
+    pub mod models {
+        #[pymodule_export]
+        use super::super::{
+            PyActiveQueues, PyBatchQueueCreateResponse, PyBatchQueueUpdateResponse,
+            PyCancellationResult, PyContainerStatus, PyEndMarker, PyEventMessage,
+            PyEventStreamMessage, PyGetActiveQueuesResponse, PyHealthCheckResponse,
+            PyIngressConfig, PyJob, PyJobCancelledEvent, PyJobCancellingEvent,
+            PyJobDetails, PyJobDetailsResponse, PyJobErrorsResponse, PyJobFailedEvent,
+            PyJobIngressInfoEvent, PyJobLeaseExpiredEvent, PyJobLeaseReturnedEvent,
+            PyJobLeasedEvent, PyJobPendingEvent, PyJobPreemptedEvent,
+            PyJobPreemptingEvent, PyJobQueuedEvent, PyJobReprioritizeResponse,
+            PyJobReprioritizedEvent, PyJobReprioritizingEvent, PyJobRunDetails,
+            PyJobRunDetailsResponse, PyJobRunningEvent, PyJobSetFilter,
+            PyJobStatusResponse, PyJobSubmitRequestItem, PyJobSubmitResponse,
+            PyJobSubmitResponseItem, PyJobSubmittedEvent, PyJobSucceededEvent,
+            PyJobUtilisationEvent, PyPreemptionResult, PyPriorityClassPoolResourceLimits,
+            PyPriorityClassResourceLimits, PyQueue, PyQueuePermissions,
+            PyQueuePermissionsSubject, PyQueueCreateResponse, PyQueueUpdateResponse,
+            PyRetryAffinityMutation, PyRetryMutation, PyRetryPolicy, PyRetryPolicyList,
+            PyRetryResourceBump, PyRetryResourceMutation, PyRetryRule, PyServiceConfig,
+            PyStreamingQueueMessage, PyEventService, PyJobsService, PyQueueService,
+            PyRetryPolicyService, PySubmitService,
         };
     }
 

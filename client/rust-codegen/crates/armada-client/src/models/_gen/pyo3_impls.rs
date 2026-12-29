@@ -666,7 +666,7 @@ impl<'py> ::pyo3::IntoPyObject<'py> for PyServiceType {
     name = "ActiveQueues",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -702,7 +702,7 @@ impl ::core::convert::From<PyActiveQueues> for super::api::ActiveQueues {
     name = "BatchQueueCreateResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -740,7 +740,7 @@ for super::api::BatchQueueCreateResponse {
     name = "BatchQueueUpdateResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -779,7 +779,7 @@ for super::api::BatchQueueUpdateResponse {
     name = "CancellationResult",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -815,7 +815,7 @@ impl ::core::convert::From<PyCancellationResult> for super::api::CancellationRes
     name = "ContainerStatus",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -881,7 +881,7 @@ impl ::core::convert::From<PyContainerStatus> for super::api::ContainerStatus {
     name = "EndMarker",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -912,7 +912,7 @@ impl ::core::convert::From<PyEndMarker> for super::api::EndMarker {
     name = "EventMessage",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1197,7 +1197,7 @@ impl ::core::convert::From<PyEventMessage> for super::api::EventMessage {
     name = "EventStreamMessage",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1238,7 +1238,7 @@ impl ::core::convert::From<PyEventStreamMessage> for super::api::EventStreamMess
     name = "GetActiveQueuesResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1282,7 +1282,7 @@ for super::api::GetActiveQueuesResponse {
     name = "HealthCheckResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1320,7 +1320,7 @@ impl ::core::convert::From<PyHealthCheckResponse> for super::api::HealthCheckRes
     name = "IngressConfig",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1439,7 +1439,7 @@ impl ::core::convert::From<PyIngressConfig> for super::api::IngressConfig {
     name = "Job",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1640,7 +1640,7 @@ impl ::core::convert::From<PyJob> for super::api::Job {
     name = "JobCancelledEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1711,7 +1711,7 @@ impl ::core::convert::From<PyJobCancelledEvent> for super::api::JobCancelledEven
     name = "JobCancellingEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1782,7 +1782,7 @@ impl ::core::convert::From<PyJobCancellingEvent> for super::api::JobCancellingEv
     name = "JobDetails",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1897,7 +1897,7 @@ impl ::core::convert::From<PyJobDetails> for super::api::JobDetails {
     name = "JobDetailsResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1939,7 +1939,7 @@ impl ::core::convert::From<PyJobDetailsResponse> for super::api::JobDetailsRespo
     name = "JobErrorsResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -1977,7 +1977,7 @@ impl ::core::convert::From<PyJobErrorsResponse> for super::api::JobErrorsRespons
     name = "JobFailedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2120,7 +2120,7 @@ impl ::core::convert::From<PyJobFailedEvent> for super::api::JobFailedEvent {
     name = "JobIngressInfoEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2224,7 +2224,7 @@ impl ::core::convert::From<PyJobIngressInfoEvent> for super::api::JobIngressInfo
     name = "JobLeaseExpiredEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2283,7 +2283,7 @@ impl ::core::convert::From<PyJobLeaseExpiredEvent> for super::api::JobLeaseExpir
     name = "JobLeaseReturnedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2375,7 +2375,7 @@ for super::api::JobLeaseReturnedEvent {
     name = "JobLeasedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2446,7 +2446,7 @@ impl ::core::convert::From<PyJobLeasedEvent> for super::api::JobLeasedEvent {
     name = "JobPendingEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2542,7 +2542,7 @@ impl ::core::convert::From<PyJobPendingEvent> for super::api::JobPendingEvent {
     name = "JobPreemptedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2637,7 +2637,7 @@ impl ::core::convert::From<PyJobPreemptedEvent> for super::api::JobPreemptedEven
     name = "JobPreemptingEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2708,7 +2708,7 @@ impl ::core::convert::From<PyJobPreemptingEvent> for super::api::JobPreemptingEv
     name = "JobQueuedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2768,7 +2768,7 @@ impl ::core::convert::From<PyJobQueuedEvent> for super::api::JobQueuedEvent {
     name = "JobReprioritizeResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2808,7 +2808,7 @@ for super::api::JobReprioritizeResponse {
     name = "JobReprioritizedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2881,7 +2881,7 @@ for super::api::JobReprioritizedEvent {
     name = "JobReprioritizingEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -2954,7 +2954,7 @@ for super::api::JobReprioritizingEvent {
     name = "JobRunDetails",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3058,7 +3058,7 @@ impl ::core::convert::From<PyJobRunDetails> for super::api::JobRunDetails {
     name = "JobRunDetailsResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3102,7 +3102,7 @@ for super::api::JobRunDetailsResponse {
     name = "JobRunningEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3205,7 +3205,7 @@ impl ::core::convert::From<PyJobRunningEvent> for super::api::JobRunningEvent {
     name = "JobSetFilter",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3256,7 +3256,7 @@ impl ::core::convert::From<PyJobSetFilter> for super::api::JobSetFilter {
     name = "JobStatusResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3298,7 +3298,7 @@ impl ::core::convert::From<PyJobStatusResponse> for super::api::JobStatusRespons
     name = "JobSubmitRequestItem",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3505,7 +3505,7 @@ impl ::core::convert::From<PyJobSubmitRequestItem> for super::api::JobSubmitRequ
     name = "JobSubmitResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3546,7 +3546,7 @@ impl ::core::convert::From<PyJobSubmitResponse> for super::api::JobSubmitRespons
     name = "JobSubmitResponseItem",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3589,7 +3589,7 @@ for super::api::JobSubmitResponseItem {
     name = "JobSubmittedEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3654,7 +3654,7 @@ impl ::core::convert::From<PyJobSubmittedEvent> for super::api::JobSubmittedEven
     name = "JobSucceededEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3750,7 +3750,7 @@ impl ::core::convert::From<PyJobSucceededEvent> for super::api::JobSucceededEven
     name = "JobUtilisationEvent",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3883,7 +3883,7 @@ impl ::core::convert::From<PyJobUtilisationEvent> for super::api::JobUtilisation
     name = "PreemptionResult",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3921,7 +3921,7 @@ impl ::core::convert::From<PyPreemptionResult> for super::api::PreemptionResult 
     name = "PriorityClassPoolResourceLimits",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -3977,7 +3977,7 @@ for super::api::PriorityClassPoolResourceLimits {
     name = "PriorityClassResourceLimits",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4077,7 +4077,7 @@ for super::api::PriorityClassResourceLimits {
     name = "Queue",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4282,7 +4282,7 @@ impl ::core::convert::From<PyQueue> for super::api::Queue {
     name = "QueuePermissions",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4342,7 +4342,7 @@ impl ::core::convert::From<PyQueuePermissions> for super::api::queue::Permission
     name = "QueuePermissionsSubject",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4401,7 +4401,7 @@ for super::api::queue::permissions::Subject {
     name = "QueueCreateResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4442,7 +4442,7 @@ impl ::core::convert::From<PyQueueCreateResponse> for super::api::QueueCreateRes
     name = "QueueUpdateResponse",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4484,7 +4484,7 @@ impl ::core::convert::From<PyQueueUpdateResponse> for super::api::QueueUpdateRes
     name = "RetryAffinityMutation",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4538,7 +4538,7 @@ for super::api::RetryAffinityMutation {
     name = "RetryMutation",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4606,7 +4606,7 @@ impl ::core::convert::From<PyRetryMutation> for super::api::RetryMutation {
     name = "RetryPolicy",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4673,7 +4673,7 @@ impl ::core::convert::From<PyRetryPolicy> for super::api::RetryPolicy {
     name = "RetryPolicyList",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4712,7 +4712,7 @@ impl ::core::convert::From<PyRetryPolicyList> for super::api::RetryPolicyList {
     name = "RetryResourceBump",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4774,7 +4774,7 @@ impl ::core::convert::From<PyRetryResourceBump> for super::api::RetryResourceBum
     name = "RetryResourceMutation",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4825,7 +4825,7 @@ for super::api::RetryResourceMutation {
     name = "RetryRule",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -4934,7 +4934,7 @@ impl ::core::convert::From<PyRetryRule> for super::api::RetryRule {
     name = "ServiceConfig",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]
@@ -5006,7 +5006,7 @@ impl ::core::convert::From<PyServiceConfig> for super::api::ServiceConfig {
     name = "StreamingQueueMessage",
     eq,
     frozen,
-    module = "armada_client._core.api",
+    module = "armada_client._core.models",
     from_py_object
 )]
 #[derive(Clone, Debug, PartialEq)]

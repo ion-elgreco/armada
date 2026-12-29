@@ -37,3 +37,6 @@ generate:
         public_modules: true
         # Hand-written: basic_auth.
         submodules: [crate::auth::auth]
+        # Every API proto is in the package `api`.
+        module_names:
+          api: models

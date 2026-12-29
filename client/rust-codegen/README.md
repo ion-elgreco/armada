@@ -50,7 +50,7 @@ methods return an `asyncio.Future` made by `pyo3-async-runtimes`.
 ```python
 client = armada_client.ArmadaClient("http://localhost:50051", token="...")
 pod = core.PodSpec(containers=[core.Container(image="alpine:3")])
-item = api.JobSubmitRequestItem(pod_specs=[pod])
+item = models.JobSubmitRequestItem(pod_specs=[pod])
 client.submit.submit_jobs(queue="queue", job_set_id="job-set", job_request_items=[item])
 async for message in client.event.get_job_set_events_async("queue", "job-set", watch=True):
     ...

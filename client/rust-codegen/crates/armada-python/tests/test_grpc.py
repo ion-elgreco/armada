@@ -5,7 +5,7 @@ import os
 import subprocess
 
 import armada_client
-from armada_client import api, core
+from armada_client import core, models
 from armada_client._core import auth
 
 server = subprocess.Popen([os.environ["ARMADA_TESTSERVER"]], stdout=subprocess.PIPE, text=True)
@@ -13,11 +13,11 @@ try:
     address = server.stdout.readline().strip()
     client = armada_client.ArmadaClient(f"http://{address}", token="secret")
 
-    assert client.submit.health().status == api.HealthCheckResponseServingStatus.SERVING
+    assert client.submit.health().status == models.HealthCheckResponseServingStatus.SERVING
 
     # A proto2 k8s message in a proto3 request.
     pod = core.PodSpec(containers=[core.Container(image="alpine:3")])
-    item = api.JobSubmitRequestItem(pod_specs=[pod])
+    item = models.JobSubmitRequestItem(pod_specs=[pod])
     response = client.submit.submit_jobs(queue="q", job_set_id="js", job_request_items=[item])
     assert response.job_response_items[0].job_id == "q/js/0/alpine:3/Bearer secret"
 
@@ -33,7 +33,7 @@ try:
     assert [message.id for message in events] == ["0", "1", "2"]
 
     async def main():
-        assert (await client.submit.health_async()).status == api.HealthCheckResponseServingStatus.SERVING
+        assert (await client.submit.health_async()).status == models.HealthCheckResponseServingStatus.SERVING
         ids = []
         async for message in client.event.get_job_set_events_async("q", "js"):
             ids.append(message.id)

@@ -4,15 +4,15 @@ The extension module `armada_client._core`.
 """
 
 from . import (
-    api as api,
     auth as auth,
     core as core,
     intstr as intstr,
     meta as meta,
+    models as models,
     networking as networking,
     resource as resource,
 )
-from .api import (
+from .models import (
     EventService,
     JobsService,
     QueueService,
@@ -35,11 +35,11 @@ __all__ = [
     "ServerError",
     "TokenProvider",
     "UnauthenticatedError",
-    "api",
     "auth",
     "core",
     "intstr",
     "meta",
+    "models",
     "networking",
     "resource",
 ]

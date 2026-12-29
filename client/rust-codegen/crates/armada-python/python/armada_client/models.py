@@ -1,7 +1,7 @@
 # @generated — do not edit by hand.
-"""The classes of the `api` API."""
+"""The classes of the `models` API."""
 
-from armada_client._core.api import (
+from armada_client._core.models import (
     ActiveQueues,
     BatchQueueCreateResponse,
     BatchQueueUpdateResponse,
