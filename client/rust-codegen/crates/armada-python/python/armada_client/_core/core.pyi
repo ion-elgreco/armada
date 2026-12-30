@@ -1874,9 +1874,7 @@ class ExecAction:
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
-    def __new__(
-        cls, /, *, command: SupportsGetItem[int, str] | None = None
-    ) -> ExecAction: ...
+    def __new__(cls, /, *, command: SupportsGetItem[int, str] | None = None) -> ExecAction: ...
     def __repr__(self, /) -> str: ...
     @property
     def command(self, /) -> list[str]:
@@ -2308,9 +2306,7 @@ class HTTPHeader:
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
-    def __new__(
-        cls, /, *, name: str | None = None, value: str | None = None
-    ) -> HTTPHeader: ...
+    def __new__(cls, /, *, name: str | None = None, value: str | None = None) -> HTTPHeader: ...
     def __repr__(self, /) -> str: ...
     @property
     def name(self, /) -> str | None:
@@ -2333,11 +2329,7 @@ class HostAlias:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        ip: str | None = None,
-        hostnames: SupportsGetItem[int, str] | None = None,
+        cls, /, *, ip: str | None = None, hostnames: SupportsGetItem[int, str] | None = None
     ) -> HostAlias: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -2757,12 +2749,7 @@ class NFSVolumeSource:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        server: str | None = None,
-        path: str | None = None,
-        read_only: bool | None = None,
+        cls, /, *, server: str | None = None, path: str | None = None, read_only: bool | None = None
     ) -> NFSVolumeSource: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -2822,9 +2809,7 @@ class NodeAffinity:
         +listType=atomic
         """
     @property
-    def required_during_scheduling_ignored_during_execution(
-        self, /
-    ) -> NodeSelector | None:
+    def required_during_scheduling_ignored_during_execution(self, /) -> NodeSelector | None:
         """
         If the affinity requirements specified by this field are not met at
         scheduling time, the pod will not be scheduled onto the node.
@@ -2845,10 +2830,7 @@ class NodeSelector:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        node_selector_terms: SupportsGetItem[int, NodeSelectorTerm] | None = None,
+        cls, /, *, node_selector_terms: SupportsGetItem[int, NodeSelectorTerm] | None = None
     ) -> NodeSelector: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -3089,11 +3071,7 @@ class PersistentVolumeClaimTemplate:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        metadata: ObjectMeta | None = None,
-        spec: PersistentVolumeClaimSpec | None = None,
+        cls, /, *, metadata: ObjectMeta | None = None, spec: PersistentVolumeClaimSpec | None = None
     ) -> PersistentVolumeClaimTemplate: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -3177,9 +3155,7 @@ class PodAffinity:
         cls,
         /,
         *,
-        required_during_scheduling_ignored_during_execution: SupportsGetItem[
-            int, PodAffinityTerm
-        ]
+        required_during_scheduling_ignored_during_execution: SupportsGetItem[int, PodAffinityTerm]
         | None = None,
         preferred_during_scheduling_ignored_during_execution: SupportsGetItem[
             int, WeightedPodAffinityTerm
@@ -3205,9 +3181,7 @@ class PodAffinity:
         +listType=atomic
         """
     @property
-    def required_during_scheduling_ignored_during_execution(
-        self, /
-    ) -> list[PodAffinityTerm]:
+    def required_during_scheduling_ignored_during_execution(self, /) -> list[PodAffinityTerm]:
         """
         If the affinity requirements specified by this field are not met at
         scheduling time, the pod will not be scheduled onto the node.
@@ -3322,9 +3296,7 @@ class PodAntiAffinity:
         cls,
         /,
         *,
-        required_during_scheduling_ignored_during_execution: SupportsGetItem[
-            int, PodAffinityTerm
-        ]
+        required_during_scheduling_ignored_during_execution: SupportsGetItem[int, PodAffinityTerm]
         | None = None,
         preferred_during_scheduling_ignored_during_execution: SupportsGetItem[
             int, WeightedPodAffinityTerm
@@ -3350,9 +3322,7 @@ class PodAntiAffinity:
         +listType=atomic
         """
     @property
-    def required_during_scheduling_ignored_during_execution(
-        self, /
-    ) -> list[PodAffinityTerm]:
+    def required_during_scheduling_ignored_during_execution(self, /) -> list[PodAffinityTerm]:
         """
         If the anti-affinity requirements specified by this field are not met at
         scheduling time, the pod will not be scheduled onto the node.
@@ -3933,8 +3903,7 @@ class PodSpec:
         enable_service_links: bool | None = None,
         preemption_policy: str | None = None,
         overhead: dict[str, str] | None = None,
-        topology_spread_constraints: SupportsGetItem[int, TopologySpreadConstraint]
-        | None = None,
+        topology_spread_constraints: SupportsGetItem[int, TopologySpreadConstraint] | None = None,
         set_hostname_as_fqdn: bool | None = None,
         os: PodOS | None = None,
         host_users: bool | None = None,
@@ -4506,11 +4475,7 @@ class PreferredSchedulingTerm:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        weight: SupportsIndex | None = None,
-        preference: NodeSelectorTerm | None = None,
+        cls, /, *, weight: SupportsIndex | None = None, preference: NodeSelectorTerm | None = None
     ) -> PreferredSchedulingTerm: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -5987,9 +5952,7 @@ class Sysctl:
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
-    def __new__(
-        cls, /, *, name: str | None = None, value: str | None = None
-    ) -> Sysctl: ...
+    def __new__(cls, /, *, name: str | None = None, value: str | None = None) -> Sysctl: ...
     def __repr__(self, /) -> str: ...
     @property
     def name(self, /) -> str | None:
@@ -6270,12 +6233,7 @@ class TypedLocalObjectReference:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        api_group: str | None = None,
-        kind: str | None = None,
-        name: str | None = None,
+        cls, /, *, api_group: str | None = None, kind: str | None = None, name: str | None = None
     ) -> TypedLocalObjectReference: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -6591,11 +6549,7 @@ class VolumeResourceRequirements:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        limits: dict[str, str] | None = None,
-        requests: dict[str, str] | None = None,
+        cls, /, *, limits: dict[str, str] | None = None, requests: dict[str, str] | None = None
     ) -> VolumeResourceRequirements: ...
     def __repr__(self, /) -> str: ...
     @property

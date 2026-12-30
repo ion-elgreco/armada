@@ -129,6 +129,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::BatchQueueUpdateResponse>
 for crate::models::api::__buffa::view::BatchQueueUpdateResponseView<'_> {
@@ -149,6 +163,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::Queue>
 for crate::models::api::__buffa::view::QueueView<'_> {
@@ -166,6 +194,20 @@ for ::buffa::view::OwnedView<crate::models::api::__buffa::view::QueueView<'stati
         codec: ::connectrpc::CodecFormat,
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
+    }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
     }
 }
 impl ::connectrpc::Encodable<crate::models::api::StreamingQueueMessage>
@@ -187,6 +229,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::RetryPolicy>
 for crate::models::api::__buffa::view::RetryPolicyView<'_> {
@@ -206,6 +262,20 @@ for ::buffa::view::OwnedView<
         codec: ::connectrpc::CodecFormat,
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
+    }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
     }
 }
 impl ::connectrpc::Encodable<crate::models::api::RetryPolicyList>
@@ -227,6 +297,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::JobSubmitResponse>
 for crate::models::api::__buffa::view::JobSubmitResponseView<'_> {
@@ -246,6 +330,20 @@ for ::buffa::view::OwnedView<
         codec: ::connectrpc::CodecFormat,
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
+    }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
     }
 }
 impl ::connectrpc::Encodable<crate::models::api::CancellationResult>
@@ -267,6 +365,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::JobReprioritizeResponse>
 for crate::models::api::__buffa::view::JobReprioritizeResponseView<'_> {
@@ -286,6 +398,20 @@ for ::buffa::view::OwnedView<
         codec: ::connectrpc::CodecFormat,
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
+    }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
     }
 }
 impl ::connectrpc::Encodable<crate::models::api::PreemptionResult>
@@ -307,6 +433,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::HealthCheckResponse>
 for crate::models::api::__buffa::view::HealthCheckResponseView<'_> {
@@ -327,103 +467,84 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 /// Full service name for this service.
 pub const QUEUE_SERVICE_SERVICE_NAME: &str = "api.QueueService";
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CreateQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CreateQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_CREATE_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/CreateQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CreateQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CreateQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_CREATE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/CreateQueues",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `UpdateQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `UpdateQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_UPDATE_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/UpdateQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `UpdateQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `UpdateQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_UPDATE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/UpdateQueues",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `DeleteQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `DeleteQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_DELETE_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/DeleteQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_GET_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/GetQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_GET_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/GetQueues",
         ::connectrpc::StreamType::ServerStream,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CordonQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CordonQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_CORDON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/CordonQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `UncordonQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `UncordonQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_UNCORDON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/UncordonQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `PreemptOnQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `PreemptOnQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_PREEMPT_ON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/PreemptOnQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CancelOnQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CancelOnQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.QueueService/CancelOnQueue",
         ::connectrpc::StreamType::Unary,
@@ -447,7 +568,8 @@ pub const QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc:
 /// first.
 ///
 /// **Client-streaming and bidi requests** arrive as
-/// `ServiceStream<`[`StreamMessage<Req>`](::connectrpc::StreamMessage)`>`.
+/// [`InboundStream<Req>`](::connectrpc::InboundStream) — a
+/// `ServiceStream` of [`StreamMessage`](::connectrpc::StreamMessage)s.
 /// Each item owns its decoded buffer and is `Send + 'static`, so items
 /// can be buffered or moved into spawned tasks; read fields zero-copy
 /// through the generated accessor methods (`item.name()`) or `.view()`,
@@ -456,7 +578,7 @@ pub const QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc:
 ///
 /// Request types resolved through `extern_path` (e.g. well-known types
 /// from another crate) use the same wrappers; the crate that owns the
-/// type must be generated with buffa ≥ 0.7.0 and views enabled so the
+/// type must be generated with buffa ≥ 0.9.0 and views enabled so the
 /// backing `HasMessageView` impl exists.
 ///
 /// The `impl Encodable<Out>` return bound accepts the owned `Out`, the
@@ -478,7 +600,7 @@ pub const QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc:
 /// [`PreEncoded`](::connectrpc::PreEncoded) — see its `# Streaming
 /// example` doc.
 #[allow(clippy::type_complexity)]
-pub trait QueueService: Send + Sync + 'static {
+pub trait QueueService: ::std::marker::Send + ::std::marker::Sync + 'static {
     /// Handle the CreateQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -496,9 +618,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CreateQueues RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -516,9 +638,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::BatchQueueCreateResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the UpdateQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -536,9 +658,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the UpdateQueues RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -556,9 +678,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::BatchQueueUpdateResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the DeleteQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -576,9 +698,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -596,9 +718,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::Queue,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetQueues RPC.
     ///
     /// `request` is borrowed from the request body and is valid for the
@@ -618,10 +740,10 @@ pub trait QueueService: Send + Sync + 'static {
             ::connectrpc::ServiceStream<
                 impl ::connectrpc::Encodable<
                     crate::models::api::StreamingQueueMessage,
-                > + Send + use<Self>,
+                > + ::std::marker::Send + use<Self>,
             >,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CordonQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -639,9 +761,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the UncordonQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -662,9 +784,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the PreemptOnQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -685,9 +807,9 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CancelOnQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -705,13 +827,16 @@ pub trait QueueService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
 }
 /// Extension trait for registering a service implementation with a Router.
 ///
 /// This trait is automatically implemented for all types that implement the service trait.
+/// Prefer [`Router::add_service`](::connectrpc::Router::add_service) for
+/// top-down registration; `register` remains available for compatibility
+/// and cases where the service-first call shape is more convenient.
 ///
 /// # Example
 ///
@@ -1033,6 +1158,15 @@ impl<S: QueueService> QueueServiceExt for S {
             .with_spec(QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC)
     }
 }
+/// Type-inference marker used by [`Router::add_service`](::connectrpc::Router::add_service).
+#[doc(hidden)]
+pub struct QueueServiceRegisterMarker;
+impl<S: QueueService> ::connectrpc::ServiceRegister<QueueServiceRegisterMarker>
+for ::std::sync::Arc<S> {
+    fn register_service(self, router: ::connectrpc::Router) -> ::connectrpc::Router {
+        <S as QueueServiceExt>::register(self, router)
+    }
+}
 /// Monomorphic dispatcher for `QueueService`.
 ///
 /// Unlike `.register(Router)` which type-erases each method into an `Arc<dyn ErasedHandler>` stored in a `HashMap`, this struct dispatches via a compile-time `match` on method name: no vtable, no hash lookup.
@@ -1061,7 +1195,7 @@ impl<T: QueueService> QueueServiceServer<T> {
         Self { inner }
     }
 }
-impl<T> Clone for QueueServiceServer<T> {
+impl<T> ::std::clone::Clone for QueueServiceServer<T> {
     fn clone(&self) -> Self {
         Self {
             inner: ::std::sync::Arc::clone(&self.inner),
@@ -1073,76 +1207,76 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
     fn lookup(
         &self,
         path: &str,
-    ) -> Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
+    ) -> ::std::option::Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
         let method = path.strip_prefix("api.QueueService/")?;
         match method {
             "CreateQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_CREATE_QUEUE_SPEC),
                 )
             }
             "CreateQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_CREATE_QUEUES_SPEC),
                 )
             }
             "UpdateQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_UPDATE_QUEUE_SPEC),
                 )
             }
             "UpdateQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_UPDATE_QUEUES_SPEC),
                 )
             }
             "DeleteQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_DELETE_QUEUE_SPEC),
                 )
             }
             "GetQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_GET_QUEUE_SPEC),
                 )
             }
             "GetQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::server_streaming()
                         .with_spec(QUEUE_SERVICE_GET_QUEUES_SPEC),
                 )
             }
             "CordonQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_CORDON_QUEUE_SPEC),
                 )
             }
             "UncordonQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_UNCORDON_QUEUE_SPEC),
                 )
             }
             "PreemptOnQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_PREEMPT_ON_QUEUE_SPEC),
                 )
             }
             "CancelOnQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC),
                 )
             }
-            _ => None,
+            _ => ::std::option::Option::None,
         }
     }
     fn call_unary(
@@ -1152,19 +1286,21 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
         request: ::connectrpc::Payload,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.QueueService/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.QueueService/")
+        else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &request, &format);
         match method {
             "CreateQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::Queue,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::Queue,
@@ -1176,12 +1312,13 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "CreateQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueList,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueListView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueList,
@@ -1193,12 +1330,13 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "UpdateQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::Queue,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::Queue,
@@ -1210,12 +1348,13 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "UpdateQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueList,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueListView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueList,
@@ -1227,7 +1366,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "DeleteQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueDeleteRequest,
                     >(request.encoded()?, format)?;
@@ -1235,6 +1374,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueDeleteRequest,
@@ -1246,7 +1386,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "GetQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueGetRequest,
                     >(request.encoded()?, format)?;
@@ -1254,6 +1394,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueGetRequest,
@@ -1265,7 +1406,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "CordonQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueCordonRequest,
                     >(request.encoded()?, format)?;
@@ -1273,6 +1414,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueCordonRequest,
@@ -1284,7 +1426,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "UncordonQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueUncordonRequest,
                     >(request.encoded()?, format)?;
@@ -1292,6 +1434,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueUncordonRequest,
@@ -1303,7 +1446,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "PreemptOnQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueuePreemptRequest,
                     >(request.encoded()?, format)?;
@@ -1311,6 +1454,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueuePreemptRequest,
@@ -1322,7 +1466,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
             }
             "CancelOnQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueCancelRequest,
                     >(request.encoded()?, format)?;
@@ -1330,6 +1474,7 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueCancelRequest,
@@ -1349,14 +1494,15 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
         request: ::buffa::bytes::Bytes,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.QueueService/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.QueueService/")
+        else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &request, &format);
         match method {
             "GetQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::StreamingQueueGetRequest,
                     >(request, format)?;
@@ -1364,12 +1510,13 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::StreamingQueueGetRequest,
                     >::from_parts(&req, &body);
                     let resp = svc.get_queues(ctx, req).await?;
-                    Ok(
+                    ::std::result::Result::Ok(
                         resp
                             .map_body(|s| ::connectrpc::dispatcher::codegen::encode_response_stream::<
                                 crate::models::api::StreamingQueueMessage,
@@ -1389,7 +1536,8 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.QueueService/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.QueueService/")
+        else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -1404,7 +1552,8 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.QueueService/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.QueueService/")
+        else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -1415,10 +1564,14 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
 }
 /// Client for this service.
 ///
-/// Generic over `T: ClientTransport`. For **gRPC** (HTTP/2), use
-/// `Http2Connection` — it has honest `poll_ready` and composes with
-/// `tower::balance` for multi-connection load balancing. For **Connect
-/// over HTTP/1.1** (or unknown protocol), use `HttpClient`.
+/// Generic over `T: ClientTransport` whose response body error type
+/// converts into `Box<dyn std::error::Error + Send + Sync>` (both built-in
+/// transports qualify; a function generic over this client must repeat that
+/// bound as `<T::ResponseBody as connectrpc::http_body::Body>::Error:
+/// Into<Box<dyn std::error::Error + Send + Sync>>`). For
+/// **gRPC** (HTTP/2), use `Http2Connection` — it has honest `poll_ready`
+/// and composes with `tower::balance` for multi-connection load balancing.
+/// For **Connect over HTTP/1.1** (or unknown protocol), use `HttpClient`.
 ///
 /// # Example (gRPC / HTTP/2)
 ///
@@ -1466,9 +1619,10 @@ impl<T: QueueService> ::connectrpc::Dispatcher for QueueServiceServer<T> {
 ///
 /// [`into_view()`](::connectrpc::client::UnaryResponse::into_view) keeps the
 /// zero-copy decoded body (an `OwnedView`) without copying; field access on it
-/// goes through `.reborrow()`. Streaming responses yield one `OwnedView` per
-/// received message from `.message().await` — bind `msg.reborrow()` for field
-/// access, or convert with `.to_owned_message()`.
+/// goes through `.reborrow()`. Streaming responses yield one
+/// [`StreamMessage`](::connectrpc::StreamMessage) per received message from
+/// `.message().await` — read fields zero-copy through the generated accessor
+/// methods (`msg.name()`) or `.view()`, or convert with `.to_owned_message()`.
 #[derive(Clone)]
 pub struct QueueServiceClient<T> {
     transport: T,
@@ -1477,7 +1631,11 @@ pub struct QueueServiceClient<T> {
 impl<T> QueueServiceClient<T>
 where
     T: ::connectrpc::client::ClientTransport,
-    <T::ResponseBody as ::http_body::Body>::Error: ::std::fmt::Display,
+    <T::ResponseBody as ::connectrpc::http_body::Body>::Error: ::std::convert::Into<
+        ::std::boxed::Box<
+            dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync,
+        >,
+    >,
 {
     /// Create a new client with the given transport and configuration.
     pub fn new(transport: T, config: ::connectrpc::client::ClientConfig) -> Self {
@@ -1495,7 +1653,7 @@ where
     pub async fn create_queue(
         &self,
         request: crate::models::api::Queue,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1514,7 +1672,7 @@ where
         &self,
         request: crate::models::api::Queue,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1525,8 +1683,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "CreateQueue",
+                QUEUE_SERVICE_CREATE_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1536,7 +1694,7 @@ where
     pub async fn create_queues(
         &self,
         request: crate::models::api::QueueList,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueCreateResponseView<'static>,
@@ -1555,7 +1713,7 @@ where
         &self,
         request: crate::models::api::QueueList,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueCreateResponseView<'static>,
@@ -1566,8 +1724,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "CreateQueues",
+                QUEUE_SERVICE_CREATE_QUEUES_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1577,7 +1735,7 @@ where
     pub async fn update_queue(
         &self,
         request: crate::models::api::Queue,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1596,7 +1754,7 @@ where
         &self,
         request: crate::models::api::Queue,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1607,8 +1765,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "UpdateQueue",
+                QUEUE_SERVICE_UPDATE_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1618,7 +1776,7 @@ where
     pub async fn update_queues(
         &self,
         request: crate::models::api::QueueList,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueUpdateResponseView<'static>,
@@ -1637,7 +1795,7 @@ where
         &self,
         request: crate::models::api::QueueList,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueUpdateResponseView<'static>,
@@ -1648,8 +1806,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "UpdateQueues",
+                QUEUE_SERVICE_UPDATE_QUEUES_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1659,7 +1817,7 @@ where
     pub async fn delete_queue(
         &self,
         request: crate::models::api::QueueDeleteRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1678,7 +1836,7 @@ where
         &self,
         request: crate::models::api::QueueDeleteRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1689,8 +1847,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "DeleteQueue",
+                QUEUE_SERVICE_DELETE_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1700,7 +1858,7 @@ where
     pub async fn get_queue(
         &self,
         request: crate::models::api::QueueGetRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::QueueView<'static>,
@@ -1719,7 +1877,7 @@ where
         &self,
         request: crate::models::api::QueueGetRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::QueueView<'static>,
@@ -1730,8 +1888,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "GetQueue",
+                QUEUE_SERVICE_GET_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1741,7 +1899,7 @@ where
     pub async fn get_queues(
         &self,
         request: crate::models::api::StreamingQueueGetRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::ServerStream<
             T::ResponseBody,
             crate::models::api::__buffa::view::StreamingQueueMessageView<'static>,
@@ -1759,7 +1917,7 @@ where
         &self,
         request: crate::models::api::StreamingQueueGetRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::ServerStream<
             T::ResponseBody,
             crate::models::api::__buffa::view::StreamingQueueMessageView<'static>,
@@ -1769,8 +1927,8 @@ where
         ::connectrpc::client::call_server_stream(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "GetQueues",
+                QUEUE_SERVICE_GET_QUEUES_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1780,7 +1938,7 @@ where
     pub async fn cordon_queue(
         &self,
         request: crate::models::api::QueueCordonRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1799,7 +1957,7 @@ where
         &self,
         request: crate::models::api::QueueCordonRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1810,8 +1968,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "CordonQueue",
+                QUEUE_SERVICE_CORDON_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1821,7 +1979,7 @@ where
     pub async fn uncordon_queue(
         &self,
         request: crate::models::api::QueueUncordonRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1840,7 +1998,7 @@ where
         &self,
         request: crate::models::api::QueueUncordonRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1851,8 +2009,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "UncordonQueue",
+                QUEUE_SERVICE_UNCORDON_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1862,7 +2020,7 @@ where
     pub async fn preempt_on_queue(
         &self,
         request: crate::models::api::QueuePreemptRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1881,7 +2039,7 @@ where
         &self,
         request: crate::models::api::QueuePreemptRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1892,8 +2050,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "PreemptOnQueue",
+                QUEUE_SERVICE_PREEMPT_ON_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1903,7 +2061,7 @@ where
     pub async fn cancel_on_queue(
         &self,
         request: crate::models::api::QueueCancelRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1922,7 +2080,7 @@ where
         &self,
         request: crate::models::api::QueueCancelRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -1933,8 +2091,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                QUEUE_SERVICE_SERVICE_NAME,
-                "CancelOnQueue",
+                QUEUE_SERVICE_CANCEL_ON_QUEUE_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1943,46 +2101,31 @@ where
 }
 /// Full service name for this service.
 pub const RETRY_POLICY_SERVICE_SERVICE_NAME: &str = "api.RetryPolicyService";
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CreateRetryPolicy` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CreateRetryPolicy` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const RETRY_POLICY_SERVICE_CREATE_RETRY_POLICY_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.RetryPolicyService/CreateRetryPolicy",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `UpdateRetryPolicy` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `UpdateRetryPolicy` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const RETRY_POLICY_SERVICE_UPDATE_RETRY_POLICY_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.RetryPolicyService/UpdateRetryPolicy",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `DeleteRetryPolicy` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `DeleteRetryPolicy` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const RETRY_POLICY_SERVICE_DELETE_RETRY_POLICY_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.RetryPolicyService/DeleteRetryPolicy",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetRetryPolicy` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetRetryPolicy` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const RETRY_POLICY_SERVICE_GET_RETRY_POLICY_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.RetryPolicyService/GetRetryPolicy",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetRetryPolicies` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetRetryPolicies` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.RetryPolicyService/GetRetryPolicies",
         ::connectrpc::StreamType::Unary,
@@ -2006,7 +2149,8 @@ pub const RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC: ::connectrpc::Spec = ::c
 /// first.
 ///
 /// **Client-streaming and bidi requests** arrive as
-/// `ServiceStream<`[`StreamMessage<Req>`](::connectrpc::StreamMessage)`>`.
+/// [`InboundStream<Req>`](::connectrpc::InboundStream) — a
+/// `ServiceStream` of [`StreamMessage`](::connectrpc::StreamMessage)s.
 /// Each item owns its decoded buffer and is `Send + 'static`, so items
 /// can be buffered or moved into spawned tasks; read fields zero-copy
 /// through the generated accessor methods (`item.name()`) or `.view()`,
@@ -2015,7 +2159,7 @@ pub const RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC: ::connectrpc::Spec = ::c
 ///
 /// Request types resolved through `extern_path` (e.g. well-known types
 /// from another crate) use the same wrappers; the crate that owns the
-/// type must be generated with buffa ≥ 0.7.0 and views enabled so the
+/// type must be generated with buffa ≥ 0.9.0 and views enabled so the
 /// backing `HasMessageView` impl exists.
 ///
 /// The `impl Encodable<Out>` return bound accepts the owned `Out`, the
@@ -2037,7 +2181,7 @@ pub const RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC: ::connectrpc::Spec = ::c
 /// [`PreEncoded`](::connectrpc::PreEncoded) — see its `# Streaming
 /// example` doc.
 #[allow(clippy::type_complexity)]
-pub trait RetryPolicyService: Send + Sync + 'static {
+pub trait RetryPolicyService: ::std::marker::Send + ::std::marker::Sync + 'static {
     /// Handle the CreateRetryPolicy RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -2055,9 +2199,9 @@ pub trait RetryPolicyService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the UpdateRetryPolicy RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -2075,9 +2219,9 @@ pub trait RetryPolicyService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the DeleteRetryPolicy RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -2098,9 +2242,9 @@ pub trait RetryPolicyService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetRetryPolicy RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -2121,9 +2265,9 @@ pub trait RetryPolicyService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::RetryPolicy,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetRetryPolicies RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -2144,13 +2288,16 @@ pub trait RetryPolicyService: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::RetryPolicyList,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
 }
 /// Extension trait for registering a service implementation with a Router.
 ///
 /// This trait is automatically implemented for all types that implement the service trait.
+/// Prefer [`Router::add_service`](::connectrpc::Router::add_service) for
+/// top-down registration; `register` remains available for compatibility
+/// and cases where the service-first call shape is more convenient.
 ///
 /// # Example
 ///
@@ -2309,6 +2456,17 @@ impl<S: RetryPolicyService> RetryPolicyServiceExt for S {
             .with_spec(RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC)
     }
 }
+/// Type-inference marker used by [`Router::add_service`](::connectrpc::Router::add_service).
+#[doc(hidden)]
+pub struct RetryPolicyServiceRegisterMarker;
+impl<
+    S: RetryPolicyService,
+> ::connectrpc::ServiceRegister<RetryPolicyServiceRegisterMarker>
+for ::std::sync::Arc<S> {
+    fn register_service(self, router: ::connectrpc::Router) -> ::connectrpc::Router {
+        <S as RetryPolicyServiceExt>::register(self, router)
+    }
+}
 /// Monomorphic dispatcher for `RetryPolicyService`.
 ///
 /// Unlike `.register(Router)` which type-erases each method into an `Arc<dyn ErasedHandler>` stored in a `HashMap`, this struct dispatches via a compile-time `match` on method name: no vtable, no hash lookup.
@@ -2337,7 +2495,7 @@ impl<T: RetryPolicyService> RetryPolicyServiceServer<T> {
         Self { inner }
     }
 }
-impl<T> Clone for RetryPolicyServiceServer<T> {
+impl<T> ::std::clone::Clone for RetryPolicyServiceServer<T> {
     fn clone(&self) -> Self {
         Self {
             inner: ::std::sync::Arc::clone(&self.inner),
@@ -2349,40 +2507,40 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
     fn lookup(
         &self,
         path: &str,
-    ) -> Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
+    ) -> ::std::option::Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
         let method = path.strip_prefix("api.RetryPolicyService/")?;
         match method {
             "CreateRetryPolicy" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(RETRY_POLICY_SERVICE_CREATE_RETRY_POLICY_SPEC),
                 )
             }
             "UpdateRetryPolicy" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(RETRY_POLICY_SERVICE_UPDATE_RETRY_POLICY_SPEC),
                 )
             }
             "DeleteRetryPolicy" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(RETRY_POLICY_SERVICE_DELETE_RETRY_POLICY_SPEC),
                 )
             }
             "GetRetryPolicy" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(RETRY_POLICY_SERVICE_GET_RETRY_POLICY_SPEC),
                 )
             }
             "GetRetryPolicies" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC),
                 )
             }
-            _ => None,
+            _ => ::std::option::Option::None,
         }
     }
     fn call_unary(
@@ -2392,19 +2550,21 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
         request: ::connectrpc::Payload,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.RetryPolicyService/") else {
+        let ::std::option::Option::Some(method) = path
+            .strip_prefix("api.RetryPolicyService/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &request, &format);
         match method {
             "CreateRetryPolicy" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::RetryPolicy,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::RetryPolicyView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::RetryPolicy,
@@ -2416,12 +2576,13 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
             }
             "UpdateRetryPolicy" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::RetryPolicy,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::RetryPolicyView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::RetryPolicy,
@@ -2433,7 +2594,7 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
             }
             "DeleteRetryPolicy" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::RetryPolicyDeleteRequest,
                     >(request.encoded()?, format)?;
@@ -2441,6 +2602,7 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::RetryPolicyDeleteRequest,
@@ -2452,7 +2614,7 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
             }
             "GetRetryPolicy" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::RetryPolicyGetRequest,
                     >(request.encoded()?, format)?;
@@ -2460,6 +2622,7 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::RetryPolicyGetRequest,
@@ -2471,7 +2634,7 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
             }
             "GetRetryPolicies" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::RetryPolicyListRequest,
                     >(request.encoded()?, format)?;
@@ -2479,6 +2642,7 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::RetryPolicyListRequest,
@@ -2498,7 +2662,8 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
         request: ::buffa::bytes::Bytes,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.RetryPolicyService/") else {
+        let ::std::option::Option::Some(method) = path
+            .strip_prefix("api.RetryPolicyService/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &request, &format);
@@ -2513,7 +2678,8 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.RetryPolicyService/") else {
+        let ::std::option::Option::Some(method) = path
+            .strip_prefix("api.RetryPolicyService/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -2528,7 +2694,8 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.RetryPolicyService/") else {
+        let ::std::option::Option::Some(method) = path
+            .strip_prefix("api.RetryPolicyService/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -2539,10 +2706,14 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
 }
 /// Client for this service.
 ///
-/// Generic over `T: ClientTransport`. For **gRPC** (HTTP/2), use
-/// `Http2Connection` — it has honest `poll_ready` and composes with
-/// `tower::balance` for multi-connection load balancing. For **Connect
-/// over HTTP/1.1** (or unknown protocol), use `HttpClient`.
+/// Generic over `T: ClientTransport` whose response body error type
+/// converts into `Box<dyn std::error::Error + Send + Sync>` (both built-in
+/// transports qualify; a function generic over this client must repeat that
+/// bound as `<T::ResponseBody as connectrpc::http_body::Body>::Error:
+/// Into<Box<dyn std::error::Error + Send + Sync>>`). For
+/// **gRPC** (HTTP/2), use `Http2Connection` — it has honest `poll_ready`
+/// and composes with `tower::balance` for multi-connection load balancing.
+/// For **Connect over HTTP/1.1** (or unknown protocol), use `HttpClient`.
 ///
 /// # Example (gRPC / HTTP/2)
 ///
@@ -2590,9 +2761,10 @@ impl<T: RetryPolicyService> ::connectrpc::Dispatcher for RetryPolicyServiceServe
 ///
 /// [`into_view()`](::connectrpc::client::UnaryResponse::into_view) keeps the
 /// zero-copy decoded body (an `OwnedView`) without copying; field access on it
-/// goes through `.reborrow()`. Streaming responses yield one `OwnedView` per
-/// received message from `.message().await` — bind `msg.reborrow()` for field
-/// access, or convert with `.to_owned_message()`.
+/// goes through `.reborrow()`. Streaming responses yield one
+/// [`StreamMessage`](::connectrpc::StreamMessage) per received message from
+/// `.message().await` — read fields zero-copy through the generated accessor
+/// methods (`msg.name()`) or `.view()`, or convert with `.to_owned_message()`.
 #[derive(Clone)]
 pub struct RetryPolicyServiceClient<T> {
     transport: T,
@@ -2601,7 +2773,11 @@ pub struct RetryPolicyServiceClient<T> {
 impl<T> RetryPolicyServiceClient<T>
 where
     T: ::connectrpc::client::ClientTransport,
-    <T::ResponseBody as ::http_body::Body>::Error: ::std::fmt::Display,
+    <T::ResponseBody as ::connectrpc::http_body::Body>::Error: ::std::convert::Into<
+        ::std::boxed::Box<
+            dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync,
+        >,
+    >,
 {
     /// Create a new client with the given transport and configuration.
     pub fn new(transport: T, config: ::connectrpc::client::ClientConfig) -> Self {
@@ -2619,7 +2795,7 @@ where
     pub async fn create_retry_policy(
         &self,
         request: crate::models::api::RetryPolicy,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -2638,7 +2814,7 @@ where
         &self,
         request: crate::models::api::RetryPolicy,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -2649,8 +2825,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                RETRY_POLICY_SERVICE_SERVICE_NAME,
-                "CreateRetryPolicy",
+                RETRY_POLICY_SERVICE_CREATE_RETRY_POLICY_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -2660,7 +2836,7 @@ where
     pub async fn update_retry_policy(
         &self,
         request: crate::models::api::RetryPolicy,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -2679,7 +2855,7 @@ where
         &self,
         request: crate::models::api::RetryPolicy,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -2690,8 +2866,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                RETRY_POLICY_SERVICE_SERVICE_NAME,
-                "UpdateRetryPolicy",
+                RETRY_POLICY_SERVICE_UPDATE_RETRY_POLICY_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -2701,7 +2877,7 @@ where
     pub async fn delete_retry_policy(
         &self,
         request: crate::models::api::RetryPolicyDeleteRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -2720,7 +2896,7 @@ where
         &self,
         request: crate::models::api::RetryPolicyDeleteRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -2731,8 +2907,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                RETRY_POLICY_SERVICE_SERVICE_NAME,
-                "DeleteRetryPolicy",
+                RETRY_POLICY_SERVICE_DELETE_RETRY_POLICY_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -2742,7 +2918,7 @@ where
     pub async fn get_retry_policy(
         &self,
         request: crate::models::api::RetryPolicyGetRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::RetryPolicyView<'static>,
@@ -2761,7 +2937,7 @@ where
         &self,
         request: crate::models::api::RetryPolicyGetRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::RetryPolicyView<'static>,
@@ -2772,8 +2948,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                RETRY_POLICY_SERVICE_SERVICE_NAME,
-                "GetRetryPolicy",
+                RETRY_POLICY_SERVICE_GET_RETRY_POLICY_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -2783,7 +2959,7 @@ where
     pub async fn get_retry_policies(
         &self,
         request: crate::models::api::RetryPolicyListRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::RetryPolicyListView<'static>,
@@ -2802,7 +2978,7 @@ where
         &self,
         request: crate::models::api::RetryPolicyListRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::RetryPolicyListView<'static>,
@@ -2813,8 +2989,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                RETRY_POLICY_SERVICE_SERVICE_NAME,
-                "GetRetryPolicies",
+                RETRY_POLICY_SERVICE_GET_RETRY_POLICIES_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -2823,118 +2999,79 @@ where
 }
 /// Full service name for this service.
 pub const SUBMIT_SERVICE_NAME: &str = "api.Submit";
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `SubmitJobs` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `SubmitJobs` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_SUBMIT_JOBS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/SubmitJobs",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CancelJobs` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CancelJobs` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_CANCEL_JOBS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/CancelJobs",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CancelJobSet` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CancelJobSet` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_CANCEL_JOB_SET_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/CancelJobSet",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `ReprioritizeJobs` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `ReprioritizeJobs` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_REPRIORITIZE_JOBS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/ReprioritizeJobs",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `PreemptJobs` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `PreemptJobs` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_PREEMPT_JOBS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/PreemptJobs",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CreateQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CreateQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_CREATE_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/CreateQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `CreateQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `CreateQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_CREATE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/CreateQueues",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `UpdateQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `UpdateQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_UPDATE_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/UpdateQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `UpdateQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `UpdateQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_UPDATE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/UpdateQueues",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `DeleteQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `DeleteQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_DELETE_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/DeleteQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetQueue` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetQueue` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_GET_QUEUE_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/GetQueue",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_GET_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/GetQueues",
         ::connectrpc::StreamType::ServerStream,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `Health` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `Health` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const SUBMIT_HEALTH_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Submit/Health",
         ::connectrpc::StreamType::Unary,
@@ -2958,7 +3095,8 @@ pub const SUBMIT_HEALTH_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
 /// first.
 ///
 /// **Client-streaming and bidi requests** arrive as
-/// `ServiceStream<`[`StreamMessage<Req>`](::connectrpc::StreamMessage)`>`.
+/// [`InboundStream<Req>`](::connectrpc::InboundStream) — a
+/// `ServiceStream` of [`StreamMessage`](::connectrpc::StreamMessage)s.
 /// Each item owns its decoded buffer and is `Send + 'static`, so items
 /// can be buffered or moved into spawned tasks; read fields zero-copy
 /// through the generated accessor methods (`item.name()`) or `.view()`,
@@ -2967,7 +3105,7 @@ pub const SUBMIT_HEALTH_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
 ///
 /// Request types resolved through `extern_path` (e.g. well-known types
 /// from another crate) use the same wrappers; the crate that owns the
-/// type must be generated with buffa ≥ 0.7.0 and views enabled so the
+/// type must be generated with buffa ≥ 0.9.0 and views enabled so the
 /// backing `HasMessageView` impl exists.
 ///
 /// The `impl Encodable<Out>` return bound accepts the owned `Out`, the
@@ -2989,7 +3127,7 @@ pub const SUBMIT_HEALTH_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
 /// [`PreEncoded`](::connectrpc::PreEncoded) — see its `# Streaming
 /// example` doc.
 #[allow(clippy::type_complexity)]
-pub trait Submit: Send + Sync + 'static {
+pub trait Submit: ::std::marker::Send + ::std::marker::Sync + 'static {
     /// Handle the SubmitJobs RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3007,9 +3145,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobSubmitResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CancelJobs RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3027,9 +3165,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::CancellationResult,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CancelJobSet RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3050,9 +3188,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the ReprioritizeJobs RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3073,9 +3211,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobReprioritizeResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the PreemptJobs RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3093,9 +3231,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::PreemptionResult,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CreateQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3113,9 +3251,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the CreateQueues RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3133,9 +3271,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::BatchQueueCreateResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the UpdateQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3153,9 +3291,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the UpdateQueues RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3173,9 +3311,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::BatchQueueUpdateResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the DeleteQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3193,9 +3331,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 ::buffa_types::google::protobuf::Empty,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetQueue RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3213,9 +3351,9 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::Queue,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetQueues RPC.
     ///
     /// `request` is borrowed from the request body and is valid for the
@@ -3235,10 +3373,10 @@ pub trait Submit: Send + Sync + 'static {
             ::connectrpc::ServiceStream<
                 impl ::connectrpc::Encodable<
                     crate::models::api::StreamingQueueMessage,
-                > + Send + use<Self>,
+                > + ::std::marker::Send + use<Self>,
             >,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the Health RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -3256,13 +3394,16 @@ pub trait Submit: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::HealthCheckResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
 }
 /// Extension trait for registering a service implementation with a Router.
 ///
 /// This trait is automatically implemented for all types that implement the service trait.
+/// Prefer [`Router::add_service`](::connectrpc::Router::add_service) for
+/// top-down registration; `register` remains available for compatibility
+/// and cases where the service-first call shape is more convenient.
 ///
 /// # Example
 ///
@@ -3640,6 +3781,15 @@ impl<S: Submit> SubmitExt for S {
             .with_spec(SUBMIT_HEALTH_SPEC)
     }
 }
+/// Type-inference marker used by [`Router::add_service`](::connectrpc::Router::add_service).
+#[doc(hidden)]
+pub struct SubmitRegisterMarker;
+impl<S: Submit> ::connectrpc::ServiceRegister<SubmitRegisterMarker>
+for ::std::sync::Arc<S> {
+    fn register_service(self, router: ::connectrpc::Router) -> ::connectrpc::Router {
+        <S as SubmitExt>::register(self, router)
+    }
+}
 /// Monomorphic dispatcher for `Submit`.
 ///
 /// Unlike `.register(Router)` which type-erases each method into an `Arc<dyn ErasedHandler>` stored in a `HashMap`, this struct dispatches via a compile-time `match` on method name: no vtable, no hash lookup.
@@ -3668,7 +3818,7 @@ impl<T: Submit> SubmitServer<T> {
         Self { inner }
     }
 }
-impl<T> Clone for SubmitServer<T> {
+impl<T> ::std::clone::Clone for SubmitServer<T> {
     fn clone(&self) -> Self {
         Self {
             inner: ::std::sync::Arc::clone(&self.inner),
@@ -3680,88 +3830,88 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
     fn lookup(
         &self,
         path: &str,
-    ) -> Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
+    ) -> ::std::option::Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
         let method = path.strip_prefix("api.Submit/")?;
         match method {
             "SubmitJobs" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_SUBMIT_JOBS_SPEC),
                 )
             }
             "CancelJobs" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_CANCEL_JOBS_SPEC),
                 )
             }
             "CancelJobSet" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_CANCEL_JOB_SET_SPEC),
                 )
             }
             "ReprioritizeJobs" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_REPRIORITIZE_JOBS_SPEC),
                 )
             }
             "PreemptJobs" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_PREEMPT_JOBS_SPEC),
                 )
             }
             "CreateQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_CREATE_QUEUE_SPEC),
                 )
             }
             "CreateQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_CREATE_QUEUES_SPEC),
                 )
             }
             "UpdateQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_UPDATE_QUEUE_SPEC),
                 )
             }
             "UpdateQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_UPDATE_QUEUES_SPEC),
                 )
             }
             "DeleteQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_DELETE_QUEUE_SPEC),
                 )
             }
             "GetQueue" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_GET_QUEUE_SPEC),
                 )
             }
             "GetQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::server_streaming()
                         .with_spec(SUBMIT_GET_QUEUES_SPEC),
                 )
             }
             "Health" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(SUBMIT_HEALTH_SPEC),
                 )
             }
-            _ => None,
+            _ => ::std::option::Option::None,
         }
     }
     fn call_unary(
@@ -3771,14 +3921,14 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
         request: ::connectrpc::Payload,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.Submit/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Submit/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &request, &format);
         match method {
             "SubmitJobs" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobSubmitRequest,
                     >(request.encoded()?, format)?;
@@ -3786,6 +3936,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobSubmitRequest,
@@ -3797,7 +3948,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "CancelJobs" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobCancelRequest,
                     >(request.encoded()?, format)?;
@@ -3805,6 +3956,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobCancelRequest,
@@ -3816,7 +3968,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "CancelJobSet" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobSetCancelRequest,
                     >(request.encoded()?, format)?;
@@ -3824,6 +3976,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobSetCancelRequest,
@@ -3835,7 +3988,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "ReprioritizeJobs" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobReprioritizeRequest,
                     >(request.encoded()?, format)?;
@@ -3843,6 +3996,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobReprioritizeRequest,
@@ -3854,7 +4008,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "PreemptJobs" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobPreemptRequest,
                     >(request.encoded()?, format)?;
@@ -3862,6 +4016,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobPreemptRequest,
@@ -3873,12 +4028,13 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "CreateQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::Queue,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::Queue,
@@ -3890,12 +4046,13 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "CreateQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueList,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueListView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueList,
@@ -3907,12 +4064,13 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "UpdateQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::Queue,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::Queue,
@@ -3924,12 +4082,13 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "UpdateQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueList,
                     >(request.encoded()?, format)?;
                     let req: crate::models::api::__buffa::view::QueueListView<'_> = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueList,
@@ -3941,7 +4100,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "DeleteQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueDeleteRequest,
                     >(request.encoded()?, format)?;
@@ -3949,6 +4108,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueDeleteRequest,
@@ -3960,7 +4120,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "GetQueue" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::QueueGetRequest,
                     >(request.encoded()?, format)?;
@@ -3968,6 +4128,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::QueueGetRequest,
@@ -3979,7 +4140,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
             }
             "Health" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         ::buffa_types::google::protobuf::Empty,
                     >(request.encoded()?, format)?;
@@ -3987,6 +4148,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         ::buffa_types::google::protobuf::Empty,
@@ -4006,14 +4168,14 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
         request: ::buffa::bytes::Bytes,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.Submit/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Submit/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &request, &format);
         match method {
             "GetQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::StreamingQueueGetRequest,
                     >(request, format)?;
@@ -4021,12 +4183,13 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::StreamingQueueGetRequest,
                     >::from_parts(&req, &body);
                     let resp = svc.get_queues(ctx, req).await?;
-                    Ok(
+                    ::std::result::Result::Ok(
                         resp
                             .map_body(|s| ::connectrpc::dispatcher::codegen::encode_response_stream::<
                                 crate::models::api::StreamingQueueMessage,
@@ -4046,7 +4209,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.Submit/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Submit/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -4061,7 +4224,7 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.Submit/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Submit/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -4072,10 +4235,14 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
 }
 /// Client for this service.
 ///
-/// Generic over `T: ClientTransport`. For **gRPC** (HTTP/2), use
-/// `Http2Connection` — it has honest `poll_ready` and composes with
-/// `tower::balance` for multi-connection load balancing. For **Connect
-/// over HTTP/1.1** (or unknown protocol), use `HttpClient`.
+/// Generic over `T: ClientTransport` whose response body error type
+/// converts into `Box<dyn std::error::Error + Send + Sync>` (both built-in
+/// transports qualify; a function generic over this client must repeat that
+/// bound as `<T::ResponseBody as connectrpc::http_body::Body>::Error:
+/// Into<Box<dyn std::error::Error + Send + Sync>>`). For
+/// **gRPC** (HTTP/2), use `Http2Connection` — it has honest `poll_ready`
+/// and composes with `tower::balance` for multi-connection load balancing.
+/// For **Connect over HTTP/1.1** (or unknown protocol), use `HttpClient`.
 ///
 /// # Example (gRPC / HTTP/2)
 ///
@@ -4123,9 +4290,10 @@ impl<T: Submit> ::connectrpc::Dispatcher for SubmitServer<T> {
 ///
 /// [`into_view()`](::connectrpc::client::UnaryResponse::into_view) keeps the
 /// zero-copy decoded body (an `OwnedView`) without copying; field access on it
-/// goes through `.reborrow()`. Streaming responses yield one `OwnedView` per
-/// received message from `.message().await` — bind `msg.reborrow()` for field
-/// access, or convert with `.to_owned_message()`.
+/// goes through `.reborrow()`. Streaming responses yield one
+/// [`StreamMessage`](::connectrpc::StreamMessage) per received message from
+/// `.message().await` — read fields zero-copy through the generated accessor
+/// methods (`msg.name()`) or `.view()`, or convert with `.to_owned_message()`.
 #[derive(Clone)]
 pub struct SubmitClient<T> {
     transport: T,
@@ -4134,7 +4302,11 @@ pub struct SubmitClient<T> {
 impl<T> SubmitClient<T>
 where
     T: ::connectrpc::client::ClientTransport,
-    <T::ResponseBody as ::http_body::Body>::Error: ::std::fmt::Display,
+    <T::ResponseBody as ::connectrpc::http_body::Body>::Error: ::std::convert::Into<
+        ::std::boxed::Box<
+            dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync,
+        >,
+    >,
 {
     /// Create a new client with the given transport and configuration.
     pub fn new(transport: T, config: ::connectrpc::client::ClientConfig) -> Self {
@@ -4152,7 +4324,7 @@ where
     pub async fn submit_jobs(
         &self,
         request: crate::models::api::JobSubmitRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobSubmitResponseView<'static>,
@@ -4171,7 +4343,7 @@ where
         &self,
         request: crate::models::api::JobSubmitRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobSubmitResponseView<'static>,
@@ -4182,8 +4354,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "SubmitJobs",
+                SUBMIT_SUBMIT_JOBS_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4193,7 +4364,7 @@ where
     pub async fn cancel_jobs(
         &self,
         request: crate::models::api::JobCancelRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::CancellationResultView<'static>,
@@ -4212,7 +4383,7 @@ where
         &self,
         request: crate::models::api::JobCancelRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::CancellationResultView<'static>,
@@ -4223,8 +4394,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "CancelJobs",
+                SUBMIT_CANCEL_JOBS_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4234,7 +4404,7 @@ where
     pub async fn cancel_job_set(
         &self,
         request: crate::models::api::JobSetCancelRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4253,7 +4423,7 @@ where
         &self,
         request: crate::models::api::JobSetCancelRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4264,8 +4434,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "CancelJobSet",
+                SUBMIT_CANCEL_JOB_SET_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4275,7 +4444,7 @@ where
     pub async fn reprioritize_jobs(
         &self,
         request: crate::models::api::JobReprioritizeRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobReprioritizeResponseView<'static>,
@@ -4294,7 +4463,7 @@ where
         &self,
         request: crate::models::api::JobReprioritizeRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobReprioritizeResponseView<'static>,
@@ -4305,8 +4474,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "ReprioritizeJobs",
+                SUBMIT_REPRIORITIZE_JOBS_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4316,7 +4485,7 @@ where
     pub async fn preempt_jobs(
         &self,
         request: crate::models::api::JobPreemptRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::PreemptionResultView<'static>,
@@ -4335,7 +4504,7 @@ where
         &self,
         request: crate::models::api::JobPreemptRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::PreemptionResultView<'static>,
@@ -4346,8 +4515,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "PreemptJobs",
+                SUBMIT_PREEMPT_JOBS_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4357,7 +4525,7 @@ where
     pub async fn create_queue(
         &self,
         request: crate::models::api::Queue,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4376,7 +4544,7 @@ where
         &self,
         request: crate::models::api::Queue,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4387,8 +4555,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "CreateQueue",
+                SUBMIT_CREATE_QUEUE_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4398,7 +4565,7 @@ where
     pub async fn create_queues(
         &self,
         request: crate::models::api::QueueList,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueCreateResponseView<'static>,
@@ -4417,7 +4584,7 @@ where
         &self,
         request: crate::models::api::QueueList,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueCreateResponseView<'static>,
@@ -4428,8 +4595,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "CreateQueues",
+                SUBMIT_CREATE_QUEUES_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4439,7 +4605,7 @@ where
     pub async fn update_queue(
         &self,
         request: crate::models::api::Queue,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4458,7 +4624,7 @@ where
         &self,
         request: crate::models::api::Queue,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4469,8 +4635,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "UpdateQueue",
+                SUBMIT_UPDATE_QUEUE_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4480,7 +4645,7 @@ where
     pub async fn update_queues(
         &self,
         request: crate::models::api::QueueList,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueUpdateResponseView<'static>,
@@ -4499,7 +4664,7 @@ where
         &self,
         request: crate::models::api::QueueList,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::BatchQueueUpdateResponseView<'static>,
@@ -4510,8 +4675,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "UpdateQueues",
+                SUBMIT_UPDATE_QUEUES_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4521,7 +4685,7 @@ where
     pub async fn delete_queue(
         &self,
         request: crate::models::api::QueueDeleteRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4540,7 +4704,7 @@ where
         &self,
         request: crate::models::api::QueueDeleteRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 ::buffa_types::google::protobuf::__buffa::view::EmptyView<'static>,
@@ -4551,8 +4715,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "DeleteQueue",
+                SUBMIT_DELETE_QUEUE_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4562,7 +4725,7 @@ where
     pub async fn get_queue(
         &self,
         request: crate::models::api::QueueGetRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::QueueView<'static>,
@@ -4581,7 +4744,7 @@ where
         &self,
         request: crate::models::api::QueueGetRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::QueueView<'static>,
@@ -4592,8 +4755,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "GetQueue",
+                SUBMIT_GET_QUEUE_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4603,7 +4765,7 @@ where
     pub async fn get_queues(
         &self,
         request: crate::models::api::StreamingQueueGetRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::ServerStream<
             T::ResponseBody,
             crate::models::api::__buffa::view::StreamingQueueMessageView<'static>,
@@ -4621,7 +4783,7 @@ where
         &self,
         request: crate::models::api::StreamingQueueGetRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::ServerStream<
             T::ResponseBody,
             crate::models::api::__buffa::view::StreamingQueueMessageView<'static>,
@@ -4631,8 +4793,7 @@ where
         ::connectrpc::client::call_server_stream(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "GetQueues",
+                SUBMIT_GET_QUEUES_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -4642,7 +4803,7 @@ where
     pub async fn health(
         &self,
         request: ::buffa_types::google::protobuf::Empty,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::HealthCheckResponseView<'static>,
@@ -4658,7 +4819,7 @@ where
         &self,
         request: ::buffa_types::google::protobuf::Empty,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::HealthCheckResponseView<'static>,
@@ -4669,8 +4830,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                SUBMIT_SERVICE_NAME,
-                "Health",
+                SUBMIT_HEALTH_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )

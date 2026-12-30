@@ -1,5 +1,61 @@
 """The Armada client: the Rust client, exposed through PyO3."""
 
-from armada_client._core import ApiError, ArmadaClient, MessageStream, __version__
+from armada_client import auth
+from armada_client._core import (
+    AbortedError,
+    AlreadyExistsError,
+    ApiError,
+    ArmadaClient,
+    CanceledError,
+    DataLossError,
+    DeadlineExceededError,
+    FailedPreconditionError,
+    InternalError,
+    InvalidArgumentError,
+    MessageStream,
+    NotFoundError,
+    OutOfRangeError,
+    PermissionDeniedError,
+    ResourceExhaustedError,
+    UnauthenticatedError,
+    UnavailableError,
+    UnimplementedError,
+    UnknownError,
+    __version__,
+)
+from armada_client.helpers import (
+    Event,
+    list_queues,
+    list_queues_async,
+    watch_events,
+    watch_events_async,
+)
 
-__all__ = ["ApiError", "ArmadaClient", "MessageStream", "__version__"]
+__all__ = [
+    "AbortedError",
+    "AlreadyExistsError",
+    "ApiError",
+    "ArmadaClient",
+    "CanceledError",
+    "DataLossError",
+    "DeadlineExceededError",
+    "Event",
+    "FailedPreconditionError",
+    "InternalError",
+    "InvalidArgumentError",
+    "MessageStream",
+    "NotFoundError",
+    "OutOfRangeError",
+    "PermissionDeniedError",
+    "ResourceExhaustedError",
+    "UnauthenticatedError",
+    "UnavailableError",
+    "UnimplementedError",
+    "UnknownError",
+    "__version__",
+    "auth",
+    "list_queues",
+    "list_queues_async",
+    "watch_events",
+    "watch_events_async",
+]

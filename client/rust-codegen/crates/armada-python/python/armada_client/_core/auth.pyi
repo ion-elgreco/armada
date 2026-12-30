@@ -4,10 +4,74 @@ The token providers that are made in Rust.
 """
 
 from . import TokenProvider
+from _typeshed import SupportsGetItem
+from typing import SupportsIndex
 
-__all__ = ["basic_auth"]
+__all__ = [
+    "basic_auth",
+    "kubernetes_native",
+    "oidc_client_credentials",
+    "oidc_kubernetes",
+    "oidc_password",
+]
 
 def basic_auth(user: str, password: str) -> TokenProvider:
     """
     HTTP basic authentication, for an Armada server with `basicAuth` enabled.
+    """
+
+def kubernetes_native(
+    expiry: SupportsIndex,
+    *,
+    service_account: str | None = None,
+    namespace: str | None = None,
+    api_url: str | None = None,
+    service_account_dir: str | None = None,
+) -> TokenProvider:
+    """
+    Kubernetes authentication from inside a pod: a token of the pod's service account that
+    lasts `expiry` seconds, asked of the Kubernetes API and sent with the cluster CA. As
+    `kubernetesAuth` of the Go client.
+
+    The service account and the namespace default to the environment variables
+    `SERVICE_ACCOUNT` and `POD_NAMESPACE`, the API to `KUBERNETES_SERVICE_HOST` and
+    `KUBERNETES_SERVICE_PORT`, and `service_account_dir` to the directory that Kubernetes
+    mounts.
+    """
+
+def oidc_client_credentials(
+    provider_url: str,
+    client_id: str,
+    client_secret: str,
+    scopes: SupportsGetItem[int, str] | None = None,
+) -> TokenProvider:
+    """
+    OpenID Connect client credentials: a token of the provider at `provider_url` for the client
+    `client_id`, fetched again before it expires. As `openIdClientCredentialsConnect` of the Go
+    client.
+    """
+
+def oidc_kubernetes(
+    provider_url: str,
+    client_id: str,
+    scopes: SupportsGetItem[int, str] | None = None,
+    *,
+    token_path: str | None = None,
+) -> TokenProvider:
+    """
+    The `kubernetes` grant of Armada's OpenID Connect provider: the service account token of the
+    pod (`token_path`, by default the one that Kubernetes mounts) is exchanged at
+    `<provider_url>/connect/token`. As `openIdKubernetesConnect` of the Go client.
+    """
+
+def oidc_password(
+    provider_url: str,
+    client_id: str,
+    username: str,
+    password: str,
+    scopes: SupportsGetItem[int, str] | None = None,
+) -> TokenProvider:
+    """
+    OpenID Connect password grant: a token for the user `username`. As `openIdPasswordConnect`
+    of the Go client, without its cache of the refresh token.
     """

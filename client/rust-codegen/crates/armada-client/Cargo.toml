@@ -10,10 +10,11 @@ name = "armada_client"
 doctest = false
 
 [dependencies]
-buffa = { version = "0.7", features = ["json"] }
-buffa-types = { version = "0.7", features = ["json"] }
-connectrpc = { version = "0.7", features = ["client"] }
-olai-http = { version = "0.0.15", features = ["connectrpc"] }
+buffa = { version = "0.9", features = ["json"] }
+buffa-types = { version = "0.9", features = ["json"] }
+connectrpc = { version = "0.10", features = ["client"] }
+# Until a release has the connectrpc range of open-lakehouse/trestle#640.
+olai-http = { git = "https://github.com/open-lakehouse/trestle", branch = "feat/http-connectrpc-range", features = ["connectrpc"] }
 futures = "0.3"
 http = "1"
 http-body = "1"

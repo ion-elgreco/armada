@@ -830,7 +830,7 @@ impl PyContainerStatus {
 
     #[getter]
     fn exit_code(&self) -> i32 {
-        self.0.exitCode
+        self.0.exit_code
     }
 
     #[getter]
@@ -1290,6 +1290,32 @@ pub struct PyHealthCheckResponse(pub super::api::HealthCheckResponse);
 #[allow(clippy::too_many_arguments, clippy::useless_conversion)]
 #[::pyo3::pymethods]
 impl PyHealthCheckResponse {
+    /// The class `HealthCheckResponseServingStatus`.
+    #[classattr]
+    #[pyo3(name = "ServingStatus")]
+    fn __nested_serving_status(
+        py: ::pyo3::Python<'_>,
+    ) -> ::pyo3::PyResult<PyNestedClass<PyHealthCheckResponseServingStatus>> {
+        ::core::result::Result::Ok(
+            PyNestedClass(
+                {
+                    static CLASS: ::pyo3::sync::PyOnceLock<
+                        ::pyo3::Py<::pyo3::types::PyType>,
+                    > = ::pyo3::sync::PyOnceLock::new();
+                    CLASS
+                        .import(
+                            py,
+                            "armada_client._enums",
+                            "HealthCheckResponseServingStatus",
+                        )?
+                        .clone()
+                        .unbind()
+                },
+                ::core::marker::PhantomData,
+            ),
+        )
+    }
+
     #[getter]
     fn status(&self) -> PyHealthCheckResponseServingStatus {
         PyHealthCheckResponseServingStatus::from(
@@ -1360,7 +1386,7 @@ impl PyIngressConfig {
             inner.ports = value;
         }
         if let ::core::option::Option::Some(value) = annotations {
-            inner.annotations = value;
+            inner.annotations = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = tls_enabled {
             inner.tls_enabled = value;
@@ -1369,7 +1395,7 @@ impl PyIngressConfig {
             inner.cert_name = value;
         }
         if let ::core::option::Option::Some(value) = use_cluster_ip {
-            inner.use_clusterIP = value;
+            inner.use_cluster_ip = value;
         }
         Self(inner)
     }
@@ -1388,7 +1414,14 @@ impl PyIngressConfig {
     fn annotations(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.annotations.clone()
+        self.0
+            .annotations
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     #[getter]
@@ -1403,7 +1436,7 @@ impl PyIngressConfig {
 
     #[getter]
     fn use_cluster_ip(&self) -> bool {
-        self.0.use_clusterIP
+        self.0.use_cluster_ip
     }
 
     fn __repr__(
@@ -1476,21 +1509,42 @@ impl PyJob {
     fn labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.labels.clone()
+        self.0
+            .labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     #[getter]
     fn annotations(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.annotations.clone()
+        self.0
+            .annotations
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     #[getter]
     fn required_node_labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.required_node_labels.clone()
+        self.0
+            .required_node_labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     #[getter]
@@ -1951,7 +2005,14 @@ impl PyJobErrorsResponse {
     fn job_errors(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.job_errors.clone()
+        self.0
+            .job_errors
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -2017,7 +2078,14 @@ impl PyJobFailedEvent {
 
     #[getter]
     fn exit_codes(&self) -> ::std::collections::HashMap<::std::string::String, i32> {
-        self.0.exit_codes.clone()
+        self.0
+            .exit_codes
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     #[getter]
@@ -2183,7 +2251,14 @@ impl PyJobIngressInfoEvent {
     fn ingress_addresses(
         &self,
     ) -> ::std::collections::HashMap<i32, ::std::string::String> {
-        self.0.ingress_addresses.clone()
+        self.0
+            .ingress_addresses
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -2780,7 +2855,14 @@ impl PyJobReprioritizeResponse {
     fn reprioritization_results(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.reprioritization_results.clone()
+        self.0
+            .reprioritization_results
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -3011,7 +3093,14 @@ impl PyJobRunDetails {
     fn ingress_addresses(
         &self,
     ) -> ::std::collections::HashMap<i32, ::std::string::String> {
-        self.0.ingress_addresses.clone()
+        self.0
+            .ingress_addresses
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// pod_name is the name of the pod of the run, as the executor reports it. It is empty while the run has no pod.
@@ -3355,13 +3444,13 @@ impl PyJobSubmitRequestItem {
             inner.client_id = value;
         }
         if let ::core::option::Option::Some(value) = labels {
-            inner.labels = value;
+            inner.labels = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = annotations {
-            inner.annotations = value;
+            inner.annotations = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = required_node_labels {
-            inner.required_node_labels = value;
+            inner.required_node_labels = value.into_iter().collect();
         }
         {
             let value = pod_spec;
@@ -3412,14 +3501,28 @@ impl PyJobSubmitRequestItem {
     fn labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.labels.clone()
+        self.0
+            .labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     #[getter]
     fn annotations(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.annotations.clone()
+        self.0
+            .annotations
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// Use PodSpec.NodeSelector instead
@@ -3427,7 +3530,14 @@ impl PyJobSubmitRequestItem {
     fn required_node_labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.required_node_labels.clone()
+        self.0
+            .required_node_labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// Use PodSpecs instead
@@ -3793,7 +3903,7 @@ impl PyJobUtilisationEvent {
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, PyQuantity> {
         self.0
-            .MaxResourcesForPeriod
+            .max_resources_for_period
             .iter()
             .map(|(k, v)| (k.clone(), PyQuantity::from(v.clone())))
             .collect()
@@ -3836,7 +3946,7 @@ impl PyJobUtilisationEvent {
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, PyQuantity> {
         self.0
-            .AvgResourcesForPeriod
+            .avg_resources_for_period
             .iter()
             .map(|(k, v)| (k.clone(), PyQuantity::from(v.clone())))
             .collect()
@@ -3895,7 +4005,14 @@ impl PyPreemptionResult {
     fn preemption_results(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.preemption_results.clone()
+        self.0
+            .preemption_results
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -3940,7 +4057,7 @@ impl PyPriorityClassPoolResourceLimits {
     ) -> Self {
         let mut inner = <super::api::PriorityClassPoolResourceLimits as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = maximum_resource_fraction {
-            inner.maximum_resource_fraction = value;
+            inner.maximum_resource_fraction = value.into_iter().collect();
         }
         Self(inner)
     }
@@ -3949,7 +4066,14 @@ impl PyPriorityClassPoolResourceLimits {
     fn maximum_resource_fraction(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, f64> {
-        self.0.maximum_resource_fraction.clone()
+        self.0
+            .maximum_resource_fraction
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -4006,7 +4130,7 @@ impl PyPriorityClassResourceLimits {
     ) -> Self {
         let mut inner = <super::api::PriorityClassResourceLimits as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = maximum_resource_fraction {
-            inner.maximum_resource_fraction = value;
+            inner.maximum_resource_fraction = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = maximum_resource_fraction_by_pool {
             inner.maximum_resource_fraction_by_pool = value
@@ -4023,7 +4147,14 @@ impl PyPriorityClassResourceLimits {
     fn maximum_resource_fraction(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, f64> {
-        self.0.maximum_resource_fraction.clone()
+        self.0
+            .maximum_resource_fraction
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// Per-pool override of maximum_resource_fraction.
@@ -4142,7 +4273,7 @@ impl PyQueue {
             inner.group_owners = value;
         }
         if let ::core::option::Option::Some(value) = resource_limits {
-            inner.resource_limits = value;
+            inner.resource_limits = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = resource_limits_by_priority_class_name {
             inner.resource_limits_by_priority_class_name = value
@@ -4163,12 +4294,26 @@ impl PyQueue {
             inner.labels_deprecated = value;
         }
         if let ::core::option::Option::Some(value) = labels {
-            inner.labels = value;
+            inner.labels = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = retry_policies {
             inner.retry_policies = value;
         }
         Self(inner)
+    }
+
+    /// The class `QueuePermissions`.
+    #[classattr]
+    #[pyo3(name = "Permissions")]
+    fn __nested_permissions(
+        py: ::pyo3::Python<'_>,
+    ) -> ::pyo3::PyResult<PyNestedClass<PyQueuePermissions>> {
+        ::core::result::Result::Ok(
+            PyNestedClass(
+                py.get_type::<PyQueuePermissions>().unbind(),
+                ::core::marker::PhantomData,
+            ),
+        )
     }
 
     #[getter]
@@ -4196,7 +4341,14 @@ impl PyQueue {
     fn resource_limits(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, f64> {
-        self.0.resource_limits.clone()
+        self.0
+            .resource_limits
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// Map from priority class name to resource limit overrides for this queue and priority class.
@@ -4236,7 +4388,14 @@ impl PyQueue {
     fn labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.labels.clone()
+        self.0
+            .labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// retry_policies are the names of the retry policies attached to this queue,
@@ -4309,6 +4468,20 @@ impl PyQueuePermissions {
             inner.verbs = value;
         }
         Self(inner)
+    }
+
+    /// The class `QueuePermissionsSubject`.
+    #[classattr]
+    #[pyo3(name = "Subject")]
+    fn __nested_subject(
+        py: ::pyo3::Python<'_>,
+    ) -> ::pyo3::PyResult<PyNestedClass<PyQueuePermissionsSubject>> {
+        ::core::result::Result::Ok(
+            PyNestedClass(
+                py.get_type::<PyQueuePermissionsSubject>().unbind(),
+                ::core::marker::PhantomData,
+            ),
+        )
     }
 
     #[getter]
@@ -5096,11 +5269,11 @@ impl PyAWSElasticBlockStoreVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::AWSElasticBlockStoreVolumeSource as ::core::default::Default>::default();
         {
             let value = volume_id;
-            inner.volumeID = value;
+            inner.volume_id = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = partition;
@@ -5108,7 +5281,7 @@ impl PyAWSElasticBlockStoreVolumeSource {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -5117,7 +5290,7 @@ impl PyAWSElasticBlockStoreVolumeSource {
     /// More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
     #[getter]
     fn volume_id(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeID.clone()
+        self.0.volume_id.clone()
     }
 
     /// fsType is the filesystem type of the volume that you want to mount.
@@ -5128,7 +5301,7 @@ impl PyAWSElasticBlockStoreVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// partition is the partition in the volume that you want to mount.
@@ -5146,7 +5319,7 @@ impl PyAWSElasticBlockStoreVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -5211,19 +5384,19 @@ impl PyAffinity {
         let mut inner = <super::k8s::io::api::core::v1::Affinity as ::core::default::Default>::default();
         {
             let value = node_affinity;
-            inner.nodeAffinity = value
+            inner.node_affinity = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = pod_affinity;
-            inner.podAffinity = value
+            inner.pod_affinity = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = pod_anti_affinity;
-            inner.podAntiAffinity = value
+            inner.pod_anti_affinity = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -5234,21 +5407,21 @@ impl PyAffinity {
     /// +optional
     #[getter]
     fn node_affinity(&self) -> ::core::option::Option<PyNodeAffinity> {
-        self.0.nodeAffinity.clone().into_option().map(PyNodeAffinity::from)
+        self.0.node_affinity.clone().into_option().map(PyNodeAffinity::from)
     }
 
     /// Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
     /// +optional
     #[getter]
     fn pod_affinity(&self) -> ::core::option::Option<PyPodAffinity> {
-        self.0.podAffinity.clone().into_option().map(PyPodAffinity::from)
+        self.0.pod_affinity.clone().into_option().map(PyPodAffinity::from)
     }
 
     /// Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
     /// +optional
     #[getter]
     fn pod_anti_affinity(&self) -> ::core::option::Option<PyPodAntiAffinity> {
-        self.0.podAntiAffinity.clone().into_option().map(PyPodAntiAffinity::from)
+        self.0.pod_anti_affinity.clone().into_option().map(PyPodAntiAffinity::from)
     }
 
     fn __repr__(
@@ -5304,7 +5477,7 @@ impl PyAppArmorProfile {
         }
         {
             let value = localhost_profile;
-            inner.localhostProfile = value;
+            inner.localhost_profile = value;
         }
         Self(inner)
     }
@@ -5327,7 +5500,7 @@ impl PyAppArmorProfile {
     /// +optional
     #[getter]
     fn localhost_profile(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.localhostProfile.clone()
+        self.0.localhost_profile.clone()
     }
 
     fn __repr__(
@@ -5389,23 +5562,23 @@ impl PyAzureDiskVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::AzureDiskVolumeSource as ::core::default::Default>::default();
         {
             let value = disk_name;
-            inner.diskName = value;
+            inner.disk_name = value;
         }
         {
             let value = disk_uri;
-            inner.diskURI = value;
+            inner.disk_uri = value;
         }
         {
             let value = caching_mode;
-            inner.cachingMode = value;
+            inner.caching_mode = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         {
             let value = kind;
@@ -5417,13 +5590,13 @@ impl PyAzureDiskVolumeSource {
     /// diskName is the Name of the data disk in the blob storage
     #[getter]
     fn disk_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.diskName.clone()
+        self.0.disk_name.clone()
     }
 
     /// diskURI is the URI of data disk in the blob storage
     #[getter]
     fn disk_uri(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.diskURI.clone()
+        self.0.disk_uri.clone()
     }
 
     /// cachingMode is the Host Caching mode: None, Read Only, Read Write.
@@ -5431,7 +5604,7 @@ impl PyAzureDiskVolumeSource {
     /// +default=ref(AzureDataDiskCachingReadWrite)
     #[getter]
     fn caching_mode(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.cachingMode.clone()
+        self.0.caching_mode.clone()
     }
 
     /// fsType is Filesystem type to mount.
@@ -5441,7 +5614,7 @@ impl PyAzureDiskVolumeSource {
     /// +default="ext4"
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly Defaults to false (read/write). ReadOnly here will force
@@ -5450,7 +5623,7 @@ impl PyAzureDiskVolumeSource {
     /// +default=false
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared
@@ -5516,15 +5689,15 @@ impl PyAzureFileVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::AzureFileVolumeSource as ::core::default::Default>::default();
         {
             let value = secret_name;
-            inner.secretName = value;
+            inner.secret_name = value;
         }
         {
             let value = share_name;
-            inner.shareName = value;
+            inner.share_name = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -5532,13 +5705,13 @@ impl PyAzureFileVolumeSource {
     /// secretName is the  name of secret that contains Azure Storage Account Name and Key
     #[getter]
     fn secret_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.secretName.clone()
+        self.0.secret_name.clone()
     }
 
     /// shareName is the azure share Name
     #[getter]
     fn share_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.shareName.clone()
+        self.0.share_name.clone()
     }
 
     /// readOnly defaults to false (read/write). ReadOnly here will force
@@ -5546,7 +5719,7 @@ impl PyAzureFileVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -5613,18 +5786,18 @@ impl PyCSIVolumeSource {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         if let ::core::option::Option::Some(value) = volume_attributes {
-            inner.volumeAttributes = value;
+            inner.volume_attributes = value.into_iter().collect();
         }
         {
             let value = node_publish_secret_ref;
-            inner.nodePublishSecretRef = value
+            inner.node_publish_secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -5643,7 +5816,7 @@ impl PyCSIVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// fsType to mount. Ex. "ext4", "xfs", "ntfs".
@@ -5652,7 +5825,7 @@ impl PyCSIVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// volumeAttributes stores driver-specific properties that are passed to the CSI
@@ -5662,7 +5835,14 @@ impl PyCSIVolumeSource {
     fn volume_attributes(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.volumeAttributes.clone()
+        self.0
+            .volume_attributes
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// nodePublishSecretRef is a reference to the secret object containing
@@ -5674,7 +5854,7 @@ impl PyCSIVolumeSource {
     #[getter]
     fn node_publish_secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .nodePublishSecretRef
+            .node_publish_secret_ref
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -5824,17 +6004,17 @@ impl PyCephFSVolumeSource {
         }
         {
             let value = secret_file;
-            inner.secretFile = value;
+            inner.secret_file = value;
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -5867,7 +6047,7 @@ impl PyCephFSVolumeSource {
     /// +optional
     #[getter]
     fn secret_file(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.secretFile.clone()
+        self.0.secret_file.clone()
     }
 
     /// secretRef is Optional: SecretRef is reference to the authentication secret for User, default is empty.
@@ -5875,7 +6055,7 @@ impl PyCephFSVolumeSource {
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     /// readOnly is Optional: Defaults to false (read/write). ReadOnly here will force
@@ -5884,7 +6064,7 @@ impl PyCephFSVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -5953,19 +6133,19 @@ impl PyCinderVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::CinderVolumeSource as ::core::default::Default>::default();
         {
             let value = volume_id;
-            inner.volumeID = value;
+            inner.volume_id = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -5976,7 +6156,7 @@ impl PyCinderVolumeSource {
     /// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
     #[getter]
     fn volume_id(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeID.clone()
+        self.0.volume_id.clone()
     }
 
     /// fsType is the filesystem type to mount.
@@ -5986,7 +6166,7 @@ impl PyCinderVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly defaults to false (read/write). ReadOnly here will force
@@ -5995,7 +6175,7 @@ impl PyCinderVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// secretRef is optional: points to a secret object containing parameters used to connect
@@ -6003,7 +6183,7 @@ impl PyCinderVolumeSource {
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     fn __repr__(
@@ -6054,7 +6234,7 @@ impl PyClientIPConfig {
     /// +optional
     #[getter]
     fn timeout_seconds(&self) -> ::core::option::Option<i32> {
-        self.0.timeoutSeconds
+        self.0.timeout_seconds
     }
 
     fn __repr__(
@@ -6120,11 +6300,11 @@ impl PyClusterTrustBundleProjection {
         }
         {
             let value = signer_name;
-            inner.signerName = value;
+            inner.signer_name = value;
         }
         {
             let value = label_selector;
-            inner.labelSelector = value
+            inner.label_selector = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6153,7 +6333,7 @@ impl PyClusterTrustBundleProjection {
     /// +optional
     #[getter]
     fn signer_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.signerName.clone()
+        self.0.signer_name.clone()
     }
 
     /// Select all ClusterTrustBundles that match this label selector.  Only has
@@ -6163,7 +6343,7 @@ impl PyClusterTrustBundleProjection {
     /// +optional
     #[getter]
     fn label_selector(&self) -> ::core::option::Option<PyLabelSelector> {
-        self.0.labelSelector.clone().into_option().map(PyLabelSelector::from)
+        self.0.label_selector.clone().into_option().map(PyLabelSelector::from)
     }
 
     /// If true, don't block pod startup if the referenced ClusterTrustBundle(s)
@@ -6239,7 +6419,7 @@ impl PyConfigMapEnvSource {
         let mut inner = <super::k8s::io::api::core::v1::ConfigMapEnvSource as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6254,7 +6434,7 @@ impl PyConfigMapEnvSource {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -6317,7 +6497,7 @@ impl PyConfigMapKeySelector {
         let mut inner = <super::k8s::io::api::core::v1::ConfigMapKeySelector as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6336,7 +6516,7 @@ impl PyConfigMapKeySelector {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -6410,7 +6590,7 @@ impl PyConfigMapProjection {
         let mut inner = <super::k8s::io::api::core::v1::ConfigMapProjection as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6427,7 +6607,7 @@ impl PyConfigMapProjection {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -6517,7 +6697,7 @@ impl PyConfigMapVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::ConfigMapVolumeSource as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6526,7 +6706,7 @@ impl PyConfigMapVolumeSource {
         }
         {
             let value = default_mode;
-            inner.defaultMode = value;
+            inner.default_mode = value;
         }
         {
             let value = optional;
@@ -6538,7 +6718,7 @@ impl PyConfigMapVolumeSource {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -6568,7 +6748,7 @@ impl PyConfigMapVolumeSource {
     /// +optional
     #[getter]
     fn default_mode(&self) -> ::core::option::Option<i32> {
-        self.0.defaultMode
+        self.0.default_mode
     }
 
     /// optional specify whether the ConfigMap or its keys must be defined
@@ -6697,13 +6877,16 @@ impl PyContainer {
         }
         {
             let value = working_dir;
-            inner.workingDir = value;
+            inner.working_dir = value;
         }
         if let ::core::option::Option::Some(value) = ports {
             inner.ports = value.into_iter().map(::core::convert::Into::into).collect();
         }
         if let ::core::option::Option::Some(value) = env_from {
-            inner.envFrom = value.into_iter().map(::core::convert::Into::into).collect();
+            inner.env_from = value
+                .into_iter()
+                .map(::core::convert::Into::into)
+                .collect();
         }
         if let ::core::option::Option::Some(value) = env {
             inner.env = value.into_iter().map(::core::convert::Into::into).collect();
@@ -6715,48 +6898,48 @@ impl PyContainer {
                 .unwrap_or_default();
         }
         if let ::core::option::Option::Some(value) = resize_policy {
-            inner.resizePolicy = value
+            inner.resize_policy = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = restart_policy;
-            inner.restartPolicy = value;
+            inner.restart_policy = value;
         }
         if let ::core::option::Option::Some(value) = restart_policy_rules {
-            inner.restartPolicyRules = value
+            inner.restart_policy_rules = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = volume_mounts {
-            inner.volumeMounts = value
+            inner.volume_mounts = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = volume_devices {
-            inner.volumeDevices = value
+            inner.volume_devices = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = liveness_probe;
-            inner.livenessProbe = value
+            inner.liveness_probe = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = readiness_probe;
-            inner.readinessProbe = value
+            inner.readiness_probe = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = startup_probe;
-            inner.startupProbe = value
+            inner.startup_probe = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6768,19 +6951,19 @@ impl PyContainer {
         }
         {
             let value = termination_message_path;
-            inner.terminationMessagePath = value;
+            inner.termination_message_path = value;
         }
         {
             let value = termination_message_policy;
-            inner.terminationMessagePolicy = value;
+            inner.termination_message_policy = value;
         }
         {
             let value = image_pull_policy;
-            inner.imagePullPolicy = value;
+            inner.image_pull_policy = value;
         }
         {
             let value = security_context;
-            inner.securityContext = value
+            inner.security_context = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -6790,7 +6973,7 @@ impl PyContainer {
         }
         {
             let value = stdin_once;
-            inner.stdinOnce = value;
+            inner.stdin_once = value;
         }
         {
             let value = tty;
@@ -6854,7 +7037,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn working_dir(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.workingDir.clone()
+        self.0.working_dir.clone()
     }
 
     /// List of ports to expose from the container. Not specifying a port here
@@ -6885,7 +7068,7 @@ impl PyContainer {
     /// +listType=atomic
     #[getter]
     fn env_from(&self) -> ::std::vec::Vec<PyEnvFromSource> {
-        self.0.envFrom.iter().cloned().map(PyEnvFromSource::from).collect()
+        self.0.env_from.iter().cloned().map(PyEnvFromSource::from).collect()
     }
 
     /// List of environment variables to set in the container.
@@ -6916,7 +7099,7 @@ impl PyContainer {
     /// +listType=atomic
     #[getter]
     fn resize_policy(&self) -> ::std::vec::Vec<PyContainerResizePolicy> {
-        self.0.resizePolicy.iter().cloned().map(PyContainerResizePolicy::from).collect()
+        self.0.resize_policy.iter().cloned().map(PyContainerResizePolicy::from).collect()
     }
 
     /// RestartPolicy defines the restart behavior of individual containers in a pod.
@@ -6937,7 +7120,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn restart_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.restartPolicy.clone()
+        self.0.restart_policy.clone()
     }
 
     /// Represents a list of rules to be checked to determine if the
@@ -6957,7 +7140,7 @@ impl PyContainer {
     #[getter]
     fn restart_policy_rules(&self) -> ::std::vec::Vec<PyContainerRestartRule> {
         self.0
-            .restartPolicyRules
+            .restart_policy_rules
             .iter()
             .cloned()
             .map(PyContainerRestartRule::from)
@@ -6973,7 +7156,7 @@ impl PyContainer {
     /// +listMapKey=mountPath
     #[getter]
     fn volume_mounts(&self) -> ::std::vec::Vec<PyVolumeMount> {
-        self.0.volumeMounts.iter().cloned().map(PyVolumeMount::from).collect()
+        self.0.volume_mounts.iter().cloned().map(PyVolumeMount::from).collect()
     }
 
     /// volumeDevices is the list of block devices to be used by the container.
@@ -6984,7 +7167,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn volume_devices(&self) -> ::std::vec::Vec<PyVolumeDevice> {
-        self.0.volumeDevices.iter().cloned().map(PyVolumeDevice::from).collect()
+        self.0.volume_devices.iter().cloned().map(PyVolumeDevice::from).collect()
     }
 
     /// Periodic probe of container liveness.
@@ -6994,7 +7177,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn liveness_probe(&self) -> ::core::option::Option<PyProbe> {
-        self.0.livenessProbe.clone().into_option().map(PyProbe::from)
+        self.0.liveness_probe.clone().into_option().map(PyProbe::from)
     }
 
     /// Periodic probe of container service readiness.
@@ -7004,7 +7187,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn readiness_probe(&self) -> ::core::option::Option<PyProbe> {
-        self.0.readinessProbe.clone().into_option().map(PyProbe::from)
+        self.0.readiness_probe.clone().into_option().map(PyProbe::from)
     }
 
     /// StartupProbe indicates that the Pod has successfully initialized.
@@ -7017,7 +7200,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn startup_probe(&self) -> ::core::option::Option<PyProbe> {
-        self.0.startupProbe.clone().into_option().map(PyProbe::from)
+        self.0.startup_probe.clone().into_option().map(PyProbe::from)
     }
 
     /// Actions that the management system should take in response to container lifecycle events.
@@ -7038,7 +7221,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn termination_message_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.terminationMessagePath.clone()
+        self.0.termination_message_path.clone()
     }
 
     /// Indicate how the termination message should be populated. File will use the contents of
@@ -7053,7 +7236,7 @@ impl PyContainer {
     fn termination_message_policy(
         &self,
     ) -> ::core::option::Option<::std::string::String> {
-        self.0.terminationMessagePolicy.clone()
+        self.0.termination_message_policy.clone()
     }
 
     /// Image pull policy.
@@ -7064,7 +7247,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn image_pull_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.imagePullPolicy.clone()
+        self.0.image_pull_policy.clone()
     }
 
     /// SecurityContext defines the security options the container should be run with.
@@ -7073,7 +7256,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn security_context(&self) -> ::core::option::Option<PySecurityContext> {
-        self.0.securityContext.clone().into_option().map(PySecurityContext::from)
+        self.0.security_context.clone().into_option().map(PySecurityContext::from)
     }
 
     /// Whether this container should allocate a buffer for stdin in the container runtime. If this
@@ -7095,7 +7278,7 @@ impl PyContainer {
     /// +optional
     #[getter]
     fn stdin_once(&self) -> ::core::option::Option<bool> {
-        self.0.stdinOnce
+        self.0.stdin_once
     }
 
     /// Whether this container should allocate a TTY for itself, also requires 'stdin' to be true.
@@ -7192,11 +7375,11 @@ impl PyContainerPort {
         }
         {
             let value = host_port;
-            inner.hostPort = value;
+            inner.host_port = value;
         }
         {
             let value = container_port;
-            inner.containerPort = value;
+            inner.container_port = value;
         }
         {
             let value = protocol;
@@ -7204,7 +7387,7 @@ impl PyContainerPort {
         }
         {
             let value = host_ip;
-            inner.hostIP = value;
+            inner.host_ip = value;
         }
         Self(inner)
     }
@@ -7225,14 +7408,14 @@ impl PyContainerPort {
     /// +optional
     #[getter]
     fn host_port(&self) -> ::core::option::Option<i32> {
-        self.0.hostPort
+        self.0.host_port
     }
 
     /// Number of port to expose on the pod's IP address.
     /// This must be a valid port number, 0 < x < 65536.
     #[getter]
     fn container_port(&self) -> ::core::option::Option<i32> {
-        self.0.containerPort
+        self.0.container_port
     }
 
     /// Protocol for port. Must be UDP, TCP, or SCTP.
@@ -7248,7 +7431,7 @@ impl PyContainerPort {
     /// +optional
     #[getter]
     fn host_ip(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.hostIP.clone()
+        self.0.host_ip.clone()
     }
 
     fn __repr__(
@@ -7305,11 +7488,11 @@ impl PyContainerResizePolicy {
         let mut inner = <super::k8s::io::api::core::v1::ContainerResizePolicy as ::core::default::Default>::default();
         {
             let value = resource_name;
-            inner.resourceName = value;
+            inner.resource_name = value;
         }
         {
             let value = restart_policy;
-            inner.restartPolicy = value;
+            inner.restart_policy = value;
         }
         Self(inner)
     }
@@ -7318,14 +7501,14 @@ impl PyContainerResizePolicy {
     /// Supported values: cpu, memory.
     #[getter]
     fn resource_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.resourceName.clone()
+        self.0.resource_name.clone()
     }
 
     /// Restart policy to apply when specified resource is resized.
     /// If not specified, it defaults to NotRequired.
     #[getter]
     fn restart_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.restartPolicy.clone()
+        self.0.restart_policy.clone()
     }
 
     fn __repr__(
@@ -7380,7 +7563,7 @@ impl PyContainerRestartRule {
         }
         {
             let value = exit_codes;
-            inner.exitCodes = value
+            inner.exit_codes = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -7402,7 +7585,7 @@ impl PyContainerRestartRule {
     #[getter]
     fn exit_codes(&self) -> ::core::option::Option<PyContainerRestartRuleOnExitCodes> {
         self.0
-            .exitCodes
+            .exit_codes
             .clone()
             .into_option()
             .map(PyContainerRestartRuleOnExitCodes::from)
@@ -7603,13 +7786,13 @@ impl PyDownwardAPIVolumeFile {
         }
         {
             let value = field_ref;
-            inner.fieldRef = value
+            inner.field_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = resource_field_ref;
-            inner.resourceFieldRef = value
+            inner.resource_field_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -7630,7 +7813,7 @@ impl PyDownwardAPIVolumeFile {
     /// +optional
     #[getter]
     fn field_ref(&self) -> ::core::option::Option<PyObjectFieldSelector> {
-        self.0.fieldRef.clone().into_option().map(PyObjectFieldSelector::from)
+        self.0.field_ref.clone().into_option().map(PyObjectFieldSelector::from)
     }
 
     /// Selects a resource of the container: only resources limits and requests
@@ -7638,7 +7821,11 @@ impl PyDownwardAPIVolumeFile {
     /// +optional
     #[getter]
     fn resource_field_ref(&self) -> ::core::option::Option<PyResourceFieldSelector> {
-        self.0.resourceFieldRef.clone().into_option().map(PyResourceFieldSelector::from)
+        self.0
+            .resource_field_ref
+            .clone()
+            .into_option()
+            .map(PyResourceFieldSelector::from)
     }
 
     /// Optional: mode bits used to set permissions on this file, must be an octal value
@@ -7710,7 +7897,7 @@ impl PyDownwardAPIVolumeSource {
         }
         {
             let value = default_mode;
-            inner.defaultMode = value;
+            inner.default_mode = value;
         }
         Self(inner)
     }
@@ -7734,7 +7921,7 @@ impl PyDownwardAPIVolumeSource {
     /// +optional
     #[getter]
     fn default_mode(&self) -> ::core::option::Option<i32> {
-        self.0.defaultMode
+        self.0.default_mode
     }
 
     fn __repr__(
@@ -7787,7 +7974,7 @@ impl PyEmptyDirVolumeSource {
         }
         {
             let value = size_limit;
-            inner.sizeLimit = value
+            inner.size_limit = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -7813,7 +8000,7 @@ impl PyEmptyDirVolumeSource {
     /// +optional
     #[getter]
     fn size_limit(&self) -> ::core::option::Option<PyQuantity> {
-        self.0.sizeLimit.clone().into_option().map(PyQuantity::from)
+        self.0.size_limit.clone().into_option().map(PyQuantity::from)
     }
 
     fn __repr__(
@@ -7864,13 +8051,13 @@ impl PyEnvFromSource {
         }
         {
             let value = config_map_ref;
-            inner.configMapRef = value
+            inner.config_map_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -7889,14 +8076,14 @@ impl PyEnvFromSource {
     /// +optional
     #[getter]
     fn config_map_ref(&self) -> ::core::option::Option<PyConfigMapEnvSource> {
-        self.0.configMapRef.clone().into_option().map(PyConfigMapEnvSource::from)
+        self.0.config_map_ref.clone().into_option().map(PyConfigMapEnvSource::from)
     }
 
     /// The Secret to select from
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PySecretEnvSource> {
-        self.0.secretRef.clone().into_option().map(PySecretEnvSource::from)
+        self.0.secret_ref.clone().into_option().map(PySecretEnvSource::from)
     }
 
     fn __repr__(
@@ -7953,7 +8140,7 @@ impl PyEnvVar {
         }
         {
             let value = value_from;
-            inner.valueFrom = value
+            inner.value_from = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -7986,7 +8173,7 @@ impl PyEnvVar {
     /// +optional
     #[getter]
     fn value_from(&self) -> ::core::option::Option<PyEnvVarSource> {
-        self.0.valueFrom.clone().into_option().map(PyEnvVarSource::from)
+        self.0.value_from.clone().into_option().map(PyEnvVarSource::from)
     }
 
     fn __repr__(
@@ -8045,31 +8232,31 @@ impl PyEnvVarSource {
         let mut inner = <super::k8s::io::api::core::v1::EnvVarSource as ::core::default::Default>::default();
         {
             let value = field_ref;
-            inner.fieldRef = value
+            inner.field_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = resource_field_ref;
-            inner.resourceFieldRef = value
+            inner.resource_field_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = config_map_key_ref;
-            inner.configMapKeyRef = value
+            inner.config_map_key_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = secret_key_ref;
-            inner.secretKeyRef = value
+            inner.secret_key_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = file_key_ref;
-            inner.fileKeyRef = value
+            inner.file_key_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -8081,7 +8268,7 @@ impl PyEnvVarSource {
     /// +optional
     #[getter]
     fn field_ref(&self) -> ::core::option::Option<PyObjectFieldSelector> {
-        self.0.fieldRef.clone().into_option().map(PyObjectFieldSelector::from)
+        self.0.field_ref.clone().into_option().map(PyObjectFieldSelector::from)
     }
 
     /// Selects a resource of the container: only resources limits and requests
@@ -8089,21 +8276,25 @@ impl PyEnvVarSource {
     /// +optional
     #[getter]
     fn resource_field_ref(&self) -> ::core::option::Option<PyResourceFieldSelector> {
-        self.0.resourceFieldRef.clone().into_option().map(PyResourceFieldSelector::from)
+        self.0
+            .resource_field_ref
+            .clone()
+            .into_option()
+            .map(PyResourceFieldSelector::from)
     }
 
     /// Selects a key of a ConfigMap.
     /// +optional
     #[getter]
     fn config_map_key_ref(&self) -> ::core::option::Option<PyConfigMapKeySelector> {
-        self.0.configMapKeyRef.clone().into_option().map(PyConfigMapKeySelector::from)
+        self.0.config_map_key_ref.clone().into_option().map(PyConfigMapKeySelector::from)
     }
 
     /// Selects a key of a secret in the pod's namespace
     /// +optional
     #[getter]
     fn secret_key_ref(&self) -> ::core::option::Option<PySecretKeySelector> {
-        self.0.secretKeyRef.clone().into_option().map(PySecretKeySelector::from)
+        self.0.secret_key_ref.clone().into_option().map(PySecretKeySelector::from)
     }
 
     /// FileKeyRef selects a key of the env file.
@@ -8113,7 +8304,7 @@ impl PyEnvVarSource {
     /// +optional
     #[getter]
     fn file_key_ref(&self) -> ::core::option::Option<PyFileKeySelector> {
-        self.0.fileKeyRef.clone().into_option().map(PyFileKeySelector::from)
+        self.0.file_key_ref.clone().into_option().map(PyFileKeySelector::from)
     }
 
     fn __repr__(
@@ -8177,13 +8368,13 @@ impl PyEphemeralContainer {
         let mut inner = <super::k8s::io::api::core::v1::EphemeralContainer as ::core::default::Default>::default();
         {
             let value = ephemeral_container_common;
-            inner.ephemeralContainerCommon = value
+            inner.ephemeral_container_common = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = target_container_name;
-            inner.targetContainerName = value;
+            inner.target_container_name = value;
         }
         Self(inner)
     }
@@ -8197,7 +8388,7 @@ impl PyEphemeralContainer {
         &self,
     ) -> ::core::option::Option<PyEphemeralContainerCommon> {
         self.0
-            .ephemeralContainerCommon
+            .ephemeral_container_common
             .clone()
             .into_option()
             .map(PyEphemeralContainerCommon::from)
@@ -8212,7 +8403,7 @@ impl PyEphemeralContainer {
     /// +optional
     #[getter]
     fn target_container_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.targetContainerName.clone()
+        self.0.target_container_name.clone()
     }
 
     fn __repr__(
@@ -8334,13 +8525,16 @@ impl PyEphemeralContainerCommon {
         }
         {
             let value = working_dir;
-            inner.workingDir = value;
+            inner.working_dir = value;
         }
         if let ::core::option::Option::Some(value) = ports {
             inner.ports = value.into_iter().map(::core::convert::Into::into).collect();
         }
         if let ::core::option::Option::Some(value) = env_from {
-            inner.envFrom = value.into_iter().map(::core::convert::Into::into).collect();
+            inner.env_from = value
+                .into_iter()
+                .map(::core::convert::Into::into)
+                .collect();
         }
         if let ::core::option::Option::Some(value) = env {
             inner.env = value.into_iter().map(::core::convert::Into::into).collect();
@@ -8352,48 +8546,48 @@ impl PyEphemeralContainerCommon {
                 .unwrap_or_default();
         }
         if let ::core::option::Option::Some(value) = resize_policy {
-            inner.resizePolicy = value
+            inner.resize_policy = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = restart_policy;
-            inner.restartPolicy = value;
+            inner.restart_policy = value;
         }
         if let ::core::option::Option::Some(value) = restart_policy_rules {
-            inner.restartPolicyRules = value
+            inner.restart_policy_rules = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = volume_mounts {
-            inner.volumeMounts = value
+            inner.volume_mounts = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = volume_devices {
-            inner.volumeDevices = value
+            inner.volume_devices = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = liveness_probe;
-            inner.livenessProbe = value
+            inner.liveness_probe = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = readiness_probe;
-            inner.readinessProbe = value
+            inner.readiness_probe = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = startup_probe;
-            inner.startupProbe = value
+            inner.startup_probe = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -8405,19 +8599,19 @@ impl PyEphemeralContainerCommon {
         }
         {
             let value = termination_message_path;
-            inner.terminationMessagePath = value;
+            inner.termination_message_path = value;
         }
         {
             let value = termination_message_policy;
-            inner.terminationMessagePolicy = value;
+            inner.termination_message_policy = value;
         }
         {
             let value = image_pull_policy;
-            inner.imagePullPolicy = value;
+            inner.image_pull_policy = value;
         }
         {
             let value = security_context;
-            inner.securityContext = value
+            inner.security_context = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -8427,7 +8621,7 @@ impl PyEphemeralContainerCommon {
         }
         {
             let value = stdin_once;
-            inner.stdinOnce = value;
+            inner.stdin_once = value;
         }
         {
             let value = tty;
@@ -8487,7 +8681,7 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn working_dir(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.workingDir.clone()
+        self.0.working_dir.clone()
     }
 
     /// Ports are not allowed for ephemeral containers.
@@ -8512,7 +8706,7 @@ impl PyEphemeralContainerCommon {
     /// +listType=atomic
     #[getter]
     fn env_from(&self) -> ::std::vec::Vec<PyEnvFromSource> {
-        self.0.envFrom.iter().cloned().map(PyEnvFromSource::from).collect()
+        self.0.env_from.iter().cloned().map(PyEnvFromSource::from).collect()
     }
 
     /// List of environment variables to set in the container.
@@ -8541,7 +8735,7 @@ impl PyEphemeralContainerCommon {
     /// +listType=atomic
     #[getter]
     fn resize_policy(&self) -> ::std::vec::Vec<PyContainerResizePolicy> {
-        self.0.resizePolicy.iter().cloned().map(PyContainerResizePolicy::from).collect()
+        self.0.resize_policy.iter().cloned().map(PyContainerResizePolicy::from).collect()
     }
 
     /// Restart policy for the container to manage the restart behavior of each
@@ -8550,7 +8744,7 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn restart_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.restartPolicy.clone()
+        self.0.restart_policy.clone()
     }
 
     /// Represents a list of rules to be checked to determine if the
@@ -8562,7 +8756,7 @@ impl PyEphemeralContainerCommon {
     #[getter]
     fn restart_policy_rules(&self) -> ::std::vec::Vec<PyContainerRestartRule> {
         self.0
-            .restartPolicyRules
+            .restart_policy_rules
             .iter()
             .cloned()
             .map(PyContainerRestartRule::from)
@@ -8578,7 +8772,7 @@ impl PyEphemeralContainerCommon {
     /// +listMapKey=mountPath
     #[getter]
     fn volume_mounts(&self) -> ::std::vec::Vec<PyVolumeMount> {
-        self.0.volumeMounts.iter().cloned().map(PyVolumeMount::from).collect()
+        self.0.volume_mounts.iter().cloned().map(PyVolumeMount::from).collect()
     }
 
     /// volumeDevices is the list of block devices to be used by the container.
@@ -8589,28 +8783,28 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn volume_devices(&self) -> ::std::vec::Vec<PyVolumeDevice> {
-        self.0.volumeDevices.iter().cloned().map(PyVolumeDevice::from).collect()
+        self.0.volume_devices.iter().cloned().map(PyVolumeDevice::from).collect()
     }
 
     /// Probes are not allowed for ephemeral containers.
     /// +optional
     #[getter]
     fn liveness_probe(&self) -> ::core::option::Option<PyProbe> {
-        self.0.livenessProbe.clone().into_option().map(PyProbe::from)
+        self.0.liveness_probe.clone().into_option().map(PyProbe::from)
     }
 
     /// Probes are not allowed for ephemeral containers.
     /// +optional
     #[getter]
     fn readiness_probe(&self) -> ::core::option::Option<PyProbe> {
-        self.0.readinessProbe.clone().into_option().map(PyProbe::from)
+        self.0.readiness_probe.clone().into_option().map(PyProbe::from)
     }
 
     /// Probes are not allowed for ephemeral containers.
     /// +optional
     #[getter]
     fn startup_probe(&self) -> ::core::option::Option<PyProbe> {
-        self.0.startupProbe.clone().into_option().map(PyProbe::from)
+        self.0.startup_probe.clone().into_option().map(PyProbe::from)
     }
 
     /// Lifecycle is not allowed for ephemeral containers.
@@ -8630,7 +8824,7 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn termination_message_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.terminationMessagePath.clone()
+        self.0.termination_message_path.clone()
     }
 
     /// Indicate how the termination message should be populated. File will use the contents of
@@ -8645,7 +8839,7 @@ impl PyEphemeralContainerCommon {
     fn termination_message_policy(
         &self,
     ) -> ::core::option::Option<::std::string::String> {
-        self.0.terminationMessagePolicy.clone()
+        self.0.termination_message_policy.clone()
     }
 
     /// Image pull policy.
@@ -8656,7 +8850,7 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn image_pull_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.imagePullPolicy.clone()
+        self.0.image_pull_policy.clone()
     }
 
     /// Optional: SecurityContext defines the security options the ephemeral container should be run with.
@@ -8664,7 +8858,7 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn security_context(&self) -> ::core::option::Option<PySecurityContext> {
-        self.0.securityContext.clone().into_option().map(PySecurityContext::from)
+        self.0.security_context.clone().into_option().map(PySecurityContext::from)
     }
 
     /// Whether this container should allocate a buffer for stdin in the container runtime. If this
@@ -8686,7 +8880,7 @@ impl PyEphemeralContainerCommon {
     /// +optional
     #[getter]
     fn stdin_once(&self) -> ::core::option::Option<bool> {
-        self.0.stdinOnce
+        self.0.stdin_once
     }
 
     /// Whether this container should allocate a TTY for itself, also requires 'stdin' to be true.
@@ -8770,7 +8964,7 @@ impl PyEphemeralVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::EphemeralVolumeSource as ::core::default::Default>::default();
         {
             let value = volume_claim_template;
-            inner.volumeClaimTemplate = value
+            inner.volume_claim_template = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -8803,7 +8997,7 @@ impl PyEphemeralVolumeSource {
         &self,
     ) -> ::core::option::Option<PyPersistentVolumeClaimTemplate> {
         self.0
-            .volumeClaimTemplate
+            .volume_claim_template
             .clone()
             .into_option()
             .map(PyPersistentVolumeClaimTemplate::from)
@@ -8921,7 +9115,7 @@ impl PyFCVolumeSource {
     ) -> Self {
         let mut inner = <super::k8s::io::api::core::v1::FCVolumeSource as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = target_wwns {
-            inner.targetWWNs = value;
+            inner.target_ww_ns = value;
         }
         {
             let value = lun;
@@ -8929,11 +9123,11 @@ impl PyFCVolumeSource {
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         if let ::core::option::Option::Some(value) = wwids {
             inner.wwids = value;
@@ -8946,7 +9140,7 @@ impl PyFCVolumeSource {
     /// +listType=atomic
     #[getter]
     fn target_wwns(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.targetWWNs.clone()
+        self.0.target_ww_ns.clone()
     }
 
     /// lun is Optional: FC target lun number
@@ -8963,7 +9157,7 @@ impl PyFCVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly is Optional: Defaults to false (read/write). ReadOnly here will force
@@ -8971,7 +9165,7 @@ impl PyFCVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// wwids Optional: FC volume world wide identifiers (wwids)
@@ -9040,7 +9234,7 @@ impl PyFileKeySelector {
         let mut inner = <super::k8s::io::api::core::v1::FileKeySelector as ::core::default::Default>::default();
         {
             let value = volume_name;
-            inner.volumeName = value;
+            inner.volume_name = value;
         }
         {
             let value = path;
@@ -9061,7 +9255,7 @@ impl PyFileKeySelector {
     /// +required
     #[getter]
     fn volume_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeName.clone()
+        self.0.volume_name.clone()
     }
 
     /// The path within the volume from which to select the file.
@@ -9165,20 +9359,20 @@ impl PyFlexVolumeSource {
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         if let ::core::option::Option::Some(value) = options {
-            inner.options = value;
+            inner.options = value.into_iter().collect();
         }
         Self(inner)
     }
@@ -9195,7 +9389,7 @@ impl PyFlexVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// secretRef is Optional: secretRef is reference to the secret object containing
@@ -9206,7 +9400,7 @@ impl PyFlexVolumeSource {
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     /// readOnly is Optional: defaults to false (read/write). ReadOnly here will force
@@ -9214,7 +9408,7 @@ impl PyFlexVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// options is Optional: this field holds extra command options if any.
@@ -9223,7 +9417,14 @@ impl PyFlexVolumeSource {
     fn options(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.options.clone()
+        self.0
+            .options
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -9280,11 +9481,11 @@ impl PyFlockerVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::FlockerVolumeSource as ::core::default::Default>::default();
         {
             let value = dataset_name;
-            inner.datasetName = value;
+            inner.dataset_name = value;
         }
         {
             let value = dataset_uuid;
-            inner.datasetUUID = value;
+            inner.dataset_uuid = value;
         }
         Self(inner)
     }
@@ -9294,14 +9495,14 @@ impl PyFlockerVolumeSource {
     /// +optional
     #[getter]
     fn dataset_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.datasetName.clone()
+        self.0.dataset_name.clone()
     }
 
     /// datasetUUID is the UUID of the dataset. This is unique identifier of a Flocker dataset
     /// +optional
     #[getter]
     fn dataset_uuid(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.datasetUUID.clone()
+        self.0.dataset_uuid.clone()
     }
 
     fn __repr__(
@@ -9364,11 +9565,11 @@ impl PyGCEPersistentDiskVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::GCEPersistentDiskVolumeSource as ::core::default::Default>::default();
         {
             let value = pd_name;
-            inner.pdName = value;
+            inner.pd_name = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = partition;
@@ -9376,7 +9577,7 @@ impl PyGCEPersistentDiskVolumeSource {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -9385,7 +9586,7 @@ impl PyGCEPersistentDiskVolumeSource {
     /// More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
     #[getter]
     fn pd_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.pdName.clone()
+        self.0.pd_name.clone()
     }
 
     /// fsType is filesystem type of the volume that you want to mount.
@@ -9396,7 +9597,7 @@ impl PyGCEPersistentDiskVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// partition is the partition in the volume that you want to mount.
@@ -9416,7 +9617,7 @@ impl PyGCEPersistentDiskVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -9640,7 +9841,7 @@ impl PyGlusterfsVolumeSource {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -9664,7 +9865,7 @@ impl PyGlusterfsVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -9742,7 +9943,7 @@ impl PyHTTPGetAction {
             inner.scheme = value;
         }
         if let ::core::option::Option::Some(value) = http_headers {
-            inner.httpHeaders = value
+            inner.http_headers = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -9786,7 +9987,7 @@ impl PyHTTPGetAction {
     /// +listType=atomic
     #[getter]
     fn http_headers(&self) -> ::std::vec::Vec<PyHTTPHeader> {
-        self.0.httpHeaders.iter().cloned().map(PyHTTPHeader::from).collect()
+        self.0.http_headers.iter().cloned().map(PyHTTPHeader::from).collect()
     }
 
     fn __repr__(
@@ -10065,7 +10266,7 @@ impl PyISCSIVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::ISCSIVolumeSource as ::core::default::Default>::default();
         {
             let value = target_portal;
-            inner.targetPortal = value;
+            inner.target_portal = value;
         }
         {
             let value = iqn;
@@ -10077,36 +10278,36 @@ impl PyISCSIVolumeSource {
         }
         {
             let value = iscsi_interface;
-            inner.iscsiInterface = value;
+            inner.iscsi_interface = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         if let ::core::option::Option::Some(value) = portals {
             inner.portals = value;
         }
         {
             let value = chap_auth_discovery;
-            inner.chapAuthDiscovery = value;
+            inner.chap_auth_discovery = value;
         }
         {
             let value = chap_auth_session;
-            inner.chapAuthSession = value;
+            inner.chap_auth_session = value;
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = initiator_name;
-            inner.initiatorName = value;
+            inner.initiator_name = value;
         }
         Self(inner)
     }
@@ -10115,7 +10316,7 @@ impl PyISCSIVolumeSource {
     /// is other than default (typically TCP ports 860 and 3260).
     #[getter]
     fn target_portal(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.targetPortal.clone()
+        self.0.target_portal.clone()
     }
 
     /// iqn is the target iSCSI Qualified Name.
@@ -10136,7 +10337,7 @@ impl PyISCSIVolumeSource {
     /// +default="default"
     #[getter]
     fn iscsi_interface(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.iscsiInterface.clone()
+        self.0.iscsi_interface.clone()
     }
 
     /// fsType is the filesystem type of the volume that you want to mount.
@@ -10147,7 +10348,7 @@ impl PyISCSIVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly here will force the ReadOnly setting in VolumeMounts.
@@ -10155,7 +10356,7 @@ impl PyISCSIVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// portals is the iSCSI Target Portal List. The portal is either an IP or ip_addr:port if the port
@@ -10171,21 +10372,21 @@ impl PyISCSIVolumeSource {
     /// +optional
     #[getter]
     fn chap_auth_discovery(&self) -> ::core::option::Option<bool> {
-        self.0.chapAuthDiscovery
+        self.0.chap_auth_discovery
     }
 
     /// chapAuthSession defines whether support iSCSI Session CHAP authentication
     /// +optional
     #[getter]
     fn chap_auth_session(&self) -> ::core::option::Option<bool> {
-        self.0.chapAuthSession
+        self.0.chap_auth_session
     }
 
     /// secretRef is the CHAP Secret for iSCSI target and initiator authentication
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     /// initiatorName is the custom iSCSI Initiator Name.
@@ -10194,7 +10395,7 @@ impl PyISCSIVolumeSource {
     /// +optional
     #[getter]
     fn initiator_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.initiatorName.clone()
+        self.0.initiator_name.clone()
     }
 
     fn __repr__(
@@ -10259,7 +10460,7 @@ impl PyImageVolumeSource {
         }
         {
             let value = pull_policy;
-            inner.pullPolicy = value;
+            inner.pull_policy = value;
         }
         Self(inner)
     }
@@ -10284,7 +10485,7 @@ impl PyImageVolumeSource {
     /// +optional
     #[getter]
     fn pull_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.pullPolicy.clone()
+        self.0.pull_policy.clone()
     }
 
     fn __repr__(
@@ -10415,19 +10616,19 @@ impl PyLifecycle {
         let mut inner = <super::k8s::io::api::core::v1::Lifecycle as ::core::default::Default>::default();
         {
             let value = post_start;
-            inner.postStart = value
+            inner.post_start = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = pre_stop;
-            inner.preStop = value
+            inner.pre_stop = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = stop_signal;
-            inner.stopSignal = value;
+            inner.stop_signal = value;
         }
         Self(inner)
     }
@@ -10439,7 +10640,7 @@ impl PyLifecycle {
     /// +optional
     #[getter]
     fn post_start(&self) -> ::core::option::Option<PyLifecycleHandler> {
-        self.0.postStart.clone().into_option().map(PyLifecycleHandler::from)
+        self.0.post_start.clone().into_option().map(PyLifecycleHandler::from)
     }
 
     /// PreStop is called immediately before a container is terminated due to an
@@ -10454,7 +10655,7 @@ impl PyLifecycle {
     /// +optional
     #[getter]
     fn pre_stop(&self) -> ::core::option::Option<PyLifecycleHandler> {
-        self.0.preStop.clone().into_option().map(PyLifecycleHandler::from)
+        self.0.pre_stop.clone().into_option().map(PyLifecycleHandler::from)
     }
 
     /// StopSignal defines which signal will be sent to a container when it is being stopped.
@@ -10463,7 +10664,7 @@ impl PyLifecycle {
     /// +optional
     #[getter]
     fn stop_signal(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.stopSignal.clone()
+        self.0.stop_signal.clone()
     }
 
     fn __repr__(
@@ -10521,13 +10722,13 @@ impl PyLifecycleHandler {
         }
         {
             let value = http_get;
-            inner.httpGet = value
+            inner.http_get = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = tcp_socket;
-            inner.tcpSocket = value
+            inner.tcp_socket = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -10551,7 +10752,7 @@ impl PyLifecycleHandler {
     /// +optional
     #[getter]
     fn http_get(&self) -> ::core::option::Option<PyHTTPGetAction> {
-        self.0.httpGet.clone().into_option().map(PyHTTPGetAction::from)
+        self.0.http_get.clone().into_option().map(PyHTTPGetAction::from)
     }
 
     /// Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept
@@ -10560,7 +10761,7 @@ impl PyLifecycleHandler {
     /// +optional
     #[getter]
     fn tcp_socket(&self) -> ::core::option::Option<PyTCPSocketAction> {
-        self.0.tcpSocket.clone().into_option().map(PyTCPSocketAction::from)
+        self.0.tcp_socket.clone().into_option().map(PyTCPSocketAction::from)
     }
 
     /// Sleep represents a duration that the container should sleep.
@@ -10638,7 +10839,7 @@ impl PyLoadBalancerIngress {
     /// +optional
     #[getter]
     fn ip_mode(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.ipMode.clone()
+        self.0.ip_mode.clone()
     }
 
     /// Ports is a list of records of service ports
@@ -10823,7 +11024,7 @@ impl PyNFSVolumeSource {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -10848,7 +11049,7 @@ impl PyNFSVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -10907,12 +11108,12 @@ impl PyNodeAffinity {
         let mut inner = <super::k8s::io::api::core::v1::NodeAffinity as ::core::default::Default>::default();
         {
             let value = required_during_scheduling_ignored_during_execution;
-            inner.requiredDuringSchedulingIgnoredDuringExecution = value
+            inner.required_during_scheduling_ignored_during_execution = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         if let ::core::option::Option::Some(value) = preferred_during_scheduling_ignored_during_execution {
-            inner.preferredDuringSchedulingIgnoredDuringExecution = value
+            inner.preferred_during_scheduling_ignored_during_execution = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -10931,7 +11132,7 @@ impl PyNodeAffinity {
         &self,
     ) -> ::core::option::Option<PyNodeSelector> {
         self.0
-            .requiredDuringSchedulingIgnoredDuringExecution
+            .required_during_scheduling_ignored_during_execution
             .clone()
             .into_option()
             .map(PyNodeSelector::from)
@@ -10953,7 +11154,7 @@ impl PyNodeAffinity {
         &self,
     ) -> ::std::vec::Vec<PyPreferredSchedulingTerm> {
         self.0
-            .preferredDuringSchedulingIgnoredDuringExecution
+            .preferred_during_scheduling_ignored_during_execution
             .iter()
             .cloned()
             .map(PyPreferredSchedulingTerm::from)
@@ -11010,7 +11211,7 @@ impl PyNodeSelector {
     ) -> Self {
         let mut inner = <super::k8s::io::api::core::v1::NodeSelector as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = node_selector_terms {
-            inner.nodeSelectorTerms = value
+            inner.node_selector_terms = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -11022,7 +11223,12 @@ impl PyNodeSelector {
     /// +listType=atomic
     #[getter]
     fn node_selector_terms(&self) -> ::std::vec::Vec<PyNodeSelectorTerm> {
-        self.0.nodeSelectorTerms.iter().cloned().map(PyNodeSelectorTerm::from).collect()
+        self.0
+            .node_selector_terms
+            .iter()
+            .cloned()
+            .map(PyNodeSelectorTerm::from)
+            .collect()
     }
 
     fn __repr__(
@@ -11159,13 +11365,13 @@ impl PyNodeSelectorTerm {
     ) -> Self {
         let mut inner = <super::k8s::io::api::core::v1::NodeSelectorTerm as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = match_expressions {
-            inner.matchExpressions = value
+            inner.match_expressions = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = match_fields {
-            inner.matchFields = value
+            inner.match_fields = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -11179,7 +11385,7 @@ impl PyNodeSelectorTerm {
     #[getter]
     fn match_expressions(&self) -> ::std::vec::Vec<PyNodeSelectorRequirement> {
         self.0
-            .matchExpressions
+            .match_expressions
             .iter()
             .cloned()
             .map(PyNodeSelectorRequirement::from)
@@ -11191,7 +11397,12 @@ impl PyNodeSelectorTerm {
     /// +listType=atomic
     #[getter]
     fn match_fields(&self) -> ::std::vec::Vec<PyNodeSelectorRequirement> {
-        self.0.matchFields.iter().cloned().map(PyNodeSelectorRequirement::from).collect()
+        self.0
+            .match_fields
+            .iter()
+            .cloned()
+            .map(PyNodeSelectorRequirement::from)
+            .collect()
     }
 
     fn __repr__(
@@ -11241,11 +11452,11 @@ impl PyObjectFieldSelector {
         let mut inner = <super::k8s::io::api::core::v1::ObjectFieldSelector as ::core::default::Default>::default();
         {
             let value = api_version;
-            inner.apiVersion = value;
+            inner.api_version = value;
         }
         {
             let value = field_path;
-            inner.fieldPath = value;
+            inner.field_path = value;
         }
         Self(inner)
     }
@@ -11254,13 +11465,13 @@ impl PyObjectFieldSelector {
     /// +optional
     #[getter]
     fn api_version(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.apiVersion.clone()
+        self.0.api_version.clone()
     }
 
     /// Path of the field to select in the specified API version.
     #[getter]
     fn field_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fieldPath.clone()
+        self.0.field_path.clone()
     }
 
     fn __repr__(
@@ -11328,7 +11539,7 @@ impl PyPersistentVolumeClaimSpec {
     ) -> Self {
         let mut inner = <super::k8s::io::api::core::v1::PersistentVolumeClaimSpec as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = access_modes {
-            inner.accessModes = value;
+            inner.access_modes = value;
         }
         {
             let value = selector;
@@ -11344,31 +11555,31 @@ impl PyPersistentVolumeClaimSpec {
         }
         {
             let value = volume_name;
-            inner.volumeName = value;
+            inner.volume_name = value;
         }
         {
             let value = storage_class_name;
-            inner.storageClassName = value;
+            inner.storage_class_name = value;
         }
         {
             let value = volume_mode;
-            inner.volumeMode = value;
+            inner.volume_mode = value;
         }
         {
             let value = data_source;
-            inner.dataSource = value
+            inner.data_source = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = data_source_ref;
-            inner.dataSourceRef = value
+            inner.data_source_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = volume_attributes_class_name;
-            inner.volumeAttributesClassName = value;
+            inner.volume_attributes_class_name = value;
         }
         Self(inner)
     }
@@ -11379,7 +11590,7 @@ impl PyPersistentVolumeClaimSpec {
     /// +listType=atomic
     #[getter]
     fn access_modes(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.accessModes.clone()
+        self.0.access_modes.clone()
     }
 
     /// selector is a label query over volumes to consider for binding.
@@ -11404,7 +11615,7 @@ impl PyPersistentVolumeClaimSpec {
     /// +optional
     #[getter]
     fn volume_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeName.clone()
+        self.0.volume_name.clone()
     }
 
     /// storageClassName is the name of the StorageClass required by the claim.
@@ -11412,7 +11623,7 @@ impl PyPersistentVolumeClaimSpec {
     /// +optional
     #[getter]
     fn storage_class_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.storageClassName.clone()
+        self.0.storage_class_name.clone()
     }
 
     /// volumeMode defines what type of volume is required by the claim.
@@ -11420,7 +11631,7 @@ impl PyPersistentVolumeClaimSpec {
     /// +optional
     #[getter]
     fn volume_mode(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeMode.clone()
+        self.0.volume_mode.clone()
     }
 
     /// dataSource field can be used to specify either:
@@ -11434,7 +11645,7 @@ impl PyPersistentVolumeClaimSpec {
     /// +optional
     #[getter]
     fn data_source(&self) -> ::core::option::Option<PyTypedLocalObjectReference> {
-        self.0.dataSource.clone().into_option().map(PyTypedLocalObjectReference::from)
+        self.0.data_source.clone().into_option().map(PyTypedLocalObjectReference::from)
     }
 
     /// dataSourceRef specifies the object from which to populate the volume with data, if a non-empty
@@ -11463,7 +11674,7 @@ impl PyPersistentVolumeClaimSpec {
     /// +optional
     #[getter]
     fn data_source_ref(&self) -> ::core::option::Option<PyTypedObjectReference> {
-        self.0.dataSourceRef.clone().into_option().map(PyTypedObjectReference::from)
+        self.0.data_source_ref.clone().into_option().map(PyTypedObjectReference::from)
     }
 
     /// volumeAttributesClassName may be used to set the VolumeAttributesClass used by this claim.
@@ -11482,7 +11693,7 @@ impl PyPersistentVolumeClaimSpec {
     fn volume_attributes_class_name(
         &self,
     ) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeAttributesClassName.clone()
+        self.0.volume_attributes_class_name.clone()
     }
 
     fn __repr__(
@@ -11626,11 +11837,11 @@ impl PyPersistentVolumeClaimVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::PersistentVolumeClaimVolumeSource as ::core::default::Default>::default();
         {
             let value = claim_name;
-            inner.claimName = value;
+            inner.claim_name = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -11639,7 +11850,7 @@ impl PyPersistentVolumeClaimVolumeSource {
     /// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
     #[getter]
     fn claim_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.claimName.clone()
+        self.0.claim_name.clone()
     }
 
     /// readOnly Will force the ReadOnly setting in VolumeMounts.
@@ -11647,7 +11858,7 @@ impl PyPersistentVolumeClaimVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -11698,11 +11909,11 @@ impl PyPhotonPersistentDiskVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::PhotonPersistentDiskVolumeSource as ::core::default::Default>::default();
         {
             let value = pd_id;
-            inner.pdID = value;
+            inner.pd_id = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         Self(inner)
     }
@@ -11710,7 +11921,7 @@ impl PyPhotonPersistentDiskVolumeSource {
     /// pdID is the ID that identifies Photon Controller persistent disk
     #[getter]
     fn pd_id(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.pdID.clone()
+        self.0.pd_id.clone()
     }
 
     /// fsType is the filesystem type to mount.
@@ -11718,7 +11929,7 @@ impl PyPhotonPersistentDiskVolumeSource {
     /// Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     fn __repr__(
@@ -11776,13 +11987,13 @@ impl PyPodAffinity {
     ) -> Self {
         let mut inner = <super::k8s::io::api::core::v1::PodAffinity as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = required_during_scheduling_ignored_during_execution {
-            inner.requiredDuringSchedulingIgnoredDuringExecution = value
+            inner.required_during_scheduling_ignored_during_execution = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = preferred_during_scheduling_ignored_during_execution {
-            inner.preferredDuringSchedulingIgnoredDuringExecution = value
+            inner.preferred_during_scheduling_ignored_during_execution = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -11804,7 +12015,7 @@ impl PyPodAffinity {
         &self,
     ) -> ::std::vec::Vec<PyPodAffinityTerm> {
         self.0
-            .requiredDuringSchedulingIgnoredDuringExecution
+            .required_during_scheduling_ignored_during_execution
             .iter()
             .cloned()
             .map(PyPodAffinityTerm::from)
@@ -11827,7 +12038,7 @@ impl PyPodAffinity {
         &self,
     ) -> ::std::vec::Vec<PyWeightedPodAffinityTerm> {
         self.0
-            .preferredDuringSchedulingIgnoredDuringExecution
+            .preferred_during_scheduling_ignored_during_execution
             .iter()
             .cloned()
             .map(PyWeightedPodAffinityTerm::from)
@@ -11904,7 +12115,7 @@ impl PyPodAffinityTerm {
         let mut inner = <super::k8s::io::api::core::v1::PodAffinityTerm as ::core::default::Default>::default();
         {
             let value = label_selector;
-            inner.labelSelector = value
+            inner.label_selector = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -11913,19 +12124,19 @@ impl PyPodAffinityTerm {
         }
         {
             let value = topology_key;
-            inner.topologyKey = value;
+            inner.topology_key = value;
         }
         {
             let value = namespace_selector;
-            inner.namespaceSelector = value
+            inner.namespace_selector = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         if let ::core::option::Option::Some(value) = match_label_keys {
-            inner.matchLabelKeys = value;
+            inner.match_label_keys = value;
         }
         if let ::core::option::Option::Some(value) = mismatch_label_keys {
-            inner.mismatchLabelKeys = value;
+            inner.mismatch_label_keys = value;
         }
         Self(inner)
     }
@@ -11935,7 +12146,7 @@ impl PyPodAffinityTerm {
     /// +optional
     #[getter]
     fn label_selector(&self) -> ::core::option::Option<PyLabelSelector> {
-        self.0.labelSelector.clone().into_option().map(PyLabelSelector::from)
+        self.0.label_selector.clone().into_option().map(PyLabelSelector::from)
     }
 
     /// namespaces specifies a static list of namespace names that the term applies to.
@@ -11956,7 +12167,7 @@ impl PyPodAffinityTerm {
     /// Empty topologyKey is not allowed.
     #[getter]
     fn topology_key(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.topologyKey.clone()
+        self.0.topology_key.clone()
     }
 
     /// A label query over the set of namespaces that the term applies to.
@@ -11967,7 +12178,7 @@ impl PyPodAffinityTerm {
     /// +optional
     #[getter]
     fn namespace_selector(&self) -> ::core::option::Option<PyLabelSelector> {
-        self.0.namespaceSelector.clone().into_option().map(PyLabelSelector::from)
+        self.0.namespace_selector.clone().into_option().map(PyLabelSelector::from)
     }
 
     /// MatchLabelKeys is a set of pod label keys to select which pods will
@@ -11983,7 +12194,7 @@ impl PyPodAffinityTerm {
     /// +optional
     #[getter]
     fn match_label_keys(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.matchLabelKeys.clone()
+        self.0.match_label_keys.clone()
     }
 
     /// MismatchLabelKeys is a set of pod label keys to select which pods will
@@ -11999,7 +12210,7 @@ impl PyPodAffinityTerm {
     /// +optional
     #[getter]
     fn mismatch_label_keys(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.mismatchLabelKeys.clone()
+        self.0.mismatch_label_keys.clone()
     }
 
     fn __repr__(
@@ -12064,13 +12275,13 @@ impl PyPodAntiAffinity {
     ) -> Self {
         let mut inner = <super::k8s::io::api::core::v1::PodAntiAffinity as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = required_during_scheduling_ignored_during_execution {
-            inner.requiredDuringSchedulingIgnoredDuringExecution = value
+            inner.required_during_scheduling_ignored_during_execution = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = preferred_during_scheduling_ignored_during_execution {
-            inner.preferredDuringSchedulingIgnoredDuringExecution = value
+            inner.preferred_during_scheduling_ignored_during_execution = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -12092,7 +12303,7 @@ impl PyPodAntiAffinity {
         &self,
     ) -> ::std::vec::Vec<PyPodAffinityTerm> {
         self.0
-            .requiredDuringSchedulingIgnoredDuringExecution
+            .required_during_scheduling_ignored_during_execution
             .iter()
             .cloned()
             .map(PyPodAffinityTerm::from)
@@ -12115,7 +12326,7 @@ impl PyPodAntiAffinity {
         &self,
     ) -> ::std::vec::Vec<PyWeightedPodAffinityTerm> {
         self.0
-            .preferredDuringSchedulingIgnoredDuringExecution
+            .preferred_during_scheduling_ignored_during_execution
             .iter()
             .cloned()
             .map(PyWeightedPodAffinityTerm::from)
@@ -12192,30 +12403,30 @@ impl PyPodCertificateProjection {
         let mut inner = <super::k8s::io::api::core::v1::PodCertificateProjection as ::core::default::Default>::default();
         {
             let value = signer_name;
-            inner.signerName = value;
+            inner.signer_name = value;
         }
         {
             let value = key_type;
-            inner.keyType = value;
+            inner.key_type = value;
         }
         {
             let value = max_expiration_seconds;
-            inner.maxExpirationSeconds = value;
+            inner.max_expiration_seconds = value;
         }
         {
             let value = credential_bundle_path;
-            inner.credentialBundlePath = value;
+            inner.credential_bundle_path = value;
         }
         {
             let value = key_path;
-            inner.keyPath = value;
+            inner.key_path = value;
         }
         {
             let value = certificate_chain_path;
-            inner.certificateChainPath = value;
+            inner.certificate_chain_path = value;
         }
         if let ::core::option::Option::Some(value) = user_annotations {
-            inner.userAnnotations = value;
+            inner.user_annotations = value.into_iter().collect();
         }
         Self(inner)
     }
@@ -12225,7 +12436,7 @@ impl PyPodCertificateProjection {
     /// +required
     #[getter]
     fn signer_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.signerName.clone()
+        self.0.signer_name.clone()
     }
 
     /// The type of keypair Kubelet will generate for the pod.
@@ -12236,7 +12447,7 @@ impl PyPodCertificateProjection {
     /// +required
     #[getter]
     fn key_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.keyType.clone()
+        self.0.key_type.clone()
     }
 
     /// maxExpirationSeconds is the maximum lifetime permitted for the
@@ -12258,7 +12469,7 @@ impl PyPodCertificateProjection {
     /// +optional
     #[getter]
     fn max_expiration_seconds(&self) -> ::core::option::Option<i32> {
-        self.0.maxExpirationSeconds
+        self.0.max_expiration_seconds
     }
 
     /// Write the credential bundle at this path in the projected volume.
@@ -12278,7 +12489,7 @@ impl PyPodCertificateProjection {
     /// +optional
     #[getter]
     fn credential_bundle_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.credentialBundlePath.clone()
+        self.0.credential_bundle_path.clone()
     }
 
     /// Write the key at this path in the projected volume.
@@ -12291,7 +12502,7 @@ impl PyPodCertificateProjection {
     /// +optional
     #[getter]
     fn key_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.keyPath.clone()
+        self.0.key_path.clone()
     }
 
     /// Write the certificate chain at this path in the projected volume.
@@ -12304,7 +12515,7 @@ impl PyPodCertificateProjection {
     /// +optional
     #[getter]
     fn certificate_chain_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.certificateChainPath.clone()
+        self.0.certificate_chain_path.clone()
     }
 
     /// userAnnotations allow pod authors to pass additional information to
@@ -12324,7 +12535,14 @@ impl PyPodCertificateProjection {
     fn user_annotations(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.userAnnotations.clone()
+        self.0
+            .user_annotations
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     fn __repr__(
@@ -12584,7 +12802,7 @@ impl PyPodReadinessGate {
         let mut inner = <super::k8s::io::api::core::v1::PodReadinessGate as ::core::default::Default>::default();
         {
             let value = condition_type;
-            inner.conditionType = value;
+            inner.condition_type = value;
         }
         Self(inner)
     }
@@ -12592,7 +12810,7 @@ impl PyPodReadinessGate {
     /// ConditionType refers to a condition in the pod's condition list with matching type.
     #[getter]
     fn condition_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.conditionType.clone()
+        self.0.condition_type.clone()
     }
 
     fn __repr__(
@@ -12663,11 +12881,11 @@ impl PyPodResourceClaim {
         }
         {
             let value = resource_claim_name;
-            inner.resourceClaimName = value;
+            inner.resource_claim_name = value;
         }
         {
             let value = resource_claim_template_name;
-            inner.resourceClaimTemplateName = value;
+            inner.resource_claim_template_name = value;
         }
         Self(inner)
     }
@@ -12686,7 +12904,7 @@ impl PyPodResourceClaim {
     /// be set.
     #[getter]
     fn resource_claim_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.resourceClaimName.clone()
+        self.0.resource_claim_name.clone()
     }
 
     /// ResourceClaimTemplateName is the name of a ResourceClaimTemplate
@@ -12718,7 +12936,7 @@ impl PyPodResourceClaim {
     fn resource_claim_template_name(
         &self,
     ) -> ::core::option::Option<::std::string::String> {
-        self.0.resourceClaimTemplateName.clone()
+        self.0.resource_claim_template_name.clone()
     }
 
     fn __repr__(
@@ -12823,7 +13041,7 @@ impl PyPodSchedulingGroup {
         let mut inner = <super::k8s::io::api::core::v1::PodSchedulingGroup as ::core::default::Default>::default();
         {
             let value = pod_group_name;
-            inner.podGroupName = value;
+            inner.pod_group_name = value;
         }
         Self(inner)
     }
@@ -12836,7 +13054,7 @@ impl PyPodSchedulingGroup {
     /// +oneOf=GroupSelection
     #[getter]
     fn pod_group_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.podGroupName.clone()
+        self.0.pod_group_name.clone()
     }
 
     fn __repr__(
@@ -12912,61 +13130,61 @@ impl PyPodSecurityContext {
         let mut inner = <super::k8s::io::api::core::v1::PodSecurityContext as ::core::default::Default>::default();
         {
             let value = se_linux_options;
-            inner.seLinuxOptions = value
+            inner.se_linux_options = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = windows_options;
-            inner.windowsOptions = value
+            inner.windows_options = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = run_as_user;
-            inner.runAsUser = value;
+            inner.run_as_user = value;
         }
         {
             let value = run_as_group;
-            inner.runAsGroup = value;
+            inner.run_as_group = value;
         }
         {
             let value = run_as_non_root;
-            inner.runAsNonRoot = value;
+            inner.run_as_non_root = value;
         }
         if let ::core::option::Option::Some(value) = supplemental_groups {
-            inner.supplementalGroups = value;
+            inner.supplemental_groups = value;
         }
         {
             let value = supplemental_groups_policy;
-            inner.supplementalGroupsPolicy = value;
+            inner.supplemental_groups_policy = value;
         }
         {
             let value = fs_group;
-            inner.fsGroup = value;
+            inner.fs_group = value;
         }
         if let ::core::option::Option::Some(value) = sysctls {
             inner.sysctls = value.into_iter().map(::core::convert::Into::into).collect();
         }
         {
             let value = fs_group_change_policy;
-            inner.fsGroupChangePolicy = value;
+            inner.fs_group_change_policy = value;
         }
         {
             let value = seccomp_profile;
-            inner.seccompProfile = value
+            inner.seccomp_profile = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = app_armor_profile;
-            inner.appArmorProfile = value
+            inner.app_armor_profile = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = se_linux_change_policy;
-            inner.seLinuxChangePolicy = value;
+            inner.se_linux_change_policy = value;
         }
         Self(inner)
     }
@@ -12980,7 +13198,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn se_linux_options(&self) -> ::core::option::Option<PySELinuxOptions> {
-        self.0.seLinuxOptions.clone().into_option().map(PySELinuxOptions::from)
+        self.0.se_linux_options.clone().into_option().map(PySELinuxOptions::from)
     }
 
     /// The Windows specific settings applied to all containers.
@@ -12993,7 +13211,7 @@ impl PyPodSecurityContext {
         &self,
     ) -> ::core::option::Option<PyWindowsSecurityContextOptions> {
         self.0
-            .windowsOptions
+            .windows_options
             .clone()
             .into_option()
             .map(PyWindowsSecurityContextOptions::from)
@@ -13008,7 +13226,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn run_as_user(&self) -> ::core::option::Option<i64> {
-        self.0.runAsUser
+        self.0.run_as_user
     }
 
     /// The GID to run the entrypoint of the container process.
@@ -13020,7 +13238,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn run_as_group(&self) -> ::core::option::Option<i64> {
-        self.0.runAsGroup
+        self.0.run_as_group
     }
 
     /// Indicates that the container must run as a non-root user.
@@ -13032,7 +13250,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn run_as_non_root(&self) -> ::core::option::Option<bool> {
-        self.0.runAsNonRoot
+        self.0.run_as_non_root
     }
 
     /// A list of groups applied to the first process run in each container, in
@@ -13048,7 +13266,7 @@ impl PyPodSecurityContext {
     /// +listType=atomic
     #[getter]
     fn supplemental_groups(&self) -> ::std::vec::Vec<i64> {
-        self.0.supplementalGroups.clone()
+        self.0.supplemental_groups.clone()
     }
 
     /// Defines how supplemental groups of the first container processes are calculated.
@@ -13063,7 +13281,7 @@ impl PyPodSecurityContext {
     fn supplemental_groups_policy(
         &self,
     ) -> ::core::option::Option<::std::string::String> {
-        self.0.supplementalGroupsPolicy.clone()
+        self.0.supplemental_groups_policy.clone()
     }
 
     /// A special supplemental group that applies to all containers in a pod.
@@ -13079,7 +13297,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn fs_group(&self) -> ::core::option::Option<i64> {
-        self.0.fsGroup
+        self.0.fs_group
     }
 
     /// Sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported
@@ -13102,7 +13320,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn fs_group_change_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsGroupChangePolicy.clone()
+        self.0.fs_group_change_policy.clone()
     }
 
     /// The seccomp options to use by the containers in this pod.
@@ -13110,7 +13328,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn seccomp_profile(&self) -> ::core::option::Option<PySeccompProfile> {
-        self.0.seccompProfile.clone().into_option().map(PySeccompProfile::from)
+        self.0.seccomp_profile.clone().into_option().map(PySeccompProfile::from)
     }
 
     /// appArmorProfile is the AppArmor options to use by the containers in this pod.
@@ -13118,7 +13336,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn app_armor_profile(&self) -> ::core::option::Option<PyAppArmorProfile> {
-        self.0.appArmorProfile.clone().into_option().map(PyAppArmorProfile::from)
+        self.0.app_armor_profile.clone().into_option().map(PyAppArmorProfile::from)
     }
 
     /// seLinuxChangePolicy defines how the container's SELinux label is applied to all volumes used by the Pod.
@@ -13148,7 +13366,7 @@ impl PyPodSecurityContext {
     /// +optional
     #[getter]
     fn se_linux_change_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.seLinuxChangePolicy.clone()
+        self.0.se_linux_change_policy.clone()
     }
 
     fn __repr__(
@@ -13309,7 +13527,7 @@ impl PyPodSpec {
             inner.volumes = value.into_iter().map(::core::convert::Into::into).collect();
         }
         if let ::core::option::Option::Some(value) = init_containers {
-            inner.initContainers = value
+            inner.init_containers = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -13321,70 +13539,70 @@ impl PyPodSpec {
                 .collect();
         }
         if let ::core::option::Option::Some(value) = ephemeral_containers {
-            inner.ephemeralContainers = value
+            inner.ephemeral_containers = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = restart_policy;
-            inner.restartPolicy = value;
+            inner.restart_policy = value;
         }
         {
             let value = termination_grace_period_seconds;
-            inner.terminationGracePeriodSeconds = value;
+            inner.termination_grace_period_seconds = value;
         }
         {
             let value = active_deadline_seconds;
-            inner.activeDeadlineSeconds = value;
+            inner.active_deadline_seconds = value;
         }
         {
             let value = dns_policy;
-            inner.dnsPolicy = value;
+            inner.dns_policy = value;
         }
         if let ::core::option::Option::Some(value) = node_selector {
-            inner.nodeSelector = value;
+            inner.node_selector = value.into_iter().collect();
         }
         {
             let value = service_account_name;
-            inner.serviceAccountName = value;
+            inner.service_account_name = value;
         }
         {
             let value = service_account;
-            inner.serviceAccount = value;
+            inner.service_account = value;
         }
         {
             let value = automount_service_account_token;
-            inner.automountServiceAccountToken = value;
+            inner.automount_service_account_token = value;
         }
         {
             let value = node_name;
-            inner.nodeName = value;
+            inner.node_name = value;
         }
         {
             let value = host_network;
-            inner.hostNetwork = value;
+            inner.host_network = value;
         }
         {
             let value = host_pid;
-            inner.hostPID = value;
+            inner.host_pid = value;
         }
         {
             let value = host_ipc;
-            inner.hostIPC = value;
+            inner.host_ipc = value;
         }
         {
             let value = share_process_namespace;
-            inner.shareProcessNamespace = value;
+            inner.share_process_namespace = value;
         }
         {
             let value = security_context;
-            inner.securityContext = value
+            inner.security_context = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         if let ::core::option::Option::Some(value) = image_pull_secrets {
-            inner.imagePullSecrets = value
+            inner.image_pull_secrets = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -13405,7 +13623,7 @@ impl PyPodSpec {
         }
         {
             let value = scheduler_name;
-            inner.schedulerName = value;
+            inner.scheduler_name = value;
         }
         if let ::core::option::Option::Some(value) = tolerations {
             inner.tolerations = value
@@ -13414,14 +13632,14 @@ impl PyPodSpec {
                 .collect();
         }
         if let ::core::option::Option::Some(value) = host_aliases {
-            inner.hostAliases = value
+            inner.host_aliases = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = priority_class_name;
-            inner.priorityClassName = value;
+            inner.priority_class_name = value;
         }
         {
             let value = priority;
@@ -13429,27 +13647,27 @@ impl PyPodSpec {
         }
         {
             let value = dns_config;
-            inner.dnsConfig = value
+            inner.dns_config = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         if let ::core::option::Option::Some(value) = readiness_gates {
-            inner.readinessGates = value
+            inner.readiness_gates = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = runtime_class_name;
-            inner.runtimeClassName = value;
+            inner.runtime_class_name = value;
         }
         {
             let value = enable_service_links;
-            inner.enableServiceLinks = value;
+            inner.enable_service_links = value;
         }
         {
             let value = preemption_policy;
-            inner.preemptionPolicy = value;
+            inner.preemption_policy = value;
         }
         if let ::core::option::Option::Some(value) = overhead {
             inner.overhead = value
@@ -13458,14 +13676,14 @@ impl PyPodSpec {
                 .collect();
         }
         if let ::core::option::Option::Some(value) = topology_spread_constraints {
-            inner.topologySpreadConstraints = value
+            inner.topology_spread_constraints = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         {
             let value = set_hostname_as_fqdn;
-            inner.setHostnameAsFQDN = value;
+            inner.set_hostname_as_fqdn = value;
         }
         {
             let value = os;
@@ -13475,16 +13693,16 @@ impl PyPodSpec {
         }
         {
             let value = host_users;
-            inner.hostUsers = value;
+            inner.host_users = value;
         }
         if let ::core::option::Option::Some(value) = scheduling_gates {
-            inner.schedulingGates = value
+            inner.scheduling_gates = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
         }
         if let ::core::option::Option::Some(value) = resource_claims {
-            inner.resourceClaims = value
+            inner.resource_claims = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -13497,11 +13715,11 @@ impl PyPodSpec {
         }
         {
             let value = hostname_override;
-            inner.hostnameOverride = value;
+            inner.hostname_override = value;
         }
         {
             let value = scheduling_group;
-            inner.schedulingGroup = value
+            inner.scheduling_group = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -13539,7 +13757,7 @@ impl PyPodSpec {
     /// +listMapKey=name
     #[getter]
     fn init_containers(&self) -> ::std::vec::Vec<PyContainer> {
-        self.0.initContainers.iter().cloned().map(PyContainer::from).collect()
+        self.0.init_containers.iter().cloned().map(PyContainer::from).collect()
     }
 
     /// List of containers belonging to the pod.
@@ -13567,7 +13785,7 @@ impl PyPodSpec {
     #[getter]
     fn ephemeral_containers(&self) -> ::std::vec::Vec<PyEphemeralContainer> {
         self.0
-            .ephemeralContainers
+            .ephemeral_containers
             .iter()
             .cloned()
             .map(PyEphemeralContainer::from)
@@ -13581,7 +13799,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn restart_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.restartPolicy.clone()
+        self.0.restart_policy.clone()
     }
 
     /// Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request.
@@ -13595,7 +13813,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn termination_grace_period_seconds(&self) -> ::core::option::Option<i64> {
-        self.0.terminationGracePeriodSeconds
+        self.0.termination_grace_period_seconds
     }
 
     /// Optional duration in seconds the pod may be active on the node relative to
@@ -13604,7 +13822,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn active_deadline_seconds(&self) -> ::core::option::Option<i64> {
-        self.0.activeDeadlineSeconds
+        self.0.active_deadline_seconds
     }
 
     /// Set DNS policy for the pod.
@@ -13616,7 +13834,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn dns_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.dnsPolicy.clone()
+        self.0.dns_policy.clone()
     }
 
     /// NodeSelector is a selector which must be true for the pod to fit on a node.
@@ -13628,7 +13846,14 @@ impl PyPodSpec {
     fn node_selector(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.nodeSelector.clone()
+        self.0
+            .node_selector
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// ServiceAccountName is the name of the ServiceAccount to use to run this pod.
@@ -13636,7 +13861,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn service_account_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.serviceAccountName.clone()
+        self.0.service_account_name.clone()
     }
 
     /// DeprecatedServiceAccount is a deprecated alias for ServiceAccountName.
@@ -13645,14 +13870,14 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn service_account(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.serviceAccount.clone()
+        self.0.service_account.clone()
     }
 
     /// AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
     /// +optional
     #[getter]
     fn automount_service_account_token(&self) -> ::core::option::Option<bool> {
-        self.0.automountServiceAccountToken
+        self.0.automount_service_account_token
     }
 
     /// NodeName indicates in which node this pod is scheduled.
@@ -13663,7 +13888,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn node_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.nodeName.clone()
+        self.0.node_name.clone()
     }
 
     /// Host networking requested for this pod. Use the host's network namespace.
@@ -13675,7 +13900,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn host_network(&self) -> ::core::option::Option<bool> {
-        self.0.hostNetwork
+        self.0.host_network
     }
 
     /// Use the host's pid namespace.
@@ -13684,7 +13909,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn host_pid(&self) -> ::core::option::Option<bool> {
-        self.0.hostPID
+        self.0.host_pid
     }
 
     /// Use the host's ipc namespace.
@@ -13693,7 +13918,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn host_ipc(&self) -> ::core::option::Option<bool> {
-        self.0.hostIPC
+        self.0.host_ipc
     }
 
     /// Share a single process namespace between all of the containers in a pod.
@@ -13705,7 +13930,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn share_process_namespace(&self) -> ::core::option::Option<bool> {
-        self.0.shareProcessNamespace
+        self.0.share_process_namespace
     }
 
     /// SecurityContext holds pod-level security attributes and common container settings.
@@ -13713,7 +13938,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn security_context(&self) -> ::core::option::Option<PyPodSecurityContext> {
-        self.0.securityContext.clone().into_option().map(PyPodSecurityContext::from)
+        self.0.security_context.clone().into_option().map(PyPodSecurityContext::from)
     }
 
     /// ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec.
@@ -13727,7 +13952,7 @@ impl PyPodSpec {
     #[getter]
     fn image_pull_secrets(&self) -> ::std::vec::Vec<PyLocalObjectReference> {
         self.0
-            .imagePullSecrets
+            .image_pull_secrets
             .iter()
             .cloned()
             .map(PyLocalObjectReference::from)
@@ -13762,7 +13987,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn scheduler_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.schedulerName.clone()
+        self.0.scheduler_name.clone()
     }
 
     /// If specified, the pod's tolerations.
@@ -13782,7 +14007,7 @@ impl PyPodSpec {
     /// +listMapKey=ip
     #[getter]
     fn host_aliases(&self) -> ::std::vec::Vec<PyHostAlias> {
-        self.0.hostAliases.iter().cloned().map(PyHostAlias::from).collect()
+        self.0.host_aliases.iter().cloned().map(PyHostAlias::from).collect()
     }
 
     /// If specified, indicates the pod's priority. "system-node-critical" and
@@ -13794,7 +14019,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn priority_class_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.priorityClassName.clone()
+        self.0.priority_class_name.clone()
     }
 
     /// The priority value. Various system components use this field to find the
@@ -13814,7 +14039,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn dns_config(&self) -> ::core::option::Option<PyPodDNSConfig> {
-        self.0.dnsConfig.clone().into_option().map(PyPodDNSConfig::from)
+        self.0.dns_config.clone().into_option().map(PyPodDNSConfig::from)
     }
 
     /// If specified, all readiness gates will be evaluated for pod readiness.
@@ -13825,7 +14050,7 @@ impl PyPodSpec {
     /// +listType=atomic
     #[getter]
     fn readiness_gates(&self) -> ::std::vec::Vec<PyPodReadinessGate> {
-        self.0.readinessGates.iter().cloned().map(PyPodReadinessGate::from).collect()
+        self.0.readiness_gates.iter().cloned().map(PyPodReadinessGate::from).collect()
     }
 
     /// RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used
@@ -13836,7 +14061,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn runtime_class_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.runtimeClassName.clone()
+        self.0.runtime_class_name.clone()
     }
 
     /// EnableServiceLinks indicates whether information about services should be injected into pod's
@@ -13845,7 +14070,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn enable_service_links(&self) -> ::core::option::Option<bool> {
-        self.0.enableServiceLinks
+        self.0.enable_service_links
     }
 
     /// PreemptionPolicy is the Policy for preempting pods with lower priority.
@@ -13854,7 +14079,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn preemption_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.preemptionPolicy.clone()
+        self.0.preemption_policy.clone()
     }
 
     /// Overhead represents the resource overhead associated with running a pod for a given RuntimeClass.
@@ -13890,7 +14115,7 @@ impl PyPodSpec {
         &self,
     ) -> ::std::vec::Vec<PyTopologySpreadConstraint> {
         self.0
-            .topologySpreadConstraints
+            .topology_spread_constraints
             .iter()
             .cloned()
             .map(PyTopologySpreadConstraint::from)
@@ -13905,7 +14130,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn set_hostname_as_fqdn(&self) -> ::core::option::Option<bool> {
-        self.0.setHostnameAsFQDN
+        self.0.set_hostname_as_fqdn
     }
 
     /// Specifies the OS of the containers in the pod.
@@ -13958,7 +14183,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn host_users(&self) -> ::core::option::Option<bool> {
-        self.0.hostUsers
+        self.0.host_users
     }
 
     /// SchedulingGates is an opaque list of values that if specified will block scheduling the pod.
@@ -13974,7 +14199,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn scheduling_gates(&self) -> ::std::vec::Vec<PyPodSchedulingGate> {
-        self.0.schedulingGates.iter().cloned().map(PyPodSchedulingGate::from).collect()
+        self.0.scheduling_gates.iter().cloned().map(PyPodSchedulingGate::from).collect()
     }
 
     /// ResourceClaims defines which ResourceClaims must be allocated
@@ -13995,7 +14220,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn resource_claims(&self) -> ::std::vec::Vec<PyPodResourceClaim> {
-        self.0.resourceClaims.iter().cloned().map(PyPodResourceClaim::from).collect()
+        self.0.resource_claims.iter().cloned().map(PyPodResourceClaim::from).collect()
     }
 
     /// Resources is the total amount of CPU and Memory resources required by all
@@ -14031,7 +14256,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn hostname_override(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.hostnameOverride.clone()
+        self.0.hostname_override.clone()
     }
 
     /// SchedulingGroup provides a reference to the immediate scheduling runtime
@@ -14051,7 +14276,7 @@ impl PyPodSpec {
     /// +optional
     #[getter]
     fn scheduling_group(&self) -> ::core::option::Option<PyPodSchedulingGroup> {
-        self.0.schedulingGroup.clone().into_option().map(PyPodSchedulingGroup::from)
+        self.0.scheduling_group.clone().into_option().map(PyPodSchedulingGroup::from)
     }
 
     fn __repr__(
@@ -14209,15 +14434,15 @@ impl PyPortworxVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::PortworxVolumeSource as ::core::default::Default>::default();
         {
             let value = volume_id;
-            inner.volumeID = value;
+            inner.volume_id = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -14225,7 +14450,7 @@ impl PyPortworxVolumeSource {
     /// volumeID uniquely identifies a Portworx volume
     #[getter]
     fn volume_id(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeID.clone()
+        self.0.volume_id.clone()
     }
 
     /// fSType represents the filesystem type to mount
@@ -14233,7 +14458,7 @@ impl PyPortworxVolumeSource {
     /// Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly defaults to false (read/write). ReadOnly here will force
@@ -14241,7 +14466,7 @@ impl PyPortworxVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -14382,27 +14607,27 @@ impl PyProbe {
         }
         {
             let value = initial_delay_seconds;
-            inner.initialDelaySeconds = value;
+            inner.initial_delay_seconds = value;
         }
         {
             let value = timeout_seconds;
-            inner.timeoutSeconds = value;
+            inner.timeout_seconds = value;
         }
         {
             let value = period_seconds;
-            inner.periodSeconds = value;
+            inner.period_seconds = value;
         }
         {
             let value = success_threshold;
-            inner.successThreshold = value;
+            inner.success_threshold = value;
         }
         {
             let value = failure_threshold;
-            inner.failureThreshold = value;
+            inner.failure_threshold = value;
         }
         {
             let value = termination_grace_period_seconds;
-            inner.terminationGracePeriodSeconds = value;
+            inner.termination_grace_period_seconds = value;
         }
         Self(inner)
     }
@@ -14418,7 +14643,7 @@ impl PyProbe {
     /// +optional
     #[getter]
     fn initial_delay_seconds(&self) -> ::core::option::Option<i32> {
-        self.0.initialDelaySeconds
+        self.0.initial_delay_seconds
     }
 
     /// Number of seconds after which the probe times out.
@@ -14427,7 +14652,7 @@ impl PyProbe {
     /// +optional
     #[getter]
     fn timeout_seconds(&self) -> ::core::option::Option<i32> {
-        self.0.timeoutSeconds
+        self.0.timeout_seconds
     }
 
     /// How often (in seconds) to perform the probe.
@@ -14435,7 +14660,7 @@ impl PyProbe {
     /// +optional
     #[getter]
     fn period_seconds(&self) -> ::core::option::Option<i32> {
-        self.0.periodSeconds
+        self.0.period_seconds
     }
 
     /// Minimum consecutive successes for the probe to be considered successful after having failed.
@@ -14443,7 +14668,7 @@ impl PyProbe {
     /// +optional
     #[getter]
     fn success_threshold(&self) -> ::core::option::Option<i32> {
-        self.0.successThreshold
+        self.0.success_threshold
     }
 
     /// Minimum consecutive failures for the probe to be considered failed after having succeeded.
@@ -14451,7 +14676,7 @@ impl PyProbe {
     /// +optional
     #[getter]
     fn failure_threshold(&self) -> ::core::option::Option<i32> {
-        self.0.failureThreshold
+        self.0.failure_threshold
     }
 
     /// Optional duration in seconds the pod needs to terminate gracefully upon probe failure.
@@ -14467,7 +14692,7 @@ impl PyProbe {
     /// +optional
     #[getter]
     fn termination_grace_period_seconds(&self) -> ::core::option::Option<i64> {
-        self.0.terminationGracePeriodSeconds
+        self.0.termination_grace_period_seconds
     }
 
     fn __repr__(
@@ -14533,13 +14758,13 @@ impl PyProbeHandler {
         }
         {
             let value = http_get;
-            inner.httpGet = value
+            inner.http_get = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = tcp_socket;
-            inner.tcpSocket = value
+            inner.tcp_socket = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -14563,14 +14788,14 @@ impl PyProbeHandler {
     /// +optional
     #[getter]
     fn http_get(&self) -> ::core::option::Option<PyHTTPGetAction> {
-        self.0.httpGet.clone().into_option().map(PyHTTPGetAction::from)
+        self.0.http_get.clone().into_option().map(PyHTTPGetAction::from)
     }
 
     /// TCPSocket specifies a connection to a TCP port.
     /// +optional
     #[getter]
     fn tcp_socket(&self) -> ::core::option::Option<PyTCPSocketAction> {
-        self.0.tcpSocket.clone().into_option().map(PyTCPSocketAction::from)
+        self.0.tcp_socket.clone().into_option().map(PyTCPSocketAction::from)
     }
 
     /// GRPC specifies a GRPC HealthCheckRequest.
@@ -14636,7 +14861,7 @@ impl PyProjectedVolumeSource {
         }
         {
             let value = default_mode;
-            inner.defaultMode = value;
+            inner.default_mode = value;
         }
         Self(inner)
     }
@@ -14659,7 +14884,7 @@ impl PyProjectedVolumeSource {
     /// +optional
     #[getter]
     fn default_mode(&self) -> ::core::option::Option<i32> {
-        self.0.defaultMode
+        self.0.default_mode
     }
 
     fn __repr__(
@@ -14728,7 +14953,7 @@ impl PyQuobyteVolumeSource {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         {
             let value = user;
@@ -14764,7 +14989,7 @@ impl PyQuobyteVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// user to map volume access to
@@ -14870,7 +15095,7 @@ impl PyRBDVolumeSource {
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = pool;
@@ -14886,13 +15111,13 @@ impl PyRBDVolumeSource {
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -14920,7 +15145,7 @@ impl PyRBDVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// pool is the rados pool name.
@@ -14960,7 +15185,7 @@ impl PyRBDVolumeSource {
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     /// readOnly here will force the ReadOnly setting in VolumeMounts.
@@ -14969,7 +15194,7 @@ impl PyRBDVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -15101,7 +15326,7 @@ impl PyResourceFieldSelector {
         let mut inner = <super::k8s::io::api::core::v1::ResourceFieldSelector as ::core::default::Default>::default();
         {
             let value = container_name;
-            inner.containerName = value;
+            inner.container_name = value;
         }
         {
             let value = resource;
@@ -15120,7 +15345,7 @@ impl PyResourceFieldSelector {
     /// +optional
     #[getter]
     fn container_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.containerName.clone()
+        self.0.container_name.clone()
     }
 
     /// Required: resource to select
@@ -15419,37 +15644,37 @@ impl PyScaleIOVolumeSource {
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = ssl_enabled;
-            inner.sslEnabled = value;
+            inner.ssl_enabled = value;
         }
         {
             let value = protection_domain;
-            inner.protectionDomain = value;
+            inner.protection_domain = value;
         }
         {
             let value = storage_pool;
-            inner.storagePool = value;
+            inner.storage_pool = value;
         }
         {
             let value = storage_mode;
-            inner.storageMode = value;
+            inner.storage_mode = value;
         }
         {
             let value = volume_name;
-            inner.volumeName = value;
+            inner.volume_name = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         Self(inner)
     }
@@ -15470,28 +15695,28 @@ impl PyScaleIOVolumeSource {
     /// sensitive information. If this is not provided, Login operation will fail.
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     /// sslEnabled Flag enable/disable SSL communication with Gateway, default false
     /// +optional
     #[getter]
     fn ssl_enabled(&self) -> ::core::option::Option<bool> {
-        self.0.sslEnabled
+        self.0.ssl_enabled
     }
 
     /// protectionDomain is the name of the ScaleIO Protection Domain for the configured storage.
     /// +optional
     #[getter]
     fn protection_domain(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.protectionDomain.clone()
+        self.0.protection_domain.clone()
     }
 
     /// storagePool is the ScaleIO Storage Pool associated with the protection domain.
     /// +optional
     #[getter]
     fn storage_pool(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.storagePool.clone()
+        self.0.storage_pool.clone()
     }
 
     /// storageMode indicates whether the storage for a volume should be ThickProvisioned or ThinProvisioned.
@@ -15500,14 +15725,14 @@ impl PyScaleIOVolumeSource {
     /// +default="ThinProvisioned"
     #[getter]
     fn storage_mode(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.storageMode.clone()
+        self.0.storage_mode.clone()
     }
 
     /// volumeName is the name of a volume already created in the ScaleIO system
     /// that is associated with this volume source.
     #[getter]
     fn volume_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeName.clone()
+        self.0.volume_name.clone()
     }
 
     /// fsType is the filesystem type to mount.
@@ -15518,7 +15743,7 @@ impl PyScaleIOVolumeSource {
     /// +default="xfs"
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly Defaults to false (read/write). ReadOnly here will force
@@ -15526,7 +15751,7 @@ impl PyScaleIOVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     fn __repr__(
@@ -15592,7 +15817,7 @@ impl PySeccompProfile {
         }
         {
             let value = localhost_profile;
-            inner.localhostProfile = value;
+            inner.localhost_profile = value;
         }
         Self(inner)
     }
@@ -15616,7 +15841,7 @@ impl PySeccompProfile {
     /// +optional
     #[getter]
     fn localhost_profile(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.localhostProfile.clone()
+        self.0.localhost_profile.clone()
     }
 
     fn __repr__(
@@ -15666,7 +15891,7 @@ impl PySecretEnvSource {
         let mut inner = <super::k8s::io::api::core::v1::SecretEnvSource as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -15681,7 +15906,7 @@ impl PySecretEnvSource {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -15742,7 +15967,7 @@ impl PySecretKeySelector {
         let mut inner = <super::k8s::io::api::core::v1::SecretKeySelector as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -15761,7 +15986,7 @@ impl PySecretKeySelector {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -15834,7 +16059,7 @@ impl PySecretProjection {
         let mut inner = <super::k8s::io::api::core::v1::SecretProjection as ::core::default::Default>::default();
         {
             let value = local_object_reference;
-            inner.localObjectReference = value
+            inner.local_object_reference = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -15851,7 +16076,7 @@ impl PySecretProjection {
     #[getter]
     fn local_object_reference(&self) -> ::core::option::Option<PyLocalObjectReference> {
         self.0
-            .localObjectReference
+            .local_object_reference
             .clone()
             .into_option()
             .map(PyLocalObjectReference::from)
@@ -15938,14 +16163,14 @@ impl PySecretVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::SecretVolumeSource as ::core::default::Default>::default();
         {
             let value = secret_name;
-            inner.secretName = value;
+            inner.secret_name = value;
         }
         if let ::core::option::Option::Some(value) = items {
             inner.items = value.into_iter().map(::core::convert::Into::into).collect();
         }
         {
             let value = default_mode;
-            inner.defaultMode = value;
+            inner.default_mode = value;
         }
         {
             let value = optional;
@@ -15959,7 +16184,7 @@ impl PySecretVolumeSource {
     /// +optional
     #[getter]
     fn secret_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.secretName.clone()
+        self.0.secret_name.clone()
     }
 
     /// items If unspecified, each key-value pair in the Data field of the referenced
@@ -15986,7 +16211,7 @@ impl PySecretVolumeSource {
     /// +optional
     #[getter]
     fn default_mode(&self) -> ::core::option::Option<i32> {
-        self.0.defaultMode
+        self.0.default_mode
     }
 
     /// optional field specify whether the Secret or its keys must be defined
@@ -16085,49 +16310,49 @@ impl PySecurityContext {
         }
         {
             let value = se_linux_options;
-            inner.seLinuxOptions = value
+            inner.se_linux_options = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = windows_options;
-            inner.windowsOptions = value
+            inner.windows_options = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = run_as_user;
-            inner.runAsUser = value;
+            inner.run_as_user = value;
         }
         {
             let value = run_as_group;
-            inner.runAsGroup = value;
+            inner.run_as_group = value;
         }
         {
             let value = run_as_non_root;
-            inner.runAsNonRoot = value;
+            inner.run_as_non_root = value;
         }
         {
             let value = read_only_root_filesystem;
-            inner.readOnlyRootFilesystem = value;
+            inner.read_only_root_filesystem = value;
         }
         {
             let value = allow_privilege_escalation;
-            inner.allowPrivilegeEscalation = value;
+            inner.allow_privilege_escalation = value;
         }
         {
             let value = proc_mount;
-            inner.procMount = value;
+            inner.proc_mount = value;
         }
         {
             let value = seccomp_profile;
-            inner.seccompProfile = value
+            inner.seccomp_profile = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = app_armor_profile;
-            inner.appArmorProfile = value
+            inner.app_armor_profile = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -16161,7 +16386,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn se_linux_options(&self) -> ::core::option::Option<PySELinuxOptions> {
-        self.0.seLinuxOptions.clone().into_option().map(PySELinuxOptions::from)
+        self.0.se_linux_options.clone().into_option().map(PySELinuxOptions::from)
     }
 
     /// The Windows specific settings applied to all containers.
@@ -16174,7 +16399,7 @@ impl PySecurityContext {
         &self,
     ) -> ::core::option::Option<PyWindowsSecurityContextOptions> {
         self.0
-            .windowsOptions
+            .windows_options
             .clone()
             .into_option()
             .map(PyWindowsSecurityContextOptions::from)
@@ -16188,7 +16413,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn run_as_user(&self) -> ::core::option::Option<i64> {
-        self.0.runAsUser
+        self.0.run_as_user
     }
 
     /// The GID to run the entrypoint of the container process.
@@ -16199,7 +16424,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn run_as_group(&self) -> ::core::option::Option<i64> {
-        self.0.runAsGroup
+        self.0.run_as_group
     }
 
     /// Indicates that the container must run as a non-root user.
@@ -16211,7 +16436,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn run_as_non_root(&self) -> ::core::option::Option<bool> {
-        self.0.runAsNonRoot
+        self.0.run_as_non_root
     }
 
     /// Whether this container has a read-only root filesystem.
@@ -16220,7 +16445,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn read_only_root_filesystem(&self) -> ::core::option::Option<bool> {
-        self.0.readOnlyRootFilesystem
+        self.0.read_only_root_filesystem
     }
 
     /// AllowPrivilegeEscalation controls whether a process can gain more
@@ -16233,7 +16458,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn allow_privilege_escalation(&self) -> ::core::option::Option<bool> {
-        self.0.allowPrivilegeEscalation
+        self.0.allow_privilege_escalation
     }
 
     /// procMount denotes the type of proc mount to use for the containers.
@@ -16243,7 +16468,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn proc_mount(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.procMount.clone()
+        self.0.proc_mount.clone()
     }
 
     /// The seccomp options to use by this container. If seccomp options are
@@ -16253,7 +16478,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn seccomp_profile(&self) -> ::core::option::Option<PySeccompProfile> {
-        self.0.seccompProfile.clone().into_option().map(PySeccompProfile::from)
+        self.0.seccomp_profile.clone().into_option().map(PySeccompProfile::from)
     }
 
     /// appArmorProfile is the AppArmor options to use by this container. If set, this profile
@@ -16262,7 +16487,7 @@ impl PySecurityContext {
     /// +optional
     #[getter]
     fn app_armor_profile(&self) -> ::core::option::Option<PyAppArmorProfile> {
-        self.0.appArmorProfile.clone().into_option().map(PyAppArmorProfile::from)
+        self.0.app_armor_profile.clone().into_option().map(PyAppArmorProfile::from)
     }
 
     fn __repr__(
@@ -16397,7 +16622,7 @@ impl PyServiceAccountTokenProjection {
         }
         {
             let value = expiration_seconds;
-            inner.expirationSeconds = value;
+            inner.expiration_seconds = value;
         }
         {
             let value = path;
@@ -16425,7 +16650,7 @@ impl PyServiceAccountTokenProjection {
     /// +optional
     #[getter]
     fn expiration_seconds(&self) -> ::core::option::Option<i64> {
-        self.0.expirationSeconds
+        self.0.expiration_seconds
     }
 
     /// path is the path relative to the mount point of the file to project the
@@ -16512,7 +16737,7 @@ impl PyServicePort {
     /// +optional
     #[getter]
     fn app_protocol(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.appProtocol.clone()
+        self.0.app_protocol.clone()
     }
 
     /// The port that will be exposed by this service.
@@ -16532,7 +16757,7 @@ impl PyServicePort {
     /// +optional
     #[getter]
     fn target_port(&self) -> ::core::option::Option<PyIntOrString> {
-        self.0.targetPort.clone().into_option().map(PyIntOrString::from)
+        self.0.target_port.clone().into_option().map(PyIntOrString::from)
     }
 
     /// The port on each node on which this service is exposed when type is
@@ -16547,7 +16772,7 @@ impl PyServicePort {
     /// +optional
     #[getter]
     fn node_port(&self) -> ::core::option::Option<i32> {
-        self.0.nodePort
+        self.0.node_port
     }
 
     fn __repr__(
@@ -16618,7 +16843,14 @@ impl PyServiceSpec {
     fn selector(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.selector.clone()
+        self.0
+            .selector
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// clusterIP is the IP address of the service and is usually assigned
@@ -16639,7 +16871,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn cluster_ip(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.clusterIP.clone()
+        self.0.cluster_ip.clone()
     }
 
     /// ClusterIPs is a list of IP addresses assigned to this service, and are
@@ -16669,7 +16901,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn cluster_ips(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.clusterIPs.clone()
+        self.0.cluster_i_ps.clone()
     }
 
     /// type determines how the Service is exposed. Defaults to ClusterIP. Valid
@@ -16703,7 +16935,7 @@ impl PyServiceSpec {
     /// +listType=atomic
     #[getter]
     fn external_ips(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.externalIPs.clone()
+        self.0.external_i_ps.clone()
     }
 
     /// Supports "ClientIP" and "None". Used to maintain session affinity.
@@ -16714,7 +16946,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn session_affinity(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.sessionAffinity.clone()
+        self.0.session_affinity.clone()
     }
 
     /// Only applies to Service Type: LoadBalancer.
@@ -16727,7 +16959,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn load_balancer_ip(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.loadBalancerIP.clone()
+        self.0.load_balancer_ip.clone()
     }
 
     /// If specified and supported by the platform, this will restrict traffic through the cloud-provider
@@ -16738,7 +16970,7 @@ impl PyServiceSpec {
     /// +listType=atomic
     #[getter]
     fn load_balancer_source_ranges(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.loadBalancerSourceRanges.clone()
+        self.0.load_balancer_source_ranges.clone()
     }
 
     /// externalName is the external reference that discovery mechanisms will
@@ -16748,7 +16980,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn external_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.externalName.clone()
+        self.0.external_name.clone()
     }
 
     /// externalTrafficPolicy describes how nodes distribute service traffic they
@@ -16767,7 +16999,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn external_traffic_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.externalTrafficPolicy.clone()
+        self.0.external_traffic_policy.clone()
     }
 
     /// healthCheckNodePort specifies the healthcheck nodePort for the service.
@@ -16783,7 +17015,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn health_check_node_port(&self) -> ::core::option::Option<i32> {
-        self.0.healthCheckNodePort
+        self.0.health_check_node_port
     }
 
     /// publishNotReadyAddresses indicates that any agent which deals with endpoints for this
@@ -16797,7 +17029,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn publish_not_ready_addresses(&self) -> ::core::option::Option<bool> {
-        self.0.publishNotReadyAddresses
+        self.0.publish_not_ready_addresses
     }
 
     /// sessionAffinityConfig contains the configurations of session affinity.
@@ -16807,7 +17039,7 @@ impl PyServiceSpec {
         &self,
     ) -> ::core::option::Option<PySessionAffinityConfig> {
         self.0
-            .sessionAffinityConfig
+            .session_affinity_config
             .clone()
             .into_option()
             .map(PySessionAffinityConfig::from)
@@ -16833,7 +17065,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn ip_families(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.ipFamilies.clone()
+        self.0.ip_families.clone()
     }
 
     /// IPFamilyPolicy represents the dual-stack-ness requested or required by
@@ -16847,7 +17079,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn ip_family_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.ipFamilyPolicy.clone()
+        self.0.ip_family_policy.clone()
     }
 
     /// allocateLoadBalancerNodePorts defines if NodePorts will be automatically
@@ -16860,7 +17092,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn allocate_load_balancer_node_ports(&self) -> ::core::option::Option<bool> {
-        self.0.allocateLoadBalancerNodePorts
+        self.0.allocate_load_balancer_node_ports
     }
 
     /// loadBalancerClass is the class of the load balancer implementation this Service belongs to.
@@ -16876,7 +17108,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn load_balancer_class(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.loadBalancerClass.clone()
+        self.0.load_balancer_class.clone()
     }
 
     /// InternalTrafficPolicy describes how nodes distribute service traffic they
@@ -16888,7 +17120,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn internal_traffic_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.internalTrafficPolicy.clone()
+        self.0.internal_traffic_policy.clone()
     }
 
     /// TrafficDistribution offers a way to express preferences for how traffic
@@ -16900,7 +17132,7 @@ impl PyServiceSpec {
     /// +optional
     #[getter]
     fn traffic_distribution(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.trafficDistribution.clone()
+        self.0.traffic_distribution.clone()
     }
 
     fn __repr__(
@@ -16966,7 +17198,7 @@ impl PyServiceStatus {
     /// +optional
     #[getter]
     fn load_balancer(&self) -> ::core::option::Option<PyLoadBalancerStatus> {
-        self.0.loadBalancer.clone().into_option().map(PyLoadBalancerStatus::from)
+        self.0.load_balancer.clone().into_option().map(PyLoadBalancerStatus::from)
     }
 
     /// Current service state
@@ -17020,7 +17252,7 @@ impl PySessionAffinityConfig {
     /// +optional
     #[getter]
     fn client_ip(&self) -> ::core::option::Option<PyClientIPConfig> {
-        self.0.clientIP.clone().into_option().map(PyClientIPConfig::from)
+        self.0.client_ip.clone().into_option().map(PyClientIPConfig::from)
     }
 
     fn __repr__(
@@ -17131,23 +17363,23 @@ impl PyStorageOSVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::StorageOSVolumeSource as ::core::default::Default>::default();
         {
             let value = volume_name;
-            inner.volumeName = value;
+            inner.volume_name = value;
         }
         {
             let value = volume_namespace;
-            inner.volumeNamespace = value;
+            inner.volume_namespace = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         {
             let value = secret_ref;
-            inner.secretRef = value
+            inner.secret_ref = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -17158,7 +17390,7 @@ impl PyStorageOSVolumeSource {
     /// names are only unique within a namespace.
     #[getter]
     fn volume_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeName.clone()
+        self.0.volume_name.clone()
     }
 
     /// volumeNamespace specifies the scope of the volume within StorageOS.  If no
@@ -17170,7 +17402,7 @@ impl PyStorageOSVolumeSource {
     /// +optional
     #[getter]
     fn volume_namespace(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumeNamespace.clone()
+        self.0.volume_namespace.clone()
     }
 
     /// fsType is the filesystem type to mount.
@@ -17179,7 +17411,7 @@ impl PyStorageOSVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// readOnly defaults to false (read/write). ReadOnly here will force
@@ -17187,7 +17419,7 @@ impl PyStorageOSVolumeSource {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// secretRef specifies the secret to use for obtaining the StorageOS API
@@ -17195,7 +17427,7 @@ impl PyStorageOSVolumeSource {
     /// +optional
     #[getter]
     fn secret_ref(&self) -> ::core::option::Option<PyLocalObjectReference> {
-        self.0.secretRef.clone().into_option().map(PyLocalObjectReference::from)
+        self.0.secret_ref.clone().into_option().map(PyLocalObjectReference::from)
     }
 
     fn __repr__(
@@ -17408,7 +17640,7 @@ impl PyToleration {
         }
         {
             let value = toleration_seconds;
-            inner.tolerationSeconds = value;
+            inner.toleration_seconds = value;
         }
         Self(inner)
     }
@@ -17455,7 +17687,7 @@ impl PyToleration {
     /// +optional
     #[getter]
     fn toleration_seconds(&self) -> ::core::option::Option<i64> {
-        self.0.tolerationSeconds
+        self.0.toleration_seconds
     }
 
     fn __repr__(
@@ -17528,36 +17760,36 @@ impl PyTopologySpreadConstraint {
         let mut inner = <super::k8s::io::api::core::v1::TopologySpreadConstraint as ::core::default::Default>::default();
         {
             let value = max_skew;
-            inner.maxSkew = value;
+            inner.max_skew = value;
         }
         {
             let value = topology_key;
-            inner.topologyKey = value;
+            inner.topology_key = value;
         }
         {
             let value = when_unsatisfiable;
-            inner.whenUnsatisfiable = value;
+            inner.when_unsatisfiable = value;
         }
         {
             let value = label_selector;
-            inner.labelSelector = value
+            inner.label_selector = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = min_domains;
-            inner.minDomains = value;
+            inner.min_domains = value;
         }
         {
             let value = node_affinity_policy;
-            inner.nodeAffinityPolicy = value;
+            inner.node_affinity_policy = value;
         }
         {
             let value = node_taints_policy;
-            inner.nodeTaintsPolicy = value;
+            inner.node_taints_policy = value;
         }
         if let ::core::option::Option::Some(value) = match_label_keys {
-            inner.matchLabelKeys = value;
+            inner.match_label_keys = value;
         }
         Self(inner)
     }
@@ -17584,7 +17816,7 @@ impl PyTopologySpreadConstraint {
     /// It's a required field. Default value is 1 and 0 is not allowed.
     #[getter]
     fn max_skew(&self) -> ::core::option::Option<i32> {
-        self.0.maxSkew
+        self.0.max_skew
     }
 
     /// TopologyKey is the key of node labels. Nodes that have a label with this key
@@ -17599,7 +17831,7 @@ impl PyTopologySpreadConstraint {
     /// It's a required field.
     #[getter]
     fn topology_key(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.topologyKey.clone()
+        self.0.topology_key.clone()
     }
 
     /// WhenUnsatisfiable indicates how to deal with a pod if it doesn't satisfy
@@ -17625,7 +17857,7 @@ impl PyTopologySpreadConstraint {
     /// It's a required field.
     #[getter]
     fn when_unsatisfiable(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.whenUnsatisfiable.clone()
+        self.0.when_unsatisfiable.clone()
     }
 
     /// LabelSelector is used to find matching pods.
@@ -17634,7 +17866,7 @@ impl PyTopologySpreadConstraint {
     /// +optional
     #[getter]
     fn label_selector(&self) -> ::core::option::Option<PyLabelSelector> {
-        self.0.labelSelector.clone().into_option().map(PyLabelSelector::from)
+        self.0.label_selector.clone().into_option().map(PyLabelSelector::from)
     }
 
     /// MinDomains indicates a minimum number of eligible domains.
@@ -17662,7 +17894,7 @@ impl PyTopologySpreadConstraint {
     /// +optional
     #[getter]
     fn min_domains(&self) -> ::core::option::Option<i32> {
-        self.0.minDomains
+        self.0.min_domains
     }
 
     /// NodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector
@@ -17674,7 +17906,7 @@ impl PyTopologySpreadConstraint {
     /// +optional
     #[getter]
     fn node_affinity_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.nodeAffinityPolicy.clone()
+        self.0.node_affinity_policy.clone()
     }
 
     /// NodeTaintsPolicy indicates how we will treat node taints when calculating
@@ -17687,7 +17919,7 @@ impl PyTopologySpreadConstraint {
     /// +optional
     #[getter]
     fn node_taints_policy(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.nodeTaintsPolicy.clone()
+        self.0.node_taints_policy.clone()
     }
 
     /// MatchLabelKeys is a set of pod label keys to select the pods over which
@@ -17704,7 +17936,7 @@ impl PyTopologySpreadConstraint {
     /// +optional
     #[getter]
     fn match_label_keys(&self) -> ::std::vec::Vec<::std::string::String> {
-        self.0.matchLabelKeys.clone()
+        self.0.match_label_keys.clone()
     }
 
     fn __repr__(
@@ -17781,7 +18013,7 @@ impl PyTypedLocalObjectReference {
         let mut inner = <super::k8s::io::api::core::v1::TypedLocalObjectReference as ::core::default::Default>::default();
         {
             let value = api_group;
-            inner.apiGroup = value;
+            inner.api_group = value;
         }
         {
             let value = kind;
@@ -17800,7 +18032,7 @@ impl PyTypedLocalObjectReference {
     /// +optional
     #[getter]
     fn api_group(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.apiGroup.clone()
+        self.0.api_group.clone()
     }
 
     /// Kind is the type of resource being referenced
@@ -17867,7 +18099,7 @@ impl PyTypedObjectReference {
         let mut inner = <super::k8s::io::api::core::v1::TypedObjectReference as ::core::default::Default>::default();
         {
             let value = api_group;
-            inner.apiGroup = value;
+            inner.api_group = value;
         }
         {
             let value = kind;
@@ -17890,7 +18122,7 @@ impl PyTypedObjectReference {
     /// +optional
     #[getter]
     fn api_group(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.apiGroup.clone()
+        self.0.api_group.clone()
     }
 
     /// Kind is the type of resource being referenced
@@ -17970,7 +18202,7 @@ impl PyVolume {
         }
         {
             let value = volume_source;
-            inner.volumeSource = value
+            inner.volume_source = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -17990,7 +18222,7 @@ impl PyVolume {
     /// This implied behavior is deprecated and will be removed in a future version.
     #[getter]
     fn volume_source(&self) -> ::core::option::Option<PyVolumeSource> {
-        self.0.volumeSource.clone().into_option().map(PyVolumeSource::from)
+        self.0.volume_source.clone().into_option().map(PyVolumeSource::from)
     }
 
     fn __repr__(
@@ -18038,7 +18270,7 @@ impl PyVolumeDevice {
         }
         {
             let value = device_path;
-            inner.devicePath = value;
+            inner.device_path = value;
         }
         Self(inner)
     }
@@ -18052,7 +18284,7 @@ impl PyVolumeDevice {
     /// devicePath is the path inside of the container that the device will be mapped to.
     #[getter]
     fn device_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.devicePath.clone()
+        self.0.device_path.clone()
     }
 
     fn __repr__(
@@ -18118,27 +18350,27 @@ impl PyVolumeMount {
         }
         {
             let value = read_only;
-            inner.readOnly = value;
+            inner.read_only = value;
         }
         {
             let value = recursive_read_only;
-            inner.recursiveReadOnly = value;
+            inner.recursive_read_only = value;
         }
         {
             let value = mount_path;
-            inner.mountPath = value;
+            inner.mount_path = value;
         }
         {
             let value = sub_path;
-            inner.subPath = value;
+            inner.sub_path = value;
         }
         {
             let value = mount_propagation;
-            inner.mountPropagation = value;
+            inner.mount_propagation = value;
         }
         {
             let value = sub_path_expr;
-            inner.subPathExpr = value;
+            inner.sub_path_expr = value;
         }
         Self(inner)
     }
@@ -18154,7 +18386,7 @@ impl PyVolumeMount {
     /// +optional
     #[getter]
     fn read_only(&self) -> ::core::option::Option<bool> {
-        self.0.readOnly
+        self.0.read_only
     }
 
     /// RecursiveReadOnly specifies whether read-only mounts should be handled
@@ -18176,14 +18408,14 @@ impl PyVolumeMount {
     /// +optional
     #[getter]
     fn recursive_read_only(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.recursiveReadOnly.clone()
+        self.0.recursive_read_only.clone()
     }
 
     /// Path within the container at which the volume should be mounted.  Must
     /// not contain ':'.
     #[getter]
     fn mount_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.mountPath.clone()
+        self.0.mount_path.clone()
     }
 
     /// Path within the volume from which the container's volume should be mounted.
@@ -18191,7 +18423,7 @@ impl PyVolumeMount {
     /// +optional
     #[getter]
     fn sub_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.subPath.clone()
+        self.0.sub_path.clone()
     }
 
     /// mountPropagation determines how mounts are propagated from the host
@@ -18203,7 +18435,7 @@ impl PyVolumeMount {
     /// +optional
     #[getter]
     fn mount_propagation(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.mountPropagation.clone()
+        self.0.mount_propagation.clone()
     }
 
     /// Expanded path within the volume from which the container's volume should be mounted.
@@ -18213,7 +18445,7 @@ impl PyVolumeMount {
     /// +optional
     #[getter]
     fn sub_path_expr(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.subPathExpr.clone()
+        self.0.sub_path_expr.clone()
     }
 
     fn __repr__(
@@ -18291,31 +18523,31 @@ impl PyVolumeProjection {
         }
         {
             let value = downward_api;
-            inner.downwardAPI = value
+            inner.downward_api = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = config_map;
-            inner.configMap = value
+            inner.config_map = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = service_account_token;
-            inner.serviceAccountToken = value
+            inner.service_account_token = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = cluster_trust_bundle;
-            inner.clusterTrustBundle = value
+            inner.cluster_trust_bundle = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = pod_certificate;
-            inner.podCertificate = value
+            inner.pod_certificate = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18333,14 +18565,14 @@ impl PyVolumeProjection {
     /// +optional
     #[getter]
     fn downward_api(&self) -> ::core::option::Option<PyDownwardAPIProjection> {
-        self.0.downwardAPI.clone().into_option().map(PyDownwardAPIProjection::from)
+        self.0.downward_api.clone().into_option().map(PyDownwardAPIProjection::from)
     }
 
     /// configMap information about the configMap data to project
     /// +optional
     #[getter]
     fn config_map(&self) -> ::core::option::Option<PyConfigMapProjection> {
-        self.0.configMap.clone().into_option().map(PyConfigMapProjection::from)
+        self.0.config_map.clone().into_option().map(PyConfigMapProjection::from)
     }
 
     /// serviceAccountToken is information about the serviceAccountToken data to project
@@ -18350,7 +18582,7 @@ impl PyVolumeProjection {
         &self,
     ) -> ::core::option::Option<PyServiceAccountTokenProjection> {
         self.0
-            .serviceAccountToken
+            .service_account_token
             .clone()
             .into_option()
             .map(PyServiceAccountTokenProjection::from)
@@ -18377,7 +18609,7 @@ impl PyVolumeProjection {
         &self,
     ) -> ::core::option::Option<PyClusterTrustBundleProjection> {
         self.0
-            .clusterTrustBundle
+            .cluster_trust_bundle
             .clone()
             .into_option()
             .map(PyClusterTrustBundleProjection::from)
@@ -18422,7 +18654,11 @@ impl PyVolumeProjection {
     /// +optional
     #[getter]
     fn pod_certificate(&self) -> ::core::option::Option<PyPodCertificateProjection> {
-        self.0.podCertificate.clone().into_option().map(PyPodCertificateProjection::from)
+        self.0
+            .pod_certificate
+            .clone()
+            .into_option()
+            .map(PyPodCertificateProjection::from)
     }
 
     fn __repr__(
@@ -18637,31 +18873,31 @@ impl PyVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::VolumeSource as ::core::default::Default>::default();
         {
             let value = host_path;
-            inner.hostPath = value
+            inner.host_path = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = empty_dir;
-            inner.emptyDir = value
+            inner.empty_dir = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = gce_persistent_disk;
-            inner.gcePersistentDisk = value
+            inner.gce_persistent_disk = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = aws_elastic_block_store;
-            inner.awsElasticBlockStore = value
+            inner.aws_elastic_block_store = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = git_repo;
-            inner.gitRepo = value
+            inner.git_repo = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18691,7 +18927,7 @@ impl PyVolumeSource {
         }
         {
             let value = persistent_volume_claim;
-            inner.persistentVolumeClaim = value
+            inner.persistent_volume_claim = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18703,7 +18939,7 @@ impl PyVolumeSource {
         }
         {
             let value = flex_volume;
-            inner.flexVolume = value
+            inner.flex_volume = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18727,7 +18963,7 @@ impl PyVolumeSource {
         }
         {
             let value = downward_api;
-            inner.downwardAPI = value
+            inner.downward_api = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18739,19 +18975,19 @@ impl PyVolumeSource {
         }
         {
             let value = azure_file;
-            inner.azureFile = value
+            inner.azure_file = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = config_map;
-            inner.configMap = value
+            inner.config_map = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = vsphere_volume;
-            inner.vsphereVolume = value
+            inner.vsphere_volume = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18763,13 +18999,13 @@ impl PyVolumeSource {
         }
         {
             let value = azure_disk;
-            inner.azureDisk = value
+            inner.azure_disk = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = photon_persistent_disk;
-            inner.photonPersistentDisk = value
+            inner.photon_persistent_disk = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18781,13 +19017,13 @@ impl PyVolumeSource {
         }
         {
             let value = portworx_volume;
-            inner.portworxVolume = value
+            inner.portworx_volume = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = scale_io;
-            inner.scaleIO = value
+            inner.scale_io = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -18829,7 +19065,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn host_path(&self) -> ::core::option::Option<PyHostPathVolumeSource> {
-        self.0.hostPath.clone().into_option().map(PyHostPathVolumeSource::from)
+        self.0.host_path.clone().into_option().map(PyHostPathVolumeSource::from)
     }
 
     /// emptyDir represents a temporary directory that shares a pod's lifetime.
@@ -18837,7 +19073,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn empty_dir(&self) -> ::core::option::Option<PyEmptyDirVolumeSource> {
-        self.0.emptyDir.clone().into_option().map(PyEmptyDirVolumeSource::from)
+        self.0.empty_dir.clone().into_option().map(PyEmptyDirVolumeSource::from)
     }
 
     /// gcePersistentDisk represents a GCE Disk resource that is attached to a
@@ -18851,7 +19087,7 @@ impl PyVolumeSource {
         &self,
     ) -> ::core::option::Option<PyGCEPersistentDiskVolumeSource> {
         self.0
-            .gcePersistentDisk
+            .gce_persistent_disk
             .clone()
             .into_option()
             .map(PyGCEPersistentDiskVolumeSource::from)
@@ -18868,7 +19104,7 @@ impl PyVolumeSource {
         &self,
     ) -> ::core::option::Option<PyAWSElasticBlockStoreVolumeSource> {
         self.0
-            .awsElasticBlockStore
+            .aws_elastic_block_store
             .clone()
             .into_option()
             .map(PyAWSElasticBlockStoreVolumeSource::from)
@@ -18881,7 +19117,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn git_repo(&self) -> ::core::option::Option<PyGitRepoVolumeSource> {
-        self.0.gitRepo.clone().into_option().map(PyGitRepoVolumeSource::from)
+        self.0.git_repo.clone().into_option().map(PyGitRepoVolumeSource::from)
     }
 
     /// secret represents a secret that should populate this volume.
@@ -18926,7 +19162,7 @@ impl PyVolumeSource {
         &self,
     ) -> ::core::option::Option<PyPersistentVolumeClaimVolumeSource> {
         self.0
-            .persistentVolumeClaim
+            .persistent_volume_claim
             .clone()
             .into_option()
             .map(PyPersistentVolumeClaimVolumeSource::from)
@@ -18946,7 +19182,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn flex_volume(&self) -> ::core::option::Option<PyFlexVolumeSource> {
-        self.0.flexVolume.clone().into_option().map(PyFlexVolumeSource::from)
+        self.0.flex_volume.clone().into_option().map(PyFlexVolumeSource::from)
     }
 
     /// cinder represents a cinder volume attached and mounted on kubelets host machine.
@@ -18979,7 +19215,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn downward_api(&self) -> ::core::option::Option<PyDownwardAPIVolumeSource> {
-        self.0.downwardAPI.clone().into_option().map(PyDownwardAPIVolumeSource::from)
+        self.0.downward_api.clone().into_option().map(PyDownwardAPIVolumeSource::from)
     }
 
     /// fc represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod.
@@ -18995,14 +19231,14 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn azure_file(&self) -> ::core::option::Option<PyAzureFileVolumeSource> {
-        self.0.azureFile.clone().into_option().map(PyAzureFileVolumeSource::from)
+        self.0.azure_file.clone().into_option().map(PyAzureFileVolumeSource::from)
     }
 
     /// configMap represents a configMap that should populate this volume
     /// +optional
     #[getter]
     fn config_map(&self) -> ::core::option::Option<PyConfigMapVolumeSource> {
-        self.0.configMap.clone().into_option().map(PyConfigMapVolumeSource::from)
+        self.0.config_map.clone().into_option().map(PyConfigMapVolumeSource::from)
     }
 
     /// vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
@@ -19014,7 +19250,7 @@ impl PyVolumeSource {
         &self,
     ) -> ::core::option::Option<PyVsphereVirtualDiskVolumeSource> {
         self.0
-            .vsphereVolume
+            .vsphere_volume
             .clone()
             .into_option()
             .map(PyVsphereVirtualDiskVolumeSource::from)
@@ -19034,7 +19270,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn azure_disk(&self) -> ::core::option::Option<PyAzureDiskVolumeSource> {
-        self.0.azureDisk.clone().into_option().map(PyAzureDiskVolumeSource::from)
+        self.0.azure_disk.clone().into_option().map(PyAzureDiskVolumeSource::from)
     }
 
     /// photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
@@ -19044,7 +19280,7 @@ impl PyVolumeSource {
         &self,
     ) -> ::core::option::Option<PyPhotonPersistentDiskVolumeSource> {
         self.0
-            .photonPersistentDisk
+            .photon_persistent_disk
             .clone()
             .into_option()
             .map(PyPhotonPersistentDiskVolumeSource::from)
@@ -19062,7 +19298,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn portworx_volume(&self) -> ::core::option::Option<PyPortworxVolumeSource> {
-        self.0.portworxVolume.clone().into_option().map(PyPortworxVolumeSource::from)
+        self.0.portworx_volume.clone().into_option().map(PyPortworxVolumeSource::from)
     }
 
     /// scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
@@ -19070,7 +19306,7 @@ impl PyVolumeSource {
     /// +optional
     #[getter]
     fn scale_io(&self) -> ::core::option::Option<PyScaleIOVolumeSource> {
-        self.0.scaleIO.clone().into_option().map(PyScaleIOVolumeSource::from)
+        self.0.scale_io.clone().into_option().map(PyScaleIOVolumeSource::from)
     }
 
     /// storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes.
@@ -19228,19 +19464,19 @@ impl PyVsphereVirtualDiskVolumeSource {
         let mut inner = <super::k8s::io::api::core::v1::VsphereVirtualDiskVolumeSource as ::core::default::Default>::default();
         {
             let value = volume_path;
-            inner.volumePath = value;
+            inner.volume_path = value;
         }
         {
             let value = fs_type;
-            inner.fsType = value;
+            inner.fs_type = value;
         }
         {
             let value = storage_policy_name;
-            inner.storagePolicyName = value;
+            inner.storage_policy_name = value;
         }
         {
             let value = storage_policy_id;
-            inner.storagePolicyID = value;
+            inner.storage_policy_id = value;
         }
         Self(inner)
     }
@@ -19248,7 +19484,7 @@ impl PyVsphereVirtualDiskVolumeSource {
     /// volumePath is the path that identifies vSphere volume vmdk
     #[getter]
     fn volume_path(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.volumePath.clone()
+        self.0.volume_path.clone()
     }
 
     /// fsType is filesystem type to mount.
@@ -19257,21 +19493,21 @@ impl PyVsphereVirtualDiskVolumeSource {
     /// +optional
     #[getter]
     fn fs_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fsType.clone()
+        self.0.fs_type.clone()
     }
 
     /// storagePolicyName is the storage Policy Based Management (SPBM) profile name.
     /// +optional
     #[getter]
     fn storage_policy_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.storagePolicyName.clone()
+        self.0.storage_policy_name.clone()
     }
 
     /// storagePolicyID is the storage Policy Based Management (SPBM) profile ID associated with the StoragePolicyName.
     /// +optional
     #[getter]
     fn storage_policy_id(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.storagePolicyID.clone()
+        self.0.storage_policy_id.clone()
     }
 
     fn __repr__(
@@ -19333,7 +19569,7 @@ impl PyWeightedPodAffinityTerm {
         }
         {
             let value = pod_affinity_term;
-            inner.podAffinityTerm = value
+            inner.pod_affinity_term = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -19350,7 +19586,7 @@ impl PyWeightedPodAffinityTerm {
     /// Required. A pod affinity term, associated with the corresponding weight.
     #[getter]
     fn pod_affinity_term(&self) -> ::core::option::Option<PyPodAffinityTerm> {
-        self.0.podAffinityTerm.clone().into_option().map(PyPodAffinityTerm::from)
+        self.0.pod_affinity_term.clone().into_option().map(PyPodAffinityTerm::from)
     }
 
     fn __repr__(
@@ -19408,19 +19644,19 @@ impl PyWindowsSecurityContextOptions {
         let mut inner = <super::k8s::io::api::core::v1::WindowsSecurityContextOptions as ::core::default::Default>::default();
         {
             let value = gmsa_credential_spec_name;
-            inner.gmsaCredentialSpecName = value;
+            inner.gmsa_credential_spec_name = value;
         }
         {
             let value = gmsa_credential_spec;
-            inner.gmsaCredentialSpec = value;
+            inner.gmsa_credential_spec = value;
         }
         {
             let value = run_as_user_name;
-            inner.runAsUserName = value;
+            inner.run_as_user_name = value;
         }
         {
             let value = host_process;
-            inner.hostProcess = value;
+            inner.host_process = value;
         }
         Self(inner)
     }
@@ -19431,7 +19667,7 @@ impl PyWindowsSecurityContextOptions {
     fn gmsa_credential_spec_name(
         &self,
     ) -> ::core::option::Option<::std::string::String> {
-        self.0.gmsaCredentialSpecName.clone()
+        self.0.gmsa_credential_spec_name.clone()
     }
 
     /// GMSACredentialSpec is where the GMSA admission webhook
@@ -19440,7 +19676,7 @@ impl PyWindowsSecurityContextOptions {
     /// +optional
     #[getter]
     fn gmsa_credential_spec(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.gmsaCredentialSpec.clone()
+        self.0.gmsa_credential_spec.clone()
     }
 
     /// The UserName in Windows to run the entrypoint of the container process.
@@ -19450,7 +19686,7 @@ impl PyWindowsSecurityContextOptions {
     /// +optional
     #[getter]
     fn run_as_user_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.runAsUserName.clone()
+        self.0.run_as_user_name.clone()
     }
 
     /// HostProcess determines if a container should be run as a 'Host Process' container.
@@ -19460,7 +19696,7 @@ impl PyWindowsSecurityContextOptions {
     /// +optional
     #[getter]
     fn host_process(&self) -> ::core::option::Option<bool> {
-        self.0.hostProcess
+        self.0.host_process
     }
 
     fn __repr__(
@@ -19534,7 +19770,7 @@ impl PyHTTPIngressPath {
     /// Implementations are required to support all path types.
     #[getter]
     fn path_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.pathType.clone()
+        self.0.path_type.clone()
     }
 
     /// backend defines the referenced service endpoint to which the traffic
@@ -19960,7 +20196,7 @@ impl PyIngressRule {
     /// +optional
     #[getter]
     fn ingress_rule_value(&self) -> ::core::option::Option<PyIngressRuleValue> {
-        self.0.ingressRuleValue.clone().into_option().map(PyIngressRuleValue::from)
+        self.0.ingress_rule_value.clone().into_option().map(PyIngressRuleValue::from)
     }
 
     fn __repr__(
@@ -20103,7 +20339,7 @@ impl PyIngressSpec {
     /// +optional
     #[getter]
     fn ingress_class_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.ingressClassName.clone()
+        self.0.ingress_class_name.clone()
     }
 
     /// defaultBackend is the backend that should handle requests that don't
@@ -20113,7 +20349,7 @@ impl PyIngressSpec {
     /// +optional
     #[getter]
     fn default_backend(&self) -> ::core::option::Option<PyIngressBackend> {
-        self.0.defaultBackend.clone().into_option().map(PyIngressBackend::from)
+        self.0.default_backend.clone().into_option().map(PyIngressBackend::from)
     }
 
     /// tls represents the TLS configuration. Currently the Ingress only supports a
@@ -20183,7 +20419,7 @@ impl PyIngressStatus {
     /// +optional
     #[getter]
     fn load_balancer(&self) -> ::core::option::Option<PyIngressLoadBalancerStatus> {
-        self.0.loadBalancer.clone().into_option().map(PyIngressLoadBalancerStatus::from)
+        self.0.load_balancer.clone().into_option().map(PyIngressLoadBalancerStatus::from)
     }
 
     fn __repr__(
@@ -20239,7 +20475,7 @@ impl PyIngressTLS {
     /// +optional
     #[getter]
     fn secret_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.secretName.clone()
+        self.0.secret_name.clone()
     }
 
     fn __repr__(
@@ -20373,7 +20609,7 @@ impl PyCondition {
     /// +kubebuilder:validation:Minimum=0
     #[getter]
     fn observed_generation(&self) -> ::core::option::Option<i64> {
-        self.0.observedGeneration
+        self.0.observed_generation
     }
 
     /// lastTransitionTime is the last time the condition transitioned from one status to another.
@@ -20384,7 +20620,7 @@ impl PyCondition {
     /// +kubebuilder:validation:Format=date-time
     #[getter]
     fn last_transition_time(&self) -> ::core::option::Option<PyTime> {
-        self.0.lastTransitionTime.clone().into_option().map(PyTime::from)
+        self.0.last_transition_time.clone().into_option().map(PyTime::from)
     }
 
     /// reason contains a programmatic identifier indicating the reason for the condition's last transition.
@@ -20477,7 +20713,7 @@ impl PyFieldsV1 {
         let mut inner = <super::k8s::io::apimachinery::pkg::apis::meta::v1::FieldsV1 as ::core::default::Default>::default();
         {
             let value = raw;
-            inner.Raw = value.map(|v| v.to_vec());
+            inner.raw = value.map(|v| v.to_vec());
         }
         Self(inner)
     }
@@ -20487,7 +20723,7 @@ impl PyFieldsV1 {
     /// Deprecated: Direct access to this field is deprecated. Use GetRawBytes, GetRawString, SetRawBytes, SetRawString, GetRawReader, NewFieldsV1 instead.
     #[getter]
     fn raw(&self) -> ::core::option::Option<::std::borrow::Cow<'_, [u8]>> {
-        self.0.Raw.as_deref().map(::std::borrow::Cow::Borrowed)
+        self.0.raw.as_deref().map(::std::borrow::Cow::Borrowed)
     }
 
     fn __repr__(
@@ -20541,10 +20777,10 @@ impl PyLabelSelector {
     ) -> Self {
         let mut inner = <super::k8s::io::apimachinery::pkg::apis::meta::v1::LabelSelector as ::core::default::Default>::default();
         if let ::core::option::Option::Some(value) = match_labels {
-            inner.matchLabels = value;
+            inner.match_labels = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = match_expressions {
-            inner.matchExpressions = value
+            inner.match_expressions = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -20560,7 +20796,14 @@ impl PyLabelSelector {
     fn match_labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.matchLabels.clone()
+        self.0
+            .match_labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// matchExpressions is a list of label selector requirements. The requirements are ANDed.
@@ -20569,7 +20812,7 @@ impl PyLabelSelector {
     #[getter]
     fn match_expressions(&self) -> ::std::vec::Vec<PyLabelSelectorRequirement> {
         self.0
-            .matchExpressions
+            .match_expressions
             .iter()
             .cloned()
             .map(PyLabelSelectorRequirement::from)
@@ -20741,7 +20984,7 @@ impl PyManagedFieldsEntry {
         }
         {
             let value = api_version;
-            inner.apiVersion = value;
+            inner.api_version = value;
         }
         {
             let value = time;
@@ -20751,11 +20994,11 @@ impl PyManagedFieldsEntry {
         }
         {
             let value = fields_type;
-            inner.fieldsType = value;
+            inner.fields_type = value;
         }
         {
             let value = fields_v1;
-            inner.fieldsV1 = value
+            inner.fields_v1 = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
@@ -20785,7 +21028,7 @@ impl PyManagedFieldsEntry {
     /// set because it cannot be automatically converted.
     #[getter]
     fn api_version(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.apiVersion.clone()
+        self.0.api_version.clone()
     }
 
     /// Time is the timestamp of when the ManagedFields entry was added. The
@@ -20803,14 +21046,14 @@ impl PyManagedFieldsEntry {
     /// There is currently only one possible value: "FieldsV1"
     #[getter]
     fn fields_type(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.fieldsType.clone()
+        self.0.fields_type.clone()
     }
 
     /// FieldsV1 holds the first JSON version format as described in the "FieldsV1" type.
     /// +optional
     #[getter]
     fn fields_v1(&self) -> ::core::option::Option<PyFieldsV1> {
-        self.0.fieldsV1.clone().into_option().map(PyFieldsV1::from)
+        self.0.fields_v1.clone().into_option().map(PyFieldsV1::from)
     }
 
     /// Subresource is the name of the subresource used to update that object, or
@@ -20925,7 +21168,7 @@ impl PyObjectMeta {
         }
         {
             let value = generate_name;
-            inner.generateName = value;
+            inner.generate_name = value;
         }
         {
             let value = namespace;
@@ -20933,7 +21176,7 @@ impl PyObjectMeta {
         }
         {
             let value = self_link;
-            inner.selfLink = value;
+            inner.self_link = value;
         }
         {
             let value = uid;
@@ -20941,7 +21184,7 @@ impl PyObjectMeta {
         }
         {
             let value = resource_version;
-            inner.resourceVersion = value;
+            inner.resource_version = value;
         }
         {
             let value = generation;
@@ -20949,28 +21192,28 @@ impl PyObjectMeta {
         }
         {
             let value = creation_timestamp;
-            inner.creationTimestamp = value
+            inner.creation_timestamp = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = deletion_timestamp;
-            inner.deletionTimestamp = value
+            inner.deletion_timestamp = value
                 .map(|w| ::buffa::MessageField::some(w.into()))
                 .unwrap_or_default();
         }
         {
             let value = deletion_grace_period_seconds;
-            inner.deletionGracePeriodSeconds = value;
+            inner.deletion_grace_period_seconds = value;
         }
         if let ::core::option::Option::Some(value) = labels {
-            inner.labels = value;
+            inner.labels = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = annotations {
-            inner.annotations = value;
+            inner.annotations = value.into_iter().collect();
         }
         if let ::core::option::Option::Some(value) = owner_references {
-            inner.ownerReferences = value
+            inner.owner_references = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -20979,7 +21222,7 @@ impl PyObjectMeta {
             inner.finalizers = value;
         }
         if let ::core::option::Option::Some(value) = managed_fields {
-            inner.managedFields = value
+            inner.managed_fields = value
                 .into_iter()
                 .map(::core::convert::Into::into)
                 .collect();
@@ -21014,7 +21257,7 @@ impl PyObjectMeta {
     /// +optional
     #[getter]
     fn generate_name(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.generateName.clone()
+        self.0.generate_name.clone()
     }
 
     /// Namespace defines the space within which each name must be unique. An empty namespace is
@@ -21035,7 +21278,7 @@ impl PyObjectMeta {
     /// +optional
     #[getter]
     fn self_link(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.selfLink.clone()
+        self.0.self_link.clone()
     }
 
     /// UID is the unique in time and space value for this object. It is typically generated by
@@ -21064,7 +21307,7 @@ impl PyObjectMeta {
     /// +optional
     #[getter]
     fn resource_version(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.resourceVersion.clone()
+        self.0.resource_version.clone()
     }
 
     /// A sequence number representing a specific generation of the desired state.
@@ -21086,7 +21329,7 @@ impl PyObjectMeta {
     /// +optional
     #[getter]
     fn creation_timestamp(&self) -> ::core::option::Option<PyTime> {
-        self.0.creationTimestamp.clone().into_option().map(PyTime::from)
+        self.0.creation_timestamp.clone().into_option().map(PyTime::from)
     }
 
     /// DeletionTimestamp is RFC 3339 date and time at which this resource will be deleted. This
@@ -21110,7 +21353,7 @@ impl PyObjectMeta {
     /// +optional
     #[getter]
     fn deletion_timestamp(&self) -> ::core::option::Option<PyTime> {
-        self.0.deletionTimestamp.clone().into_option().map(PyTime::from)
+        self.0.deletion_timestamp.clone().into_option().map(PyTime::from)
     }
 
     /// Number of seconds allowed for this object to gracefully terminate before
@@ -21120,7 +21363,7 @@ impl PyObjectMeta {
     /// +optional
     #[getter]
     fn deletion_grace_period_seconds(&self) -> ::core::option::Option<i64> {
-        self.0.deletionGracePeriodSeconds
+        self.0.deletion_grace_period_seconds
     }
 
     /// Map of string keys and values that can be used to organize and categorize
@@ -21132,7 +21375,14 @@ impl PyObjectMeta {
     fn labels(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.labels.clone()
+        self.0
+            .labels
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// Annotations is an unstructured key value map stored with a resource that may be
@@ -21144,7 +21394,14 @@ impl PyObjectMeta {
     fn annotations(
         &self,
     ) -> ::std::collections::HashMap<::std::string::String, ::std::string::String> {
-        self.0.annotations.clone()
+        self.0
+            .annotations
+            .iter()
+            .map(|(k, v)| (
+                ::core::clone::Clone::clone(k),
+                ::core::clone::Clone::clone(v),
+            ))
+            .collect()
     }
 
     /// List of objects depended by this object. If ALL objects in the list have
@@ -21158,7 +21415,7 @@ impl PyObjectMeta {
     /// +listMapKey=uid
     #[getter]
     fn owner_references(&self) -> ::std::vec::Vec<PyOwnerReference> {
-        self.0.ownerReferences.iter().cloned().map(PyOwnerReference::from).collect()
+        self.0.owner_references.iter().cloned().map(PyOwnerReference::from).collect()
     }
 
     /// Must be empty before the object is deleted from the registry. Each entry
@@ -21194,7 +21451,7 @@ impl PyObjectMeta {
     /// +listType=atomic
     #[getter]
     fn managed_fields(&self) -> ::std::vec::Vec<PyManagedFieldsEntry> {
-        self.0.managedFields.iter().cloned().map(PyManagedFieldsEntry::from).collect()
+        self.0.managed_fields.iter().cloned().map(PyManagedFieldsEntry::from).collect()
     }
 
     fn __repr__(
@@ -21280,7 +21537,7 @@ impl PyOwnerReference {
         let mut inner = <super::k8s::io::apimachinery::pkg::apis::meta::v1::OwnerReference as ::core::default::Default>::default();
         {
             let value = api_version;
-            inner.apiVersion = value;
+            inner.api_version = value;
         }
         {
             let value = kind;
@@ -21300,7 +21557,7 @@ impl PyOwnerReference {
         }
         {
             let value = block_owner_deletion;
-            inner.blockOwnerDeletion = value;
+            inner.block_owner_deletion = value;
         }
         Self(inner)
     }
@@ -21308,7 +21565,7 @@ impl PyOwnerReference {
     /// API version of the referent.
     #[getter]
     fn api_version(&self) -> ::core::option::Option<::std::string::String> {
-        self.0.apiVersion.clone()
+        self.0.api_version.clone()
     }
 
     /// Kind of the referent.
@@ -21350,7 +21607,7 @@ impl PyOwnerReference {
     /// +optional
     #[getter]
     fn block_owner_deletion(&self) -> ::core::option::Option<bool> {
-        self.0.blockOwnerDeletion
+        self.0.block_owner_deletion
     }
 
     fn __repr__(
@@ -21550,14 +21807,14 @@ impl<'a, 'py> ::pyo3::FromPyObject<'a, 'py> for PyIntOrString {
         if let ::core::result::Result::Ok(field) = ::pyo3::types::PyAnyMethods::extract::<
             i32,
         >(&*obj) {
-            value.intVal = ::core::option::Option::Some(field);
+            value.int_val = ::core::option::Option::Some(field);
             value.r#type = ::core::option::Option::Some(0);
             return ::core::result::Result::Ok(Self(value));
         }
         if let ::core::result::Result::Ok(field) = ::pyo3::types::PyAnyMethods::extract::<
             ::std::string::String,
         >(&*obj) {
-            value.strVal = ::core::option::Option::Some(field);
+            value.str_val = ::core::option::Option::Some(field);
             value.r#type = ::core::option::Option::Some(1);
             return ::core::result::Result::Ok(Self(value));
         }
@@ -21581,13 +21838,13 @@ impl<'py> ::pyo3::IntoPyObject<'py> for PyIntOrString {
         match self.0.r#type.unwrap_or_default() {
             1 => {
                 ::pyo3::IntoPyObjectExt::into_bound_py_any(
-                    self.0.strVal.unwrap_or_default(),
+                    self.0.str_val.unwrap_or_default(),
                     py,
                 )
             }
             _ => {
                 ::pyo3::IntoPyObjectExt::into_bound_py_any(
-                    self.0.intVal.unwrap_or_default(),
+                    self.0.int_val.unwrap_or_default(),
                     py,
                 )
             }
@@ -21657,6 +21914,28 @@ impl<'py> ::pyo3::IntoPyObject<'py> for PyTimestamp {
         ::core::result::Result::Ok(
             ::pyo3::IntoPyObject::into_pyobject(time, py)?.into_any(),
         )
+    }
+}
+
+/// The Python class of `T`, as an attribute of the class that it is declared in.
+pub struct PyNestedClass<T>(
+    ::pyo3::Py<::pyo3::types::PyType>,
+    ::core::marker::PhantomData<T>,
+);
+impl<'py, T: ::pyo3::IntoPyObject<'py>> ::pyo3::IntoPyObject<'py> for PyNestedClass<T> {
+    type Target = ::pyo3::types::PyType;
+    type Output = ::pyo3::Bound<'py, ::pyo3::types::PyType>;
+    type Error = ::core::convert::Infallible;
+    const OUTPUT_TYPE: ::pyo3::inspect::PyStaticExpr = ::pyo3::inspect::PyStaticExpr::Subscript {
+        value: &::pyo3::type_hint_identifier!("builtins", "type"),
+        slice: &T::OUTPUT_TYPE,
+    };
+
+    fn into_pyobject(
+        self,
+        py: ::pyo3::Python<'py>,
+    ) -> ::core::result::Result<Self::Output, Self::Error> {
+        ::core::result::Result::Ok(self.0.into_bound(py))
     }
 }
 

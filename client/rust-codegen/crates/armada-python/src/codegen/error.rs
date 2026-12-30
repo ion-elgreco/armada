@@ -198,16 +198,16 @@ impl ApiError {
     }
 }
 
-/// The server answered `400 Bad Request`: the request is not valid.
+/// The call was canceled.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
-    name = "BadRequestError",
+    name = "CanceledError",
     module = "armada_client._core",
 )]
-pub struct BadRequestError;
+pub struct CanceledError;
 #[::pyo3::pymethods]
-impl BadRequestError {
+impl CanceledError {
     #[new]
     #[pyo3(signature = (message, code = None, status = None, details = None))]
     fn new(
@@ -222,16 +222,16 @@ impl BadRequestError {
     }
 }
 
-/// The server answered `401 Unauthorized`: the request has no valid credentials.
+/// The server gave an error without a known code.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
-    name = "UnauthenticatedError",
+    name = "UnknownError",
     module = "armada_client._core",
 )]
-pub struct UnauthenticatedError;
+pub struct UnknownError;
 #[::pyo3::pymethods]
-impl UnauthenticatedError {
+impl UnknownError {
     #[new]
     #[pyo3(signature = (message, code = None, status = None, details = None))]
     fn new(
@@ -246,16 +246,16 @@ impl UnauthenticatedError {
     }
 }
 
-/// The server answered `403 Forbidden`: the caller may not do this.
+/// The request is not valid, whatever the state of the server.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
-    name = "PermissionDeniedError",
+    name = "InvalidArgumentError",
     module = "armada_client._core",
 )]
-pub struct PermissionDeniedError;
+pub struct InvalidArgumentError;
 #[::pyo3::pymethods]
-impl PermissionDeniedError {
+impl InvalidArgumentError {
     #[new]
     #[pyo3(signature = (message, code = None, status = None, details = None))]
     fn new(
@@ -270,7 +270,31 @@ impl PermissionDeniedError {
     }
 }
 
-/// The server answered `404 Not Found`: the resource does not exist.
+/// The deadline passed before the call was done.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "DeadlineExceededError",
+    module = "armada_client._core",
+)]
+pub struct DeadlineExceededError;
+#[::pyo3::pymethods]
+impl DeadlineExceededError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The resource does not exist.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
@@ -294,16 +318,16 @@ impl NotFoundError {
     }
 }
 
-/// The server answered `409 Conflict`: the resource exists or changed.
+/// The resource to create exists already.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
-    name = "ConflictError",
+    name = "AlreadyExistsError",
     module = "armada_client._core",
 )]
-pub struct ConflictError;
+pub struct AlreadyExistsError;
 #[::pyo3::pymethods]
-impl ConflictError {
+impl AlreadyExistsError {
     #[new]
     #[pyo3(signature = (message, code = None, status = None, details = None))]
     fn new(
@@ -318,16 +342,16 @@ impl ConflictError {
     }
 }
 
-/// The server answered `429 Too Many Requests`.
+/// The caller may not do this.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
-    name = "RateLimitError",
+    name = "PermissionDeniedError",
     module = "armada_client._core",
 )]
-pub struct RateLimitError;
+pub struct PermissionDeniedError;
 #[::pyo3::pymethods]
-impl RateLimitError {
+impl PermissionDeniedError {
     #[new]
     #[pyo3(signature = (message, code = None, status = None, details = None))]
     fn new(
@@ -342,16 +366,16 @@ impl RateLimitError {
     }
 }
 
-/// The server answered with a `5xx` status: it failed to do the request.
+/// A quota or a rate limit is used up.
 #[::pyo3::pyclass(
     extends = ApiError,
     frozen,
-    name = "ServerError",
+    name = "ResourceExhaustedError",
     module = "armada_client._core",
 )]
-pub struct ServerError;
+pub struct ResourceExhaustedError;
 #[::pyo3::pymethods]
-impl ServerError {
+impl ResourceExhaustedError {
     #[new]
     #[pyo3(signature = (message, code = None, status = None, details = None))]
     fn new(
@@ -366,7 +390,199 @@ impl ServerError {
     }
 }
 
-/// The exception of a client error: the subclass of its HTTP status.
+/// The server is not in the state that the call needs.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "FailedPreconditionError",
+    module = "armada_client._core",
+)]
+pub struct FailedPreconditionError;
+#[::pyo3::pymethods]
+impl FailedPreconditionError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The call was aborted, such as by a concurrent change.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "AbortedError",
+    module = "armada_client._core",
+)]
+pub struct AbortedError;
+#[::pyo3::pymethods]
+impl AbortedError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The call went past the valid range.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "OutOfRangeError",
+    module = "armada_client._core",
+)]
+pub struct OutOfRangeError;
+#[::pyo3::pymethods]
+impl OutOfRangeError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The server does not have this call.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "UnimplementedError",
+    module = "armada_client._core",
+)]
+pub struct UnimplementedError;
+#[::pyo3::pymethods]
+impl UnimplementedError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The server failed.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "InternalError",
+    module = "armada_client._core",
+)]
+pub struct InternalError;
+#[::pyo3::pymethods]
+impl InternalError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The server is not available now; the call can be tried again.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "UnavailableError",
+    module = "armada_client._core",
+)]
+pub struct UnavailableError;
+#[::pyo3::pymethods]
+impl UnavailableError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// Data was lost or is corrupt.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "DataLossError",
+    module = "armada_client._core",
+)]
+pub struct DataLossError;
+#[::pyo3::pymethods]
+impl DataLossError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The request has no valid credentials.
+#[::pyo3::pyclass(
+    extends = ApiError,
+    frozen,
+    name = "UnauthenticatedError",
+    module = "armada_client._core",
+)]
+pub struct UnauthenticatedError;
+#[::pyo3::pymethods]
+impl UnauthenticatedError {
+    #[new]
+    #[pyo3(signature = (message, code = None, status = None, details = None))]
+    fn new(
+        py: Python<'_>,
+        message: String,
+        code: Option<String>,
+        status: Option<u16>,
+        details: Option<Bound<'_, PyList>>,
+    ) -> PyClassInitializer<Self> {
+        PyClassInitializer::from(ApiError::new(py, message, code, status, details))
+            .add_subclass(Self)
+    }
+}
+
+/// The exception of a client error: the subclass of its error code.
 fn client_exception(py: Python<'_>, e: ClientError) -> PyResult<PyErr> {
     let (message, code, status, details) = match e.into_api_error() {
         Ok(api) => (api.message, api.code, Some(api.status), api.details),
@@ -387,24 +603,50 @@ fn client_exception(py: Python<'_>, e: ClientError) -> PyResult<PyErr> {
         .map(|d| json_value(py, d))
         .collect::<PyResult<::std::vec::Vec<_>>>()?;
     let args = (message.clone(),);
+    let kind = code.clone();
     let base = PyClassInitializer::from(ApiError {
         message,
         code,
         status,
         details: PyList::new(py, details)?.unbind(),
     });
-    let exception = match status {
-        Some(400u16) => Bound::new(py, base.add_subclass(BadRequestError))?.into_any(),
-        Some(401u16) => {
-            Bound::new(py, base.add_subclass(UnauthenticatedError))?.into_any()
+    let exception = match kind.as_deref() {
+        Some("canceled") => Bound::new(py, base.add_subclass(CanceledError))?.into_any(),
+        Some("unknown") => Bound::new(py, base.add_subclass(UnknownError))?.into_any(),
+        Some("invalid_argument") => {
+            Bound::new(py, base.add_subclass(InvalidArgumentError))?.into_any()
         }
-        Some(403u16) => {
+        Some("deadline_exceeded") => {
+            Bound::new(py, base.add_subclass(DeadlineExceededError))?.into_any()
+        }
+        Some("not_found") => Bound::new(py, base.add_subclass(NotFoundError))?.into_any(),
+        Some("already_exists") => {
+            Bound::new(py, base.add_subclass(AlreadyExistsError))?.into_any()
+        }
+        Some("permission_denied") => {
             Bound::new(py, base.add_subclass(PermissionDeniedError))?.into_any()
         }
-        Some(404u16) => Bound::new(py, base.add_subclass(NotFoundError))?.into_any(),
-        Some(409u16) => Bound::new(py, base.add_subclass(ConflictError))?.into_any(),
-        Some(429u16) => Bound::new(py, base.add_subclass(RateLimitError))?.into_any(),
-        Some(500..=599) => Bound::new(py, base.add_subclass(ServerError))?.into_any(),
+        Some("resource_exhausted") => {
+            Bound::new(py, base.add_subclass(ResourceExhaustedError))?.into_any()
+        }
+        Some("failed_precondition") => {
+            Bound::new(py, base.add_subclass(FailedPreconditionError))?.into_any()
+        }
+        Some("aborted") => Bound::new(py, base.add_subclass(AbortedError))?.into_any(),
+        Some("out_of_range") => {
+            Bound::new(py, base.add_subclass(OutOfRangeError))?.into_any()
+        }
+        Some("unimplemented") => {
+            Bound::new(py, base.add_subclass(UnimplementedError))?.into_any()
+        }
+        Some("internal") => Bound::new(py, base.add_subclass(InternalError))?.into_any(),
+        Some("unavailable") => {
+            Bound::new(py, base.add_subclass(UnavailableError))?.into_any()
+        }
+        Some("data_loss") => Bound::new(py, base.add_subclass(DataLossError))?.into_any(),
+        Some("unauthenticated") => {
+            Bound::new(py, base.add_subclass(UnauthenticatedError))?.into_any()
+        }
         _ => Bound::new(py, base)?.into_any(),
     };
     exception.setattr("args", args)?;

@@ -61,6 +61,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::JobDetailsResponse>
 for crate::models::api::__buffa::view::JobDetailsResponseView<'_> {
@@ -80,6 +94,20 @@ for ::buffa::view::OwnedView<
         codec: ::connectrpc::CodecFormat,
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
+    }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
     }
 }
 impl ::connectrpc::Encodable<crate::models::api::JobErrorsResponse>
@@ -101,6 +129,20 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 impl ::connectrpc::Encodable<crate::models::api::JobRunDetailsResponse>
 for crate::models::api::__buffa::view::JobRunDetailsResponseView<'_> {
@@ -120,6 +162,20 @@ for ::buffa::view::OwnedView<
         codec: ::connectrpc::CodecFormat,
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
+    }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
     }
 }
 impl ::connectrpc::Encodable<crate::models::api::GetActiveQueuesResponse>
@@ -141,58 +197,54 @@ for ::buffa::view::OwnedView<
     ) -> ::std::result::Result<::buffa::bytes::Bytes, ::connectrpc::ConnectError> {
         ::connectrpc::__codegen::encode_view_body(self.reborrow(), codec)
     }
+    /// An `OwnedView` still holds the buffer it was decoded from, so
+    /// its large fields can be handed to the response body by
+    /// reference count instead of copied. The bare view impl above
+    /// cannot do this: it has borrows but no buffer to name.
+    fn encode_segments(
+        &self,
+        codec: ::connectrpc::CodecFormat,
+    ) -> ::std::result::Result<::connectrpc::EncodedBody, ::connectrpc::ConnectError> {
+        ::connectrpc::__codegen::encode_view_body_segments(
+            self.reborrow(),
+            self.bytes(),
+            codec,
+        )
+    }
 }
 /// Full service name for this service.
 pub const JOBS_SERVICE_NAME: &str = "api.Jobs";
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetJobStatus` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetJobStatus` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const JOBS_GET_JOB_STATUS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Jobs/GetJobStatus",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetJobStatusUsingExternalJobUri` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetJobStatusUsingExternalJobUri` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const JOBS_GET_JOB_STATUS_USING_EXTERNAL_JOB_URI_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Jobs/GetJobStatusUsingExternalJobUri",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetJobDetails` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetJobDetails` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const JOBS_GET_JOB_DETAILS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Jobs/GetJobDetails",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetJobErrors` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetJobErrors` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const JOBS_GET_JOB_ERRORS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Jobs/GetJobErrors",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetJobRunDetails` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetJobRunDetails` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const JOBS_GET_JOB_RUN_DETAILS_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Jobs/GetJobRunDetails",
         ::connectrpc::StreamType::Unary,
     )
     .with_idempotency_level(::connectrpc::IdempotencyLevel::Unknown);
-/// Static [`Spec`](::connectrpc::Spec) for the server-side `GetActiveQueues` RPC.
-///
-/// The dispatcher surfaces this on
-/// [`RequestContext::spec`](::connectrpc::RequestContext::spec).
+/// Static [`Spec`](::connectrpc::Spec) for the `GetActiveQueues` RPC, as seen by the server; the generated client passes it with [`origin`](::connectrpc::Spec::origin) `Client` (compare across sides with [`Spec::same_method`](::connectrpc::Spec::same_method)).
 pub const JOBS_GET_ACTIVE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::server(
         "/api.Jobs/GetActiveQueues",
         ::connectrpc::StreamType::Unary,
@@ -216,7 +268,8 @@ pub const JOBS_GET_ACTIVE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::
 /// first.
 ///
 /// **Client-streaming and bidi requests** arrive as
-/// `ServiceStream<`[`StreamMessage<Req>`](::connectrpc::StreamMessage)`>`.
+/// [`InboundStream<Req>`](::connectrpc::InboundStream) — a
+/// `ServiceStream` of [`StreamMessage`](::connectrpc::StreamMessage)s.
 /// Each item owns its decoded buffer and is `Send + 'static`, so items
 /// can be buffered or moved into spawned tasks; read fields zero-copy
 /// through the generated accessor methods (`item.name()`) or `.view()`,
@@ -225,7 +278,7 @@ pub const JOBS_GET_ACTIVE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::
 ///
 /// Request types resolved through `extern_path` (e.g. well-known types
 /// from another crate) use the same wrappers; the crate that owns the
-/// type must be generated with buffa ≥ 0.7.0 and views enabled so the
+/// type must be generated with buffa ≥ 0.9.0 and views enabled so the
 /// backing `HasMessageView` impl exists.
 ///
 /// The `impl Encodable<Out>` return bound accepts the owned `Out`, the
@@ -247,7 +300,7 @@ pub const JOBS_GET_ACTIVE_QUEUES_SPEC: ::connectrpc::Spec = ::connectrpc::Spec::
 /// [`PreEncoded`](::connectrpc::PreEncoded) — see its `# Streaming
 /// example` doc.
 #[allow(clippy::type_complexity)]
-pub trait Jobs: Send + Sync + 'static {
+pub trait Jobs: ::std::marker::Send + ::std::marker::Sync + 'static {
     /// Handle the GetJobStatus RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -265,9 +318,9 @@ pub trait Jobs: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobStatusResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetJobStatusUsingExternalJobUri RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -288,9 +341,9 @@ pub trait Jobs: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobStatusResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetJobDetails RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -308,9 +361,9 @@ pub trait Jobs: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobDetailsResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetJobErrors RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -328,9 +381,9 @@ pub trait Jobs: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobErrorsResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetJobRunDetails RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -351,9 +404,9 @@ pub trait Jobs: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::JobRunDetailsResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
     /// Handle the GetActiveQueues RPC.
     ///
     /// `'a` lets the response body borrow from `&self` (e.g. server-resident state).
@@ -374,13 +427,16 @@ pub trait Jobs: Send + Sync + 'static {
         Output = ::connectrpc::ServiceResult<
             impl ::connectrpc::Encodable<
                 crate::models::api::GetActiveQueuesResponse,
-            > + Send + use<'a, Self>,
+            > + ::std::marker::Send + use<'a, Self>,
         >,
-    > + Send;
+    > + ::std::marker::Send;
 }
 /// Extension trait for registering a service implementation with a Router.
 ///
 /// This trait is automatically implemented for all types that implement the service trait.
+/// Prefer [`Router::add_service`](::connectrpc::Router::add_service) for
+/// top-down registration; `register` remains available for compatibility
+/// and cases where the service-first call shape is more convenient.
 ///
 /// # Example
 ///
@@ -572,6 +628,14 @@ impl<S: Jobs> JobsExt for S {
             .with_spec(JOBS_GET_ACTIVE_QUEUES_SPEC)
     }
 }
+/// Type-inference marker used by [`Router::add_service`](::connectrpc::Router::add_service).
+#[doc(hidden)]
+pub struct JobsRegisterMarker;
+impl<S: Jobs> ::connectrpc::ServiceRegister<JobsRegisterMarker> for ::std::sync::Arc<S> {
+    fn register_service(self, router: ::connectrpc::Router) -> ::connectrpc::Router {
+        <S as JobsExt>::register(self, router)
+    }
+}
 /// Monomorphic dispatcher for `Jobs`.
 ///
 /// Unlike `.register(Router)` which type-erases each method into an `Arc<dyn ErasedHandler>` stored in a `HashMap`, this struct dispatches via a compile-time `match` on method name: no vtable, no hash lookup.
@@ -600,7 +664,7 @@ impl<T: Jobs> JobsServer<T> {
         Self { inner }
     }
 }
-impl<T> Clone for JobsServer<T> {
+impl<T> ::std::clone::Clone for JobsServer<T> {
     fn clone(&self) -> Self {
         Self {
             inner: ::std::sync::Arc::clone(&self.inner),
@@ -612,46 +676,46 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
     fn lookup(
         &self,
         path: &str,
-    ) -> Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
+    ) -> ::std::option::Option<::connectrpc::dispatcher::codegen::MethodDescriptor> {
         let method = path.strip_prefix("api.Jobs/")?;
         match method {
             "GetJobStatus" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(JOBS_GET_JOB_STATUS_SPEC),
                 )
             }
             "GetJobStatusUsingExternalJobUri" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(JOBS_GET_JOB_STATUS_USING_EXTERNAL_JOB_URI_SPEC),
                 )
             }
             "GetJobDetails" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(JOBS_GET_JOB_DETAILS_SPEC),
                 )
             }
             "GetJobErrors" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(JOBS_GET_JOB_ERRORS_SPEC),
                 )
             }
             "GetJobRunDetails" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(JOBS_GET_JOB_RUN_DETAILS_SPEC),
                 )
             }
             "GetActiveQueues" => {
-                Some(
+                ::std::option::Option::Some(
                     ::connectrpc::dispatcher::codegen::MethodDescriptor::unary(false)
                         .with_spec(JOBS_GET_ACTIVE_QUEUES_SPEC),
                 )
             }
-            _ => None,
+            _ => ::std::option::Option::None,
         }
     }
     fn call_unary(
@@ -661,14 +725,14 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
         request: ::connectrpc::Payload,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.Jobs/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Jobs/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &request, &format);
         match method {
             "GetJobStatus" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobStatusRequest,
                     >(request.encoded()?, format)?;
@@ -676,6 +740,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobStatusRequest,
@@ -687,7 +752,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
             }
             "GetJobStatusUsingExternalJobUri" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobStatusUsingExternalJobUriRequest,
                     >(request.encoded()?, format)?;
@@ -695,6 +760,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobStatusUsingExternalJobUriRequest,
@@ -706,7 +772,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
             }
             "GetJobDetails" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobDetailsRequest,
                     >(request.encoded()?, format)?;
@@ -714,6 +780,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobDetailsRequest,
@@ -725,7 +792,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
             }
             "GetJobErrors" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobErrorsRequest,
                     >(request.encoded()?, format)?;
@@ -733,6 +800,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobErrorsRequest,
@@ -744,7 +812,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
             }
             "GetJobRunDetails" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::JobRunDetailsRequest,
                     >(request.encoded()?, format)?;
@@ -752,6 +820,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::JobRunDetailsRequest,
@@ -763,7 +832,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
             }
             "GetActiveQueues" => {
                 let svc = ::std::sync::Arc::clone(&self.inner);
-                Box::pin(async move {
+                ::std::boxed::Box::pin(async move {
                     let body = ::connectrpc::dispatcher::codegen::request_proto_bytes::<
                         crate::models::api::GetActiveQueuesRequest,
                     >(request.encoded()?, format)?;
@@ -771,6 +840,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
                         '_,
                     > = ::connectrpc::dispatcher::codegen::decode_borrowed_request_view(
                         &body,
+                        ctx.decode_options(),
                     )?;
                     let req = ::connectrpc::ServiceRequest::<
                         crate::models::api::GetActiveQueuesRequest,
@@ -790,7 +860,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
         request: ::buffa::bytes::Bytes,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.Jobs/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Jobs/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &request, &format);
@@ -805,7 +875,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::UnaryResult {
-        let Some(method) = path.strip_prefix("api.Jobs/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Jobs/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_unary(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -820,7 +890,7 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
         requests: ::connectrpc::dispatcher::codegen::RequestStream,
         format: ::connectrpc::CodecFormat,
     ) -> ::connectrpc::dispatcher::codegen::StreamingResult {
-        let Some(method) = path.strip_prefix("api.Jobs/") else {
+        let ::std::option::Option::Some(method) = path.strip_prefix("api.Jobs/") else {
             return ::connectrpc::dispatcher::codegen::unimplemented_streaming(path);
         };
         let _ = (&ctx, &requests, &format);
@@ -831,10 +901,14 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
 }
 /// Client for this service.
 ///
-/// Generic over `T: ClientTransport`. For **gRPC** (HTTP/2), use
-/// `Http2Connection` — it has honest `poll_ready` and composes with
-/// `tower::balance` for multi-connection load balancing. For **Connect
-/// over HTTP/1.1** (or unknown protocol), use `HttpClient`.
+/// Generic over `T: ClientTransport` whose response body error type
+/// converts into `Box<dyn std::error::Error + Send + Sync>` (both built-in
+/// transports qualify; a function generic over this client must repeat that
+/// bound as `<T::ResponseBody as connectrpc::http_body::Body>::Error:
+/// Into<Box<dyn std::error::Error + Send + Sync>>`). For
+/// **gRPC** (HTTP/2), use `Http2Connection` — it has honest `poll_ready`
+/// and composes with `tower::balance` for multi-connection load balancing.
+/// For **Connect over HTTP/1.1** (or unknown protocol), use `HttpClient`.
 ///
 /// # Example (gRPC / HTTP/2)
 ///
@@ -882,9 +956,10 @@ impl<T: Jobs> ::connectrpc::Dispatcher for JobsServer<T> {
 ///
 /// [`into_view()`](::connectrpc::client::UnaryResponse::into_view) keeps the
 /// zero-copy decoded body (an `OwnedView`) without copying; field access on it
-/// goes through `.reborrow()`. Streaming responses yield one `OwnedView` per
-/// received message from `.message().await` — bind `msg.reborrow()` for field
-/// access, or convert with `.to_owned_message()`.
+/// goes through `.reborrow()`. Streaming responses yield one
+/// [`StreamMessage`](::connectrpc::StreamMessage) per received message from
+/// `.message().await` — read fields zero-copy through the generated accessor
+/// methods (`msg.name()`) or `.view()`, or convert with `.to_owned_message()`.
 #[derive(Clone)]
 pub struct JobsClient<T> {
     transport: T,
@@ -893,7 +968,11 @@ pub struct JobsClient<T> {
 impl<T> JobsClient<T>
 where
     T: ::connectrpc::client::ClientTransport,
-    <T::ResponseBody as ::http_body::Body>::Error: ::std::fmt::Display,
+    <T::ResponseBody as ::connectrpc::http_body::Body>::Error: ::std::convert::Into<
+        ::std::boxed::Box<
+            dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync,
+        >,
+    >,
 {
     /// Create a new client with the given transport and configuration.
     pub fn new(transport: T, config: ::connectrpc::client::ClientConfig) -> Self {
@@ -911,7 +990,7 @@ where
     pub async fn get_job_status(
         &self,
         request: crate::models::api::JobStatusRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobStatusResponseView<'static>,
@@ -930,7 +1009,7 @@ where
         &self,
         request: crate::models::api::JobStatusRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobStatusResponseView<'static>,
@@ -941,8 +1020,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                JOBS_SERVICE_NAME,
-                "GetJobStatus",
+                JOBS_GET_JOB_STATUS_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -952,7 +1030,7 @@ where
     pub async fn get_job_status_using_external_job_uri(
         &self,
         request: crate::models::api::JobStatusUsingExternalJobUriRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobStatusResponseView<'static>,
@@ -971,7 +1049,7 @@ where
         &self,
         request: crate::models::api::JobStatusUsingExternalJobUriRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobStatusResponseView<'static>,
@@ -982,8 +1060,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                JOBS_SERVICE_NAME,
-                "GetJobStatusUsingExternalJobUri",
+                JOBS_GET_JOB_STATUS_USING_EXTERNAL_JOB_URI_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -993,7 +1071,7 @@ where
     pub async fn get_job_details(
         &self,
         request: crate::models::api::JobDetailsRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobDetailsResponseView<'static>,
@@ -1012,7 +1090,7 @@ where
         &self,
         request: crate::models::api::JobDetailsRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobDetailsResponseView<'static>,
@@ -1023,8 +1101,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                JOBS_SERVICE_NAME,
-                "GetJobDetails",
+                JOBS_GET_JOB_DETAILS_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1034,7 +1111,7 @@ where
     pub async fn get_job_errors(
         &self,
         request: crate::models::api::JobErrorsRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobErrorsResponseView<'static>,
@@ -1053,7 +1130,7 @@ where
         &self,
         request: crate::models::api::JobErrorsRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobErrorsResponseView<'static>,
@@ -1064,8 +1141,7 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                JOBS_SERVICE_NAME,
-                "GetJobErrors",
+                JOBS_GET_JOB_ERRORS_SPEC.with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1075,7 +1151,7 @@ where
     pub async fn get_job_run_details(
         &self,
         request: crate::models::api::JobRunDetailsRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobRunDetailsResponseView<'static>,
@@ -1094,7 +1170,7 @@ where
         &self,
         request: crate::models::api::JobRunDetailsRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::JobRunDetailsResponseView<'static>,
@@ -1105,8 +1181,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                JOBS_SERVICE_NAME,
-                "GetJobRunDetails",
+                JOBS_GET_JOB_RUN_DETAILS_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )
@@ -1116,7 +1192,7 @@ where
     pub async fn get_active_queues(
         &self,
         request: crate::models::api::GetActiveQueuesRequest,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::GetActiveQueuesResponseView<'static>,
@@ -1135,7 +1211,7 @@ where
         &self,
         request: crate::models::api::GetActiveQueuesRequest,
         options: ::connectrpc::client::CallOptions,
-    ) -> Result<
+    ) -> ::std::result::Result<
         ::connectrpc::client::UnaryResponse<
             ::buffa::view::OwnedView<
                 crate::models::api::__buffa::view::GetActiveQueuesResponseView<'static>,
@@ -1146,8 +1222,8 @@ where
         ::connectrpc::client::call_unary(
                 &self.transport,
                 &self.config,
-                JOBS_SERVICE_NAME,
-                "GetActiveQueues",
+                JOBS_GET_ACTIVE_QUEUES_SPEC
+                    .with_origin(::connectrpc::SpecOrigin::Client),
                 request,
                 options,
             )

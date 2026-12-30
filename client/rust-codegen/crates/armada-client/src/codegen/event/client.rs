@@ -21,7 +21,12 @@ where
 impl<T> EventConnectClient<T>
 where
     T: ::connectrpc::client::ClientTransport,
-    <T::ResponseBody as ::http_body::Body>::Error: ::std::fmt::Display,
+    <T::ResponseBody as ::http_body::Body>::Error: ::std::fmt::Display
+        + ::std::convert::Into<
+            ::std::boxed::Box<
+                dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync,
+            >,
+        >,
 {
     /// Create a new client over a connect-rust generated service client.
     pub fn new(inner: crate::connect::api::EventClient<T>) -> Self {

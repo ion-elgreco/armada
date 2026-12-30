@@ -3,36 +3,33 @@
 The extension module `armada_client._core`.
 """
 
-from . import (
-    auth as auth,
-    core as core,
-    meta as meta,
-    models as models,
-    networking as networking,
-)
-from .models import (
-    EventService,
-    JobsService,
-    QueueService,
-    RetryPolicyService,
-    SubmitService,
-)
+from . import auth as auth, core as core, meta as meta, models as models, networking as networking
+from .models import EventService, JobsService, QueueService, RetryPolicyService, SubmitService
 from typing import Any, Final, SupportsIndex, final
 from typing_extensions import disjoint_base
 
 __all__ = [
     "__version__",
+    "AbortedError",
+    "AlreadyExistsError",
     "ApiError",
     "ArmadaClient",
-    "BadRequestError",
-    "ConflictError",
+    "CanceledError",
+    "DataLossError",
+    "DeadlineExceededError",
+    "FailedPreconditionError",
+    "InternalError",
+    "InvalidArgumentError",
     "MessageStream",
     "NotFoundError",
+    "OutOfRangeError",
     "PermissionDeniedError",
-    "RateLimitError",
-    "ServerError",
+    "ResourceExhaustedError",
     "TokenProvider",
     "UnauthenticatedError",
+    "UnavailableError",
+    "UnimplementedError",
+    "UnknownError",
     "auth",
     "core",
     "meta",
@@ -44,6 +41,34 @@ __version__: Final[str]
 """
 The version of the bindings crate.
 """
+
+@final
+class AbortedError(ApiError):
+    """
+    The call was aborted, such as by a concurrent change.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> AbortedError: ...
+
+@final
+class AlreadyExistsError(ApiError):
+    """
+    The resource to create exists already.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> AlreadyExistsError: ...
 
 @disjoint_base
 class ApiError(Exception):
@@ -103,11 +128,7 @@ class ArmadaClient:
     A client of the API at one base URL.
     """
     def __new__(
-        cls,
-        /,
-        base_url: str,
-        token: str | None = None,
-        token_provider: Any | None = None,
+        cls, /, base_url: str, token: str | None = None, token_provider: Any | None = None
     ) -> ArmadaClient:
         """
         A client of the API at `base_url`. `token`, when set, goes in every request as
@@ -143,9 +164,9 @@ class ArmadaClient:
         """
 
 @final
-class BadRequestError(ApiError):
+class CanceledError(ApiError):
     """
-    The server answered `400 Bad Request`: the request is not valid.
+    The call was canceled.
     """
     def __new__(
         cls,
@@ -154,12 +175,12 @@ class BadRequestError(ApiError):
         code: str | None = None,
         status: SupportsIndex | None = None,
         details: list | None = None,
-    ) -> BadRequestError: ...
+    ) -> CanceledError: ...
 
 @final
-class ConflictError(ApiError):
+class DataLossError(ApiError):
     """
-    The server answered `409 Conflict`: the resource exists or changed.
+    Data was lost or is corrupt.
     """
     def __new__(
         cls,
@@ -168,7 +189,63 @@ class ConflictError(ApiError):
         code: str | None = None,
         status: SupportsIndex | None = None,
         details: list | None = None,
-    ) -> ConflictError: ...
+    ) -> DataLossError: ...
+
+@final
+class DeadlineExceededError(ApiError):
+    """
+    The deadline passed before the call was done.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> DeadlineExceededError: ...
+
+@final
+class FailedPreconditionError(ApiError):
+    """
+    The server is not in the state that the call needs.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> FailedPreconditionError: ...
+
+@final
+class InternalError(ApiError):
+    """
+    The server failed.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> InternalError: ...
+
+@final
+class InvalidArgumentError(ApiError):
+    """
+    The request is not valid, whatever the state of the server.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> InvalidArgumentError: ...
 
 @final
 class MessageStream:
@@ -192,7 +269,7 @@ class MessageStream:
 @final
 class NotFoundError(ApiError):
     """
-    The server answered `404 Not Found`: the resource does not exist.
+    The resource does not exist.
     """
     def __new__(
         cls,
@@ -204,9 +281,23 @@ class NotFoundError(ApiError):
     ) -> NotFoundError: ...
 
 @final
+class OutOfRangeError(ApiError):
+    """
+    The call went past the valid range.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> OutOfRangeError: ...
+
+@final
 class PermissionDeniedError(ApiError):
     """
-    The server answered `403 Forbidden`: the caller may not do this.
+    The caller may not do this.
     """
     def __new__(
         cls,
@@ -218,23 +309,9 @@ class PermissionDeniedError(ApiError):
     ) -> PermissionDeniedError: ...
 
 @final
-class RateLimitError(ApiError):
+class ResourceExhaustedError(ApiError):
     """
-    The server answered `429 Too Many Requests`.
-    """
-    def __new__(
-        cls,
-        /,
-        message: str,
-        code: str | None = None,
-        status: SupportsIndex | None = None,
-        details: list | None = None,
-    ) -> RateLimitError: ...
-
-@final
-class ServerError(ApiError):
-    """
-    The server answered with a `5xx` status: it failed to do the request.
+    A quota or a rate limit is used up.
     """
     def __new__(
         cls,
@@ -243,7 +320,7 @@ class ServerError(ApiError):
         code: str | None = None,
         status: SupportsIndex | None = None,
         details: list | None = None,
-    ) -> ServerError: ...
+    ) -> ResourceExhaustedError: ...
 
 @final
 class TokenProvider:
@@ -256,7 +333,7 @@ class TokenProvider:
 @final
 class UnauthenticatedError(ApiError):
     """
-    The server answered `401 Unauthorized`: the request has no valid credentials.
+    The request has no valid credentials.
     """
     def __new__(
         cls,
@@ -266,3 +343,45 @@ class UnauthenticatedError(ApiError):
         status: SupportsIndex | None = None,
         details: list | None = None,
     ) -> UnauthenticatedError: ...
+
+@final
+class UnavailableError(ApiError):
+    """
+    The server is not available now; the call can be tried again.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> UnavailableError: ...
+
+@final
+class UnimplementedError(ApiError):
+    """
+    The server does not have this call.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> UnimplementedError: ...
+
+@final
+class UnknownError(ApiError):
+    """
+    The server gave an error without a known code.
+    """
+    def __new__(
+        cls,
+        /,
+        message: str,
+        code: str | None = None,
+        status: SupportsIndex | None = None,
+        details: list | None = None,
+    ) -> UnknownError: ...

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate everything under crates/. Needs `buf` and a `trestle` built from the branch
-# fix/codegen-python-stale-modules of open-lakehouse/trestle on PATH, and the third-party protos in <repo>/proto (`mage BootstrapProto`).
+# feat/codegen-python-nested-classes of open-lakehouse/trestle, and `protoc-gen-connect-rust` (`cargo install connectrpc-codegen@0.10.0`) on PATH, and the third-party protos in <repo>/proto (`mage BootstrapProto`).
 set -euo pipefail
 cd "$(dirname "$0")"
 

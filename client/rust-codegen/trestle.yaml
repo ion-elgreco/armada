@@ -10,6 +10,8 @@ generate:
     path_crate_template: "crate::models::{service}"
     # The k8s packages sit at other depths than `api`.
     layout: package
+    # buf.gen.yaml asks buffa for snake case fields.
+    idiomatic_field_names: true
   clients:
     rust:
       output: crates/armada-client/src

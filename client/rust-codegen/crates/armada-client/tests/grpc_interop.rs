@@ -44,7 +44,8 @@ async fn exercise<T>(transport: T, uri: &http::Uri)
 where
     T: ClientTransport,
     T::ResponseBody: Unpin,
-    <T::ResponseBody as http_body::Body>::Error: std::fmt::Display,
+    <T::ResponseBody as http_body::Body>::Error:
+        std::fmt::Display + Into<Box<dyn std::error::Error + Send + Sync>>,
 {
     let submit = SubmitClient::new(transport.clone(), grpc(uri));
 
@@ -108,7 +109,7 @@ where
 
     // Server streaming that ends in an error status.
     let request = api::JobSetRequest {
-        errorIfMissing: true,
+        error_if_missing: true,
         ..Default::default()
     };
     let mut stream = events.get_job_set_events(request).await.unwrap();
@@ -176,7 +177,7 @@ async fn olai_adapters() {
 
     // The status in the trailers ends the stream as an error, after the messages.
     let request = api::JobSetRequest {
-        errorIfMissing: true,
+        error_if_missing: true,
         ..Default::default()
     };
     let mut stream = events.get_job_set_events(&request).await.unwrap();

@@ -2,7 +2,9 @@ version: v2
 inputs:
   - directory: proto
 plugins:
-  - remote: buf.build/anthropics/connect-rust:v0.7.0
+  # connectrpc 0.10, for buffa 0.9. The registry only has the plugin of 0.7:
+  # `cargo install connectrpc-codegen@0.10.0` puts this one on PATH.
+  - local: protoc-gen-connect-rust
     out: crates/armada-client/src/connect
     opt:
       - buffa_module=crate::models

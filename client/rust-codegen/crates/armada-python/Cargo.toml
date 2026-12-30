@@ -18,14 +18,15 @@ extension-module = ["pyo3/extension-module"]
 
 [dependencies]
 armada-client = { path = "../armada-client", features = ["python"] }
-connectrpc = { version = "0.7", features = ["client"] }
+base64 = "0.22"
+connectrpc = { version = "0.10", features = ["client"] }
 futures = "0.3"
-olai-http = { version = "0.0.15", features = ["connectrpc"] }
+olai-http = { git = "https://github.com/open-lakehouse/trestle", branch = "feat/http-connectrpc-range", features = ["connectrpc"] }
 # `experimental-inspect`: the types of the stubs, which `maturin generate-stubs` reads.
 pyo3 = { version = "0.30", features = ["experimental-inspect", "abi3-py312"] }
 pyo3-async-runtimes = { version = "0.30", features = ["tokio-runtime"] }
 serde_json = "1"
-tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+tokio = { version = "1", features = ["fs", "rt-multi-thread", "sync", "time"] }
 url = "2"
 
 [build-dependencies]

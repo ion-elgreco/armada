@@ -58,7 +58,7 @@ impl GetJobSetEventsBuilder {
         error_if_missing: impl Into<Option<bool>>,
     ) -> Self {
         if let Some(error_if_missing) = error_if_missing.into() {
-            self.request.errorIfMissing = error_if_missing;
+            self.request.error_if_missing = error_if_missing;
         }
         self
     }

@@ -17,6 +17,9 @@ module-name = "armada_client._core"
 # `armada_client._core` in it.
 python-source = "python"
 
+[tool.ruff]
+line-length = 100
+
 [tool.ruff.lint]
 # The stubs are generated: ruff formats them, but does not lint them.
 exclude = ["python/armada_client/_core/**"]

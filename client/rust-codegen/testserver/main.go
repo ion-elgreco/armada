@@ -59,8 +59,35 @@ type event struct {
 	api.UnimplementedEventServer
 }
 
+// Only GetQueues: the other calls of the queue service are unimplemented.
+type queue struct {
+	api.UnimplementedQueueServiceServer
+}
+
+// GetQueues streams two queues and the end marker.
+func (queue) GetQueues(_ *api.StreamingQueueGetRequest, srv api.QueueService_GetQueuesServer) error {
+	for _, name := range []string{"a", "b"} {
+		queue := &api.StreamingQueueMessage{Event: &api.StreamingQueueMessage_Queue{Queue: &api.Queue{Name: name}}}
+		if err := srv.Send(queue); err != nil {
+			return err
+		}
+	}
+	return srv.Send(&api.StreamingQueueMessage{Event: &api.StreamingQueueMessage_End{End: &api.EndMarker{}}})
+}
+
 func (event) GetJobSetEvents(req *api.JobSetRequest, srv api.Event_GetJobSetEventsServer) error {
-	for i := 0; i < 3; i++ {
+	// The queue "flaky" drops the stream after two events, and goes on from the last one
+	// that the client names.
+	first, last := 0, 3
+	if req.Queue == "flaky" {
+		if req.FromMessageId == "" {
+			last = 2
+		} else {
+			fmt.Sscanf(req.FromMessageId, "%d", &first)
+			first++
+		}
+	}
+	for i := first; i < last; i++ {
 		err := srv.Send(&api.EventStreamMessage{
 			Id: fmt.Sprintf("%d", i),
 			Message: &api.EventMessage{Events: &api.EventMessage_Submitted{
@@ -74,6 +101,9 @@ func (event) GetJobSetEvents(req *api.JobSetRequest, srv api.Event_GetJobSetEven
 	if req.ErrorIfMissing {
 		return status.Error(codes.NotFound, "job set does not exist")
 	}
+	if req.Queue == "flaky" && req.FromMessageId == "" {
+		return status.Error(codes.Unavailable, "the stream dropped")
+	}
 	return nil
 }
 
@@ -85,6 +115,7 @@ func main() {
 	s := grpc.NewServer()
 	api.RegisterSubmitServer(s, &submit{})
 	api.RegisterEventServer(s, &event{})
+	api.RegisterQueueServiceServer(s, &queue{})
 	fmt.Println(lis.Addr().String())
 	os.Stdout.Sync()
 	if err := s.Serve(lis); err != nil {

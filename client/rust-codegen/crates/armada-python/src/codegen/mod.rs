@@ -2401,8 +2401,11 @@ pub mod extension_module {
 
     #[pymodule_export]
     use crate::codegen::error::{
-        ApiError, BadRequestError, UnauthenticatedError, PermissionDeniedError,
-        NotFoundError, ConflictError, RateLimitError, ServerError,
+        ApiError, CanceledError, UnknownError, InvalidArgumentError,
+        DeadlineExceededError, NotFoundError, AlreadyExistsError, PermissionDeniedError,
+        ResourceExhaustedError, FailedPreconditionError, AbortedError, OutOfRangeError,
+        UnimplementedError, InternalError, UnavailableError, DataLossError,
+        UnauthenticatedError,
     };
 
     /// The classes of the `core` API.

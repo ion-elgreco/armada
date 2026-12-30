@@ -18,7 +18,7 @@ from armada_client._enums import (
 from asyncio import Future
 from collections.abc import AsyncIterator, Iterator
 from datetime import datetime
-from typing import SupportsFloat, SupportsIndex, final
+from typing import Final, SupportsFloat, SupportsIndex, final
 
 __all__ = [
     "ActiveQueues",
@@ -263,6 +263,10 @@ class GetActiveQueuesResponse:
 
 @final
 class HealthCheckResponse:
+    ServingStatus: Final[type[HealthCheckResponseServingStatus]]
+    """
+    The class `HealthCheckResponseServingStatus`.
+    """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __repr__(self, /) -> str: ...
@@ -1035,9 +1039,7 @@ class JobsService:
         """
         Like `get_job_details`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def get_job_errors(
-        self, /, job_ids: SupportsGetItem[int, str]
-    ) -> JobErrorsResponse:
+    def get_job_errors(self, /, job_ids: SupportsGetItem[int, str]) -> JobErrorsResponse:
         """
         Returns:
             The requested resource
@@ -1048,9 +1050,7 @@ class JobsService:
         """
         Like `get_job_errors`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def get_job_run_details(
-        self, /, run_ids: SupportsGetItem[int, str]
-    ) -> JobRunDetailsResponse:
+    def get_job_run_details(self, /, run_ids: SupportsGetItem[int, str]) -> JobRunDetailsResponse:
         """
         Returns:
             The requested resource
@@ -1061,9 +1061,7 @@ class JobsService:
         """
         Like `get_job_run_details`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def get_job_status(
-        self, /, job_ids: SupportsGetItem[int, str]
-    ) -> JobStatusResponse:
+    def get_job_status(self, /, job_ids: SupportsGetItem[int, str]) -> JobStatusResponse:
         """
         Returns:
             The requested resource
@@ -1104,11 +1102,7 @@ class PriorityClassPoolResourceLimits:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        maximum_resource_fraction: dict[str, SupportsFloat | SupportsIndex]
-        | None = None,
+        cls, /, *, maximum_resource_fraction: dict[str, SupportsFloat | SupportsIndex] | None = None
     ) -> PriorityClassPoolResourceLimits: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -1122,10 +1116,8 @@ class PriorityClassResourceLimits:
         cls,
         /,
         *,
-        maximum_resource_fraction: dict[str, SupportsFloat | SupportsIndex]
-        | None = None,
-        maximum_resource_fraction_by_pool: dict[str, PriorityClassPoolResourceLimits]
-        | None = None,
+        maximum_resource_fraction: dict[str, SupportsFloat | SupportsIndex] | None = None,
+        maximum_resource_fraction_by_pool: dict[str, PriorityClassPoolResourceLimits] | None = None,
     ) -> PriorityClassResourceLimits: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -1135,9 +1127,7 @@ class PriorityClassResourceLimits:
         Specifically, jobs of this priority class are only scheduled if doing so does not exceed this limit.
         """
     @property
-    def maximum_resource_fraction_by_pool(
-        self, /
-    ) -> dict[str, PriorityClassPoolResourceLimits]:
+    def maximum_resource_fraction_by_pool(self, /) -> dict[str, PriorityClassPoolResourceLimits]:
         """
         Per-pool override of maximum_resource_fraction.
         If missing for a particular pool, maximum_resource_fraction is used instead for that pool.
@@ -1147,6 +1137,11 @@ class PriorityClassResourceLimits:
 class Queue:
     """
     swagger:model
+    """
+
+    Permissions: Final[type[QueuePermissions]]
+    """
+    The class `QueuePermissions`.
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
@@ -1194,9 +1189,7 @@ class Queue:
         These are ignored and should be removed
         """
     @property
-    def resource_limits_by_priority_class_name(
-        self, /
-    ) -> dict[str, PriorityClassResourceLimits]:
+    def resource_limits_by_priority_class_name(self, /) -> dict[str, PriorityClassResourceLimits]:
         """
         Map from priority class name to resource limit overrides for this queue and priority class.
         If provided for a priority class, global limits for that priority class do not apply to this queue.
@@ -1222,6 +1215,10 @@ class QueueCreateResponse:
 
 @final
 class QueuePermissions:
+    Subject: Final[type[QueuePermissionsSubject]]
+    """
+    The class `QueuePermissionsSubject`.
+    """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
@@ -1336,9 +1333,7 @@ class QueueService:
         """
         Like `create_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def create_queues(
-        self, /, queues: SupportsGetItem[int, Queue]
-    ) -> BatchQueueCreateResponse:
+    def create_queues(self, /, queues: SupportsGetItem[int, Queue]) -> BatchQueueCreateResponse:
         """
         Returns:
             The requested resource
@@ -1363,9 +1358,7 @@ class QueueService:
         """
         Like `get_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def get_queues(
-        self, /, *, num: SupportsIndex | None = None
-    ) -> Iterator[StreamingQueueMessage]:
+    def get_queues(self, /, *, num: SupportsIndex | None = None) -> Iterator[StreamingQueueMessage]:
         """
         Returns:
             The requested resource
@@ -1454,9 +1447,7 @@ class QueueService:
         """
         Like `update_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def update_queues(
-        self, /, queues: SupportsGetItem[int, Queue]
-    ) -> BatchQueueUpdateResponse:
+    def update_queues(self, /, queues: SupportsGetItem[int, Queue]) -> BatchQueueUpdateResponse:
         """
         Returns:
             The requested resource
@@ -1485,9 +1476,7 @@ class RetryAffinityMutation:
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
-    def __new__(
-        cls, /, *, avoid_same_node: bool | None = None
-    ) -> RetryAffinityMutation: ...
+    def __new__(cls, /, *, avoid_same_node: bool | None = None) -> RetryAffinityMutation: ...
     def __repr__(self, /) -> str: ...
     @property
     def avoid_same_node(self, /) -> bool:
@@ -1649,11 +1638,7 @@ class RetryResourceBump:
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
     def __new__(
-        cls,
-        /,
-        *,
-        static: str | None = None,
-        factor: SupportsFloat | SupportsIndex | None = None,
+        cls, /, *, static: str | None = None, factor: SupportsFloat | SupportsIndex | None = None
     ) -> RetryResourceBump: ...
     def __repr__(self, /) -> str: ...
     @property
@@ -1676,9 +1661,7 @@ class RetryResourceMutation:
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
-    def __new__(
-        cls, /, *, memory: RetryResourceBump | None = None
-    ) -> RetryResourceMutation: ...
+    def __new__(cls, /, *, memory: RetryResourceBump | None = None) -> RetryResourceMutation: ...
     def __repr__(self, /) -> str: ...
     @property
     def memory(self, /) -> RetryResourceBump | None: ...
@@ -1850,9 +1833,7 @@ class SubmitService:
         """
         Like `create_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def create_queues(
-        self, /, queues: SupportsGetItem[int, Queue]
-    ) -> BatchQueueCreateResponse:
+    def create_queues(self, /, queues: SupportsGetItem[int, Queue]) -> BatchQueueCreateResponse:
         """
         Returns:
             The requested resource
@@ -1882,9 +1863,7 @@ class SubmitService:
         Returns:
             The requested resource
         """
-    def get_queues_async(
-        self, /, num: SupportsIndex
-    ) -> AsyncIterator[StreamingQueueMessage]:
+    def get_queues_async(self, /, num: SupportsIndex) -> AsyncIterator[StreamingQueueMessage]:
         """
         Like `get_queues`, but returns an async iterator. Read it in a running event loop.
         """
@@ -2018,9 +1997,7 @@ class SubmitService:
         """
         Like `update_queue`, but returns an `asyncio.Future` of the result. Call it in a running event loop.
         """
-    def update_queues(
-        self, /, queues: SupportsGetItem[int, Queue]
-    ) -> BatchQueueUpdateResponse:
+    def update_queues(self, /, queues: SupportsGetItem[int, Queue]) -> BatchQueueUpdateResponse:
         """
         Returns:
             The requested resource

@@ -3,10 +3,12 @@
 Goal: a Rust client generated from the protos, speaking gRPC through ConnectRPC, and a
 Python client that only exposes the Rust one through PyO3 and `pyo3-async-runtimes`.
 
-Tools: `buf`, the BSR plugins `anthropics/buffa` and `anthropics/connect-rust` at v0.7.0,
-`connectrpc` 0.7, `olai-http` 0.0.15, and `trestle` built from the branch
-`fix/codegen-python-stale-modules` of open-lakehouse/trestle (olai-codegen 0.0.21 plus the changes
-below; the released one cannot generate this).
+Tools: `buf`, the BSR plugin `anthropics/buffa` v0.9.2, `protoc-gen-connect-rust` 0.10.0 on PATH
+(`cargo install connectrpc-codegen@0.10.0`; the registry only has the plugin of 0.7), `buffa`
+0.9, `connectrpc` 0.10, and `trestle` built from the branch `feat/codegen-python-nested-classes`
+of open-lakehouse/trestle (olai-codegen 0.0.21 plus the changes below; the released one cannot
+generate this). `olai-http` is a git dependency on the branch of open-lakehouse/trestle#640
+until a release accepts connectrpc 0.10.
 
 ## Layout
 
@@ -15,13 +17,13 @@ below; the released one cannot generate this).
 | `crates/armada-client/src/models/_gen` | buffa models of `api` and the k8s packages, and their PyO3 classes (feature `python`) | compiles |
 | `crates/armada-client/src/connect` | connect-rust service clients | compiles, tested |
 | `crates/armada-client/src/codegen` | olai-codegen adapters, builders and root client (feature `olai-adapters`) | compiles, tested |
-| `crates/armada-python` | the extension module `armada_client._core` (generated `src/codegen`, hand-written `src/auth.rs`) and the Python package | builds, tested on Python 3.12 |
+| `crates/armada-python` | the extension module `armada_client._core` (generated `src/codegen`, hand-written `src/auth.rs`, `auth.py` and `helpers.py`) and the Python package | builds, tested on Python 3.12 |
 | `testserver` | grpc-go server with Armada's stubs, for the tests | |
 | `generate.sh` | regenerates all of it | |
 | `justfile` | the recipes: `just` lists them | |
 
 Hand-written: `armada-client/src/lib.rs`, `models/mod.rs` (2 lines), `connect/mod.rs`,
-`armada-python/src/{lib,auth}.rs`, `python/armada_client/__init__.py`, the two `Cargo.toml` and the
+`armada-python/src/{lib,auth}.rs`, `python/armada_client/{auth,helpers}.py`, `python/armada_client/__init__.py`, the two `Cargo.toml` and the
 tests. Everything else is generated.
 
 ## Tests
@@ -41,26 +43,44 @@ clients, the olai-codegen adapters and the generated root client `ArmadaClient`,
 against grpc-go.
 
 Covered by both: unary calls, a `google.protobuf.Empty` request, a proto2 k8s `PodSpec` in a
-proto3 request, a bearer token, a gRPC status from the trailers (in Python: `ApiError` with
-`code == "not_found"`), server streaming, a stream that ends in an error, and the same RPC
-name on two services. Python reads a stream with `for` and with `async for`; the `_async`
-methods return an `asyncio.Future` made by `pyo3-async-runtimes`.
+proto3 request, a bearer token, a gRPC status from the trailers, server streaming, a stream
+that ends in an error, and the same RPC name on two services. Python reads a stream with `for`
+and with `async for`; the `_async` methods return an `asyncio.Future` made by
+`pyo3-async-runtimes`. The Python test also covers the exception of a status, the helpers and
+the token providers, against a stand-in for the identity provider and the Kubernetes API.
 
 ```python
+import armada_client
+from armada_client import auth, core, models
+
 client = armada_client.ArmadaClient("http://localhost:50051", token="...")
 resources = core.ResourceRequirements(requests={"cpu": "120m"})
 pod = core.PodSpec(containers=[core.Container(image="alpine:3", resources=resources)])
 item = models.JobSubmitRequestItem(pod_specs=[pod])
-client.submit.submit_jobs("queue", "job-set", [item])
-async for message in client.event.get_job_set_events_async("queue", "job-set", watch=True):
+try:
+    client.submit.submit_jobs("queue", "job-set", [item])
+except armada_client.NotFoundError:          # one class per gRPC code
     ...
-# Basic authentication: the hand-written provider of crates/armada-python/src/auth.rs.
+assert client.submit.health().status == models.HealthCheckResponse.ServingStatus.SERVING
+
+# Hand-written, in helpers.py: the event of a message, reconnecting, and the queues as a list.
+for event in armada_client.watch_events(client, "queue", "job-set"):
+    print(event.type, event.job_id)          # "submitted", "running", "failed", ...
+queues = armada_client.list_queues(client)
+
+# Hand-written, in auth.rs: the providers of the Go client that need no browser.
+auth.basic_auth("user", "password")
+auth.oidc_client_credentials("https://idp", "client", "secret", ["armada"])
+auth.oidc_password("https://idp", "client", "user", "password")
+auth.oidc_kubernetes("https://idp", "client")           # the pod's service account token
+auth.kubernetes_native(3600)                            # a TokenRequest, sent with the cluster CA
 armada_client.ArmadaClient(url, token_provider=auth.basic_auth("user", "password"))
 ```
 
 ## Done in trestle
 
-A stack of 18 pull requests on open-lakehouse/trestle, #636, #620 to #635, #638 and #639
+A stack of 24 pull requests on open-lakehouse/trestle, #636, #620 to #635, #638 to #641 and
+#643 to #646
 (https://github.com/open-lakehouse/trestle/stack/637), in review.
 
 1. An RPC needs no `google.api.http` rule for a Connect-only client.
@@ -86,6 +106,14 @@ A stack of 18 pull requests on open-lakehouse/trestle, #636, #620 to #635, #638 
 9. `value_types`: a message that only wraps a scalar is that value in Python. The Kubernetes
    `Quantity` is a `str` and `IntOrString` an `int | str`.
 
+10. olai-http accepts connectrpc 0.7 to 0.10, the generated adapter and the Python wrappers
+    build over buffa 0.9 and connectrpc 0.10, and `idiomatic_field_names` addresses the snake
+    case fields that buffa then writes: `JobSetRequest { error_if_missing: true, .. }`.
+11. The Python exceptions of a Connect client are one class per gRPC code
+    (`AlreadyExistsError`, `InvalidArgumentError`), not per HTTP status.
+12. A type declared in a message is an attribute of its Python class
+    (`HealthCheckResponse.ServingStatus`), next to the flat name.
+
 ## Done in Armada's protos
 
 The request fields that a call cannot do without are marked
@@ -95,27 +123,22 @@ generated code is not regenerated from them yet.
 
 ## Still open
 
-- **Names.** Nested types are parent-qualified (`HealthCheckResponseServingStatus`). Rust model
-  fields keep the proto names (`errorIfMissing`): buffa has `idiomatic_field_names=true` for
-  snake case since 0.9, and this is on 0.7: the Connect transport of olai-http 0.0.15 needs
-  connectrpc 0.7, which needs buffa 0.7.
-- **Conveniences of the current client.** No event type on an event message, no reconnecting
-  event stream, no `get_queues()` as a list: those would be a hand-written layer.
-- **Errors.** The exception classes are named after HTTP statuses, reached through the code's
-  Connect HTTP status.
+- **Interactive sign-in.** The device and PKCE flows of the Go client, which open a browser,
+  and its cache of refresh tokens, are not here. `kubernetes_native` was only run against a
+  stand-in for the Kubernetes API over plain HTTP, not in a cluster.
 - **buf templates.** `generate.sh` still runs its own `buf.gen.yaml` and `buf.gen.connect.yaml`
-  and hands trestle a descriptor: the template that trestle writes also has the local
-  `protoc-gen-buffa-packaging` plugin, which was not installed here.
-- **Auth.** Bearer tokens are generated; basic auth is hand-written (`auth.rs`, 45 lines).
-  The current clients have no Kerberos either; only the server reads it.
+  and hands trestle a descriptor: the template that trestle writes pins the 0.7 plugins.
+- **Dependencies.** `olai-http` from git until it is released with the connectrpc range, and a
+  trestle built from the stack.
 - **Packaging.** `just wheel` builds a wheel for this machine. Nothing builds the wheels of the
   other platforms or publishes them.
+- **Armada's own generated code.** The Go, Java, Scala and .NET code is not regenerated from
+  the protos with `field_behavior`, and `mage proto` was not run with them.
 
 Costs to weigh:
 
-- The buffa models are 182k lines plus 22k of PyO3 classes, with only the types that the
-  services use (`types:` in `buf.gen.yaml`; 345k without it), against 14k lines for the prost
+- The buffa models are 162k lines plus 22k of PyO3 classes, with only the types that the
+  services use (`types:` in `buf.gen.yaml`; about twice that without it), against 14k lines for the prost
   ones of the current client. buffa writes out what prost derives in macros (encoding,
   decoding), a borrowed view type per message (which the Connect clients need) and JSON, and
   repeats the k8s comments on each. A clean build of the extension takes over ten minutes.
-- buffa keeps proto field names, a different public API from the prost client.

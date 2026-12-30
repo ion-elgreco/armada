@@ -525,7 +525,7 @@ impl PreemptOnQueueBuilder {
     where
         I: IntoIterator<Item = String>,
     {
-        self.request.priorityClasses = priority_classes.into_iter().collect();
+        self.request.priority_classes = priority_classes.into_iter().collect();
         self
     }
 
@@ -574,7 +574,7 @@ impl CancelOnQueueBuilder {
     where
         I: IntoIterator<Item = String>,
     {
-        self.request.priorityClasses = priority_classes.into_iter().collect();
+        self.request.priority_classes = priority_classes.into_iter().collect();
         self
     }
 
@@ -583,7 +583,7 @@ impl CancelOnQueueBuilder {
     where
         I: IntoIterator<Item = JobState>,
     {
-        self.request.jobStates = job_states
+        self.request.job_states = job_states
             .into_iter()
             .map(|job_states| buffa::EnumValue::Known(job_states))
             .collect();

@@ -9,10 +9,12 @@ inputs:
       - api.Event
       - api.Jobs
 plugins:
-  - remote: buf.build/anthropics/buffa:v0.7.0
+  - remote: buf.build/anthropics/buffa:v0.9.2
     out: crates/armada-client/src/models/_gen
     # The k8s packages that the API protos import.
     include_imports: true
     opt:
       - json=true
       - file_per_package=true
+      # Snake case fields: `errorIfMissing` is `error_if_missing`.
+      - idiomatic_field_names=true
