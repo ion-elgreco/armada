@@ -79,8 +79,8 @@ armada_client.ArmadaClient(url, token_provider=auth.basic_auth("user", "password
 
 ## Done in trestle
 
-A stack of 24 pull requests on open-lakehouse/trestle, #636, #620 to #635, #638 to #641 and
-#643 to #646
+A stack of 25 pull requests on open-lakehouse/trestle, #636, #620 to #635, #638 to #641 and
+#643 to #647
 (https://github.com/open-lakehouse/trestle/stack/637), in review.
 
 1. An RPC needs no `google.api.http` rule for a Connect-only client.
@@ -127,7 +127,9 @@ generated code is not regenerated from them yet.
   and its cache of refresh tokens, are not here. `kubernetes_native` was only run against a
   stand-in for the Kubernetes API over plain HTTP, not in a cluster.
 - **buf templates.** `generate.sh` still runs its own `buf.gen.yaml` and `buf.gen.connect.yaml`
-  and hands trestle a descriptor: the template that trestle writes pins the 0.7 plugins.
+  and hands trestle a descriptor. The template that trestle writes has the same plugins since
+  open-lakehouse/trestle#647, but not the `types:` filter that keeps the models to what the
+  services use.
 - **Dependencies.** `olai-http` from git until it is released with the connectrpc range, and a
   trestle built from the stack.
 - **Packaging.** `just wheel` builds a wheel for this machine. Nothing builds the wheels of the
